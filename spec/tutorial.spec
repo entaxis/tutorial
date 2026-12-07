@@ -178,10 +178,8 @@ system Production {
         // excerpt release-rules
         /// gather: every release follows the one before it in the list, and names it
         require no_finding(state.findings, "release-order") else release-order;
-        /// gather: every release's differences were computed by its own binary
+        /// gather: every release was compared by the entaxis release the tutorial is built on
         require no_finding(state.findings, "release-tool") else release-tool;
-        /// gather: the interpreter of the pages is of the newest release listed
-        require no_finding(state.findings, "release-pin") else release-pin;
         // end release-rules
         /// inspect: every link reaches a page and an anchor that exist
         require no_finding(state.findings, "broken-link") else broken-link;
@@ -254,19 +252,12 @@ system Production {
         {rule: "unchecked-spec", found: ["unchecked-spec b.md"]},
         {rule: "unknown-excerpt", found: ["unknown-excerpt b.md"]},
         {rule: "unknown-runner", found: ["unknown-runner b.md"]},
-        {
-            rule: "runner-version",
-            found: ["runner-version library/LibraryInBrowser", "release-pin 0.3.0"],
-        },
+        {rule: "runner-version", found: ["runner-version library/LibraryInBrowser"]},
         {rule: "unknown-file", found: ["unknown-file b.md"]},
         {rule: "stale-record", found: ["stale-record records/s.txt"]},
         {rule: "unknown-graph", found: ["unknown-graph b.md"]},
-        {
-            rule: "release-order",
-            found: ["release-order 0.3.0", "release-order 0.2.0", "release-pin 0.2.0"],
-        },
-        {rule: "release-tool", found: ["release-tool 0.3.0"]},
-        {rule: "release-pin", found: ["release-pin 0.2.0"]},
+        {rule: "release-order", found: ["release-order v0.1.0"]},
+        {rule: "release-tool", found: ["release-tool v0.1.0"]},
         {rule: "broken-link", found: ["broken-link a.html"]},
         {rule: "external-link", found: ["external-link a.html"]},
         {rule: "external-request", found: ["external-request a.html"]},
@@ -347,13 +338,20 @@ system Production {
         }
     }
 
-    /// A releases block lists every release, newest first.
+    /// A releases block lists every release of the tutorial, newest first, each with the titles of
+    /// its pages.
     #[steps_of(a-good-book-is-published)]
-    #[given_with({book: small_book({"b.md": "# B\n\n## Two\n\n```releases\n```\n"}, {})})]
+    #[given_with({
+        book: small_book(
+            {"b.md": "# B\n\n## Two\n\n```releases\n```\n"},
+            {releases: releases_and_one_more()},
+        )
+    })]
     scenario the-releases-are-listed {
         expect {
-            index_of(state.files["b.html"], "id=\"release-0-3-0\"")
-                < index_of(state.files["b.html"], "id=\"release-0-2-0\"");
+            index_of(state.files["b.html"], "id=\"release-v9-0-0\"")
+                < index_of(state.files["b.html"], "id=\"release-v0-1-0\"");
+            contains(state.files["b.html"], "How this tutorial is made");
         }
     }
 

@@ -1,9 +1,9 @@
-/// What changed in each release of the language, as the tutorial's pages list it: a release summed
-/// up from the semantic difference of each of its packages with the release before it
-/// (`entaxis-systems diff --json`, recorded by `task release`). A ```` ```releases ```` block of a
-/// text becomes the list here (releases_block); it is drawn by the component Releases (pages.spec)
-/// and styled by releases.css. Every number a page shows here is computed from the records; no page
-/// counts anything by hand.
+/// What changed in each release of the tutorial, as its pages list it: a release summed up from its
+/// record (`task release`), the semantic difference of each of its packages with the release before
+/// it (`entaxis-systems diff --json`) and each of its pages compared by its text. A ````
+/// ```releases ```` block of a text becomes the list here (releases_block); it is drawn by the
+/// component Releases (pages.spec) and styled by releases.css. Every number a page shows here is
+/// computed from the records; no page counts anything by hand.
 package tutorial-releases;
 
 /// The rank of a semantic version bump: none, patch, minor, major.
@@ -36,12 +36,8 @@ fn package_status(p: Any) -> String {
 }
 
 examples package_status {
-    case(
-        {diff: {a: {operand: "none/x.spec"}, b: {operand: "b/std/x.spec"}, declarations: []}},
-    ) => "added";
-    case(
-        {diff: {a: {operand: "a/std/x.spec"}, b: {operand: "b/std/x.spec"}, declarations: []}},
-    ) => "same";
+    case({diff: {a: {operand: "none/x.spec"}, b: {operand: "x"}, declarations: []}}) => "added";
+    case({diff: {a: {operand: "a/spec/x.spec"}, b: {operand: "x"}, declarations: []}}) => "same";
 }
 
 /// The first word of a value a difference reports, at most 60 characters of it.
@@ -94,8 +90,8 @@ fn declaration_summary(d: Any) -> Any {
     }
 }
 
-/// The changed packages of a release, largest bump first, else in the release's order; each with
-/// its counts of differences and its declarations.
+/// The changed packages of a release, largest bump first, else in the record's order; each with its
+/// file, its counts of differences and its declarations.
 fn changed_packages(ps: List<Any>) -> List<Any> {
     map(
         sort_by(
@@ -104,7 +100,7 @@ fn changed_packages(ps: List<Any>) -> List<Any> {
         ),
         |p| {
             name: p.package,
-            root: p.root,
+            file: p.file,
             bump: default(p.diff.bump, "none"),
             interface: p.diff.counts.interface,
             structure: p.diff.counts.structure,
@@ -114,52 +110,55 @@ fn changed_packages(ps: List<Any>) -> List<Any> {
     )
 }
 
+/// The pages of a release that were added, changed or removed (`status`), each with its title and
+/// file.
+fn pages_of(pages: List<Any>, status: String) -> List<Any> {
+    map(filter(pages, |p| p.status == status), |p| {title: p.title, file: p.file})
+}
+
+examples pages_of {
+    case(
+        [
+            {file: "a.md", title: "A", status: "changed"},
+            {file: "b.md", title: "B", status: "same"},
+        ],
+        "changed",
+    ) => [{title: "A", file: "a.md"}];
+}
+
 // excerpt release
-/// A release summed up from the semantic difference of each of its packages with the release before
-/// it: the packages added, removed, changed and the same, the declarations added, removed and
-/// changed, the differences of interface, structure and behaviour, the largest bump, and every
-/// changed package with its declarations, largest bump first.
+/// A release of the tutorial summed up from its record: its version, the one before, its day, its
+/// bump (the largest bump of its packages), the pages added, changed and removed with their titles,
+/// the packages added and removed, and every changed package with its declarations and bumps,
+/// largest bump first.
 fn release_summary(r: Any) -> Any {
     let ps = map(r.packages, |p| put(p, "status", package_status(p)));
-    let decls = flatten(map(ps, |p| p.diff.declarations));
     {
         version: r.version,
         previous: default(r.previous, ""),
         first: r.previous == null,
         date: default(r.date, ""),
-        tag: r.release.tag,
-        core: slice(r.release.core, 0, 8),
-        systems: slice(r.release.systems, 0, 8),
         tool: r.tool,
         anchor: "release-" + replace(r.version, ".", "-"),
         bump: default(fold(ps, null, |acc, p| larger_bump(acc, p.diff.bump)), "none"),
-        packages: len(ps),
-        added: count(ps, |p| p.status == "added"),
-        removed: count(ps, |p| p.status == "removed"),
-        changed: count(ps, |p| p.status == "changed"),
-        same: count(ps, |p| p.status == "same"),
-        declarations: sum(map(ps, |p| p.diff.b.declarations)),
-        declarations_added: count(decls, |d| d.status == "added"),
-        declarations_removed: count(decls, |d| d.status == "removed"),
-        declarations_changed: count(decls, |d| d.status == "changed"),
-        interface: sum(map(ps, |p| p.diff.counts.interface)),
-        structure: sum(map(ps, |p| p.diff.counts.structure)),
-        behaviour: sum(map(ps, |p| p.diff.counts.behaviour)),
+        pages_added: pages_of(r.pages, "added"),
+        pages_changed: pages_of(r.pages, "changed"),
+        pages_removed: pages_of(r.pages, "removed"),
         changed_packages: changed_packages(ps),
         added_packages: map(
             filter(ps, |p| p.status == "added"),
-            |p| {name: p.package, root: p.root, declarations: p.diff.b.declarations},
+            |p| {name: p.package, file: p.file, declarations: p.diff.b.declarations},
         ),
         removed_packages: map(
             filter(ps, |p| p.status == "removed"),
-            |p| {name: p.package, root: p.root, declarations: p.diff.a.declarations},
+            |p| {name: p.package, file: p.file, declarations: p.diff.a.declarations},
         ),
     }
 }
 
 // end release
-/// A releases block (a code block of the language `releases`) as every release of the book, newest
-/// first, each summed up from its record.
+/// A releases block (a code block of the language `releases`) as every release of the tutorial,
+/// newest first, each summed up from its record.
 fn releases_block(releases: List<Any>, labels: Any) -> Any {
     {kind: "releases", labels: labels, releases: map(reverse(releases), |r| release_summary(r))}
 }

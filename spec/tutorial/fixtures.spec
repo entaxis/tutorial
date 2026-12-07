@@ -75,7 +75,10 @@ fn breaking_fields(name: String) -> Any {
             files: ["index.md", "a.md"],
         }
     } else if name == "runner-version" {
-        {runtime: merge(tutorial_runtime(), {module: "AGFzbQEAAAA=", commit: "0000000"})}
+        {
+            runtime: merge(tutorial_runtime(), {module: "AGFzbQEAAAA=", commit: "0000000"}),
+            releases: [],
+        }
     } else if name == "stale-record" {
         {
             specs: {library: "package library;\n"},
@@ -86,16 +89,18 @@ fn breaking_fields(name: String) -> Any {
             },
         }
     } else if name == "release-order" {
-        {releases: reverse(tutorial_releases())}
+        {releases: [tutorial_releases()[0], tutorial_releases()[0]]}
     } else if name == "release-tool" {
         {
             releases: [
-                tutorial_releases()[0],
-                put(tutorial_releases()[1], "tool", "entaxis-systems 0.2.0 (commit a2732e34)"),
+                put(
+                    tutorial_releases()[0],
+                    "tool",
+                    "entaxis-systems 0.2.0 (commit a2732e34ff58b8a3cbc0b7a4a4542d93330a2e8f \
+                        clean)",
+                ),
             ],
         }
-    } else if name == "release-pin" {
-        {releases: [tutorial_releases()[0]]}
     } else if name == "low-contrast" {
         {theme: put(theme(), "light", put(theme().light, "muted", [170, 178, 184]))}
     } else if name == "pale-accent" {
@@ -103,6 +108,17 @@ fn breaking_fields(name: String) -> Any {
     } else {
         {}
     }
+}
+
+/// The releases of the tutorial and one more after the newest, made up from it: v9.0.0.
+fn releases_and_one_more() -> List<Any> {
+    tutorial_releases() + [
+        put(
+            put(last(tutorial_releases()), "previous", last(tutorial_releases()).version),
+            "version",
+            "v9.0.0",
+        ),
+    ]
 }
 
 /// A small book that breaks a rule, by the rule's name (or the book's own, breaking_fields).

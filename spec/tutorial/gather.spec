@@ -103,9 +103,9 @@ fn record_findings(texts: Any, specs: Any) -> List<Any> {
 }
 
 // end record
-/// What the list of releases breaks: a release that does not follow the one listed before it (or
-/// names another as its previous), a difference computed by a binary of another version, and an
-/// interpreter in the pages that is not of the newest release.
+/// What the list of the tutorial's releases breaks: a release that does not follow the one listed
+/// before it (or names another as its previous), and differences computed by another build than the
+/// entaxis release the tutorial is built on: the commit its interpreter module is of, a clean tree.
 fn release_findings(rs: List<Any>, runtime: Any) -> List<Any> {
     map(
         filter(
@@ -127,20 +127,13 @@ fn release_findings(rs: List<Any>, runtime: Any) -> List<Any> {
         + map(
             filter(
                 rs,
-                |r| !startswith(r.tool, "entaxis-systems " + r.version + " ")
-                    || r.release.version != r.version,
+                |r| !startswith(r.tool, "entaxis-systems ")
+                    || !contains(r.tool, "(commit " + runtime.commit + " clean,"),
             ),
-            |r| finding("release-tool", r.version, "computed by " + r.tool),
+            |r| finding(
+                "release-tool",
+                r.version,
+                "computed by " + r.tool + ", the tutorial is built on " + runtime.commit,
+            ),
         )
-        + (if len(rs) > 0 && last(rs).release.core != runtime.commit {
-            [
-                finding(
-                    "release-pin",
-                    last(rs).version,
-                    "of core " + last(rs).release.core + ", the module of " + runtime.commit,
-                ),
-            ]
-        } else {
-            []
-        })
 }

@@ -1,8 +1,8 @@
 # entaxis/tutorial
 
 A self-contained tutorial site about entaxis (what it is, how it differs from Lean, how its
-systems are tested and model-checked, what it does, what changed in each release), produced by a
-system written in entaxis. The owner, 2026-12-07: "write the production process of
+systems are tested and model-checked, what it does, what changed in each release of the tutorial),
+produced by a system written in entaxis. The owner, 2026-12-07: "write the production process of
 that website/tutorial in entaxis itself. everything needs to be formalized. content comes from
 markdown documents. content + structure must be seperated".
 
@@ -19,8 +19,8 @@ markdown documents. content + structure must be seperated".
   - `sources.spec`: the files the pages show besides the text, each list with its data-inputs, in
     book order: the packages excerpts may come from (`tutorial_specs`, every file of a package
     joined by `package_text`), the state graphs (`tutorial_graphs`), the runtime
-    (`tutorial_runtime`), the shown files (`tutorial_texts`), the release records oldest first
-    (`tutorial_releases`).
+    (`tutorial_runtime`), the shown files (`tutorial_texts`), the records of the tutorial's releases,
+    oldest first (`tutorial_releases`).
 - `spec/markdown.spec` (`tutorial-markdown`): the markdown reader (`read_markdown`: headings,
   paragraphs, fences with `key=value` info words, one-level lists, quotes with `[!NOTE]`-style
   alerts, pipe tables with `\|` escapes, breaks; inline code, strong, emphasis, links, images, no
@@ -54,8 +54,10 @@ markdown documents. content + structure must be seperated".
     `check-model --graph` graph as a drawing: one varying field a row, two a grid, more layers by
     depth; self-loops not drawn; a verdict's `path` lit); `graph_record` and `GraphRecord`.
   - `spec/releases.spec` (`tutorial-releases`), `spec/releases.css`: `releases_block` and
-    `release_summary` (a release record summed up: packages added, removed, changed, same;
-    declarations; interface, structure, behaviour; largest bump; changed packages with notes).
+    `release_summary` (a record of a release of the tutorial summed up: pages added, changed,
+    removed with their titles; packages added and removed; changed packages with their
+    declarations, notes and bumps, largest bump first; the release's bump, the largest of its
+    packages').
 - `spec/examples/library.spec` (`library`, world layer): the example package. `Branch` (two
   shelves, `keep` param) carries three properties, one of them the first draft (`keep` 0) expected
   `violated` with a 5-step path, and `explore { depth: 6; }`. Every `spec` code
@@ -75,19 +77,30 @@ markdown documents. content + structure must be seperated".
   entaxis, not Python (the owner, 2026-12-07); a sed of it stripped `ms` from the first graph of a
   line only. A ```` ```graph name=<record> <param>=<value> ```` block draws the graph of that
   record built with those params (none: the graph of no params).
-- `records/releases/<version>.json`: what changed in a release of entaxis, `task release
-  DIST=<unpacked> PREV=<unpacked before>` (`tutorial-tools/ReleaseRecord`, scenario `record`):
-  `diff --json` of every package of `pillars` and `std` (found at every level, paired by package
-  name, names in the order of the first records: `-` and `_` weigh nothing first, `rr_order`)
-  against the release before, by the release's own binary (`-p dist`, its `bin` on the search
-  path), all differences in one `exec_all` (`JOBS` at once, default 1); operands named `a/`, `b/`,
-  `none/` (a stub for a package one side lacks) in place of the directories given (`rr_operands`);
-  the date is the release commit's day in UTC, read by `entaxis-systems repo log` (no git
-  program); every value a JSON text by `to_json`, each difference as `diff` printed it. Both
-  release directories are read as `confine.homes` named by `TUTORIAL_RELEASE` and
-  `TUTORIAL_RELEASE_BEFORE` (the task sets them). The first release against nothing. A record
-  needs an entry in `tutorial_releases` and a `data-input` (`spec/tutorial-outline/sources.spec`). A ```` ```releases ```` block lists
-  them. 0.3.0 against 0.2.0 (88 packages) and 0.2.0 alone are written byte for byte as before.
+- `records/releases/<version>.json`: what changed in a release of this tutorial (the owner,
+  2026-12-07: "the 'what has changed' was meant for the tutorial, not for entaxis"). A release is
+  a tag `vX.Y.Z` of this repository. `task release VERSION=vX.Y.Z PREV=vA.B.C` records the working
+  tree against tag PREV (then the release commit, then its tag); `REV=<tag>` records an existing
+  release from its tag, `PREV` empty for the first (`tutorial-tools/ReleaseRecord`, scenario
+  `record`). Fields: `version`, `previous` (null for the first), `date` (the tagged commit's day
+  in UTC by `repo log`, or the day the working tree is recorded, by the clock), `tool` (`--version`
+  of the `entaxis-systems` that compared), `pages` (every `content/*.md`: `file`, `title`, `status`
+  added/removed/changed/same by the digest of its text), `packages` (every package of `spec/**`,
+  paired by package name: `package`, `file` of its root, `diff` as `diff --json` printed it).
+  Revisions are read by the CLI's own git (`entaxis-cli` `archive` = `repo archive` into
+  `build/release-record/a` and `b`, `commit-time` = `repo log`), no git program. The world of the
+  differences is the release's: the roots of its `entaxis.world.yaml` in its tree (a `../` root
+  as it is) plus `pillars` and `std` of `ENTAXIS`. The release's side of a pair is the package by
+  name (parts loaded); the side before is its root file in the tree with its parts joined to it
+  (`rr_joined`: `diff <file>` and `diff <pkg>@<rev>` read the root file alone, without parts), a
+  side without the package a stub `package <p>;`; operands named `a/` and `none/` (`rr_operands`).
+  All differences in one `exec_all` (`JOBS` at once, default 1). A record needs an entry in
+  `tutorial_releases` and a `data-input` (`spec/tutorial-outline/sources.spec`); a ```` ```releases
+  ```` block lists them. Rules: `release-order` (each release follows the one listed before it and
+  names it), `release-tool` (each record's `tool` is `entaxis-systems` at commit
+  `tutorial_runtime().commit`, clean: the entaxis release the tutorial is built on). After moving
+  to a newer entaxis release, write every record again from its tag (`REV`, `PREV`). The old
+  rule `release-pin` is gone: the runner's pin is held by `runner-version`.
 - `site/`: the generated site. Never hand-edit. Opens from the file system; no server needed
   (`fetch` and file Workers are blocked on `file://`, so data comes as scripts and the Worker from a
   Blob).
@@ -133,7 +146,8 @@ markdown documents. content + structure must be seperated".
   with recorded answers replay each tool offline (`a-graph-is-recorded`, `a-release-is-recorded`,
   `a-session-is-replayed`, ...).
 - `spec/vendors/entaxis-cli.spec` (`entaxis-cli`): `entaxis-systems` as an installed program
-  (`version`, `check-model`, `diff-all` over `exec_all`, `commit-time` by `repo log`); `bin`, the
+  (`version`, `check-model`, `diff-all` over `exec_all`, `commit-time` by `repo log`, `archive` by
+  `repo archive`); `bin`, the
   release's binary directory, is the only search path of each command. `spec/vendors/docker.spec`
   (`docker`): `build`, `run`, `port`, `restart`, `logs`, `remove`, `remove-volume`, `follow` (a
   `spawn` of `docker logs --follow --since` that returns at a line), `unfollow`, `compose`,
@@ -227,9 +241,9 @@ New rule, so `task check` passes:
   unit and the graphs written again and compared, and the realizations of `entaxis.world.yaml`
   (script, report, `site/`) held to a fresh realization (`batch --check`, ES520/ES521).
 - `task graphs`: the state graphs again, after a change to `spec/examples/library.spec`.
-- `task release DIST=... PREV=...`: a new release record. Both releases unpacked; one `diff` per
-  package with its scenarios run (88 for 0.3.0: about a minute with `JOBS=1`); start it in the
-  background.
+- `task release VERSION=vX.Y.Z PREV=vA.B.C`: the record of a release of the tutorial made from
+  the working tree, before its commit and tag; `REV=<tag>` for an existing release. One `diff`
+  per package with its scenarios run; start it in the background.
 - `task session`, `task library-session` (each builds its image first), `task image-check`,
   `task library-image-check`: with `LABEL=claude.pid=$CLAUDE_PID` on this machine.
 - `task unit`: the browser unit again, after a change to `spec/examples/library.spec`.

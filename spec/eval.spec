@@ -271,6 +271,51 @@ examples ev_declaration_text {
     ) => "system Shelf changed (major): operation lend removed, narrows";
 }
 
+/// The items of a release of one kind in words: what they are, then each; nothing when there are
+/// none.
+fn ev_items(label: String, items: List<String>) -> String {
+    if len(items) == 0 { "" } else { " " + label + ": " + join_with(items, ", ") + "." }
+}
+
+examples ev_items {
+    case("Pages added", ["A (a.md)", "B (b.md)"]) => " Pages added: A (a.md), B (b.md).";
+    case("Pages removed", []) => "";
+}
+
+/// Pages of a release in words: each title with its file.
+fn ev_page_texts(pages: List<Any>) -> List<String> {
+    map(pages, |p| p.title + " (" + p.file + ")")
+}
+
+/// A release of the tutorial as the page lists it, in words: its version, day and the release
+/// before, its bump, the pages added, changed and removed with their titles, the packages added and
+/// removed, and each changed package with its bump and its declarations.
+fn ev_release_text(r: Any) -> String {
+    "[Release " + r.version + (if r.date == "" { "" } else { " of " + r.date })
+        + (if r.first { ", the first" } else { ", after " + r.previous })
+        + "; bump "
+        + r.bump
+        + "."
+        + ev_items("Pages added", ev_page_texts(r.pages_added))
+        + ev_items("Pages changed", ev_page_texts(r.pages_changed))
+        + ev_items("Pages removed", ev_page_texts(r.pages_removed))
+        + ev_items("Packages added", pluck(r.added_packages, "name"))
+        + ev_items("Packages removed", pluck(r.removed_packages, "name"))
+        + (if len(r.changed_packages) == 0 {
+            ""
+        } else {
+            " Packages changed:" + join_with(
+                map(
+                    r.changed_packages,
+                    |p| "\n- " + p.name + " (" + p.bump + "): "
+                        + join_with(map(p.declarations, |d| ev_declaration_text(d)), "; "),
+                ),
+                "",
+            )
+        })
+        + "]"
+}
+
 /// A block of a page as the reader gets it: text as text, code as a fenced block, and a drawing or
 /// an interactive part as the words that describe it.
 fn ev_block_text(b: Any) -> String {
@@ -330,35 +375,7 @@ fn ev_block_text(b: Any) -> String {
             )
             + ".]"
     } else if b.kind == "releases" {
-        join_with(
-            map(
-                b.releases,
-                |r| "[Release " + r.version + (if r.date == "" { "" } else { " of " + r.date })
-                    + ": "
-                    + str(r.packages)
-                    + " packages, "
-                    + str(r.added)
-                    + " added, "
-                    + str(r.changed)
-                    + " changed, "
-                    + str(r.removed)
-                    + " removed, "
-                    + str(r.same)
-                    + " the same; largest bump "
-                    + r.bump
-                    + ". Changed:"
-                    + join_with(
-                        map(
-                            r.changed_packages,
-                            |p| "\n- " + p.name + " (" + p.bump + "): "
-                                + join_with(map(p.declarations, |d| ev_declaration_text(d)), "; "),
-                        ),
-                        "",
-                    )
-                    + "]",
-            ),
-            "\n",
-        )
+        join_with(map(b.releases, |r| ev_release_text(r)), "\n")
     } else {
         "---"
     }

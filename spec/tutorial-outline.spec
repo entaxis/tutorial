@@ -147,7 +147,7 @@ data-input how_this_site_is_made_md {
     file: "../content/how-this-site-is-made.md";
 }
 
-/// Chapter: what changed in each release of entaxis.
+/// Chapter: what changed in each release of this tutorial.
 data-input what_changed_md {
     file: "../content/what-changed.md";
 }

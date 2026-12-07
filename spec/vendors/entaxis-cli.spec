@@ -1,7 +1,8 @@
 /// The entaxis command line, `entaxis-systems`, as an installed program: the state graph the model
-/// checker writes, the semantic difference of two package files as JSON, the build a binary is, and
-/// the time of a commit, read by the binary's own git code. Which release runs is the directory of
-/// its binaries (`bin`), the only directory on the search path of each command it starts.
+/// checker writes, the semantic difference of two packages as JSON, the build a binary is, and the
+/// files and the time of a commit, read by the binary's own git code. Which release runs is the
+/// directory of its binaries (`bin`), the only directory on the search path of each command it
+/// starts.
 package entaxis-cli;
 use computer-science, boundary;
 
@@ -41,7 +42,8 @@ examples ec_check_model {
     ) => ["entaxis-systems", "check-model", "lib/Shelf", "--graph", "g.json"];
 }
 
-/// The semantic difference of two package files as JSON, the runs it makes kept under `home`.
+/// The semantic difference of two packages as JSON, each a package file or the name of a package of
+/// the world, the runs it makes kept under `home`.
 fn ec_diff(world: List<String>, home: String, a: String, b: String) -> List<String> {
     ["entaxis-systems"] + ec_world(world) + ["--run-home", home, "diff", a, b, "--json"]
 }
@@ -65,9 +67,30 @@ examples ec_diff {
          ];
 }
 
-/// The time a commit was written, in seconds since 1970, read by the binary's own git code.
+/// The time of a commit and of each commit before it, newest first, in seconds since 1970, read by
+/// the binary's own git code.
 fn ec_commit_time(repo: String, commit: String) -> List<String> {
-    ["entaxis-systems", "repo", "-C", repo, "log", "--format", "%at", commit + "~1.." + commit]
+    ["entaxis-systems", "repo", "-C", repo, "log", "--format", "%at", commit]
+}
+
+examples ec_commit_time {
+    case(
+        ".",
+        "v0.1.0",
+    ) => ["entaxis-systems", "repo", "-C", ".", "log", "--format", "%at", "v0.1.0"];
+}
+
+/// The files of a revision of a repository written under a directory, by the binary's own git code.
+fn ec_archive(repo: String, rev: String, out: String) -> List<String> {
+    ["entaxis-systems", "repo", "-C", repo, "archive", rev, out]
+}
+
+examples ec_archive {
+    case(
+        ".",
+        "v0.1.0",
+        "build/a",
+    ) => ["entaxis-systems", "repo", "-C", ".", "archive", "v0.1.0", "build/a"];
 }
 
 /// What a command that failed left: its words, its exit and the start of its error. Nothing when it
@@ -107,6 +130,8 @@ system EntaxisSystems {
         diffs: List<String> = [];
         /// When the commit asked about was written, in seconds since 1970; 0 when not read.
         commit_time: Int = 0;
+        /// The directories revisions were written under.
+        archives: List<String> = [];
         failures: List<String> = [];
     }
 
@@ -188,12 +213,33 @@ system EntaxisSystems {
         }
     {
         let at = if default(answer.exit, 1) == 0 {
-            default(parse_number(trim(default(answer.stdout, ""))), 0)
+            default(parse_number(split(trim(default(answer.stdout, "")), "\n")[0]), 0)
         } else {
             0
         };
         update {
             commit_time: at,
+            runs: state.runs + 1,
+        }
+    }
+
+    /// Write the files of a revision of a repository under the directory `out`.
+    operation archive(repo: String, rev: String, out: String)
+        answers { exit: Int, stdout: String, stderr: String }
+        via boundary::exec {
+            argv: ec_archive(repo, rev, out),
+            stdin: "",
+            env: ec_env(params.bin),
+        }
+    {
+        let exit = default(answer.exit, 0);
+        update {
+            archives: state.archives + (if exit == 0 { [out] } else { [] }),
+            failures: state.failures + ec_failure(
+                "repo archive " + rev,
+                exit,
+                default(answer.stderr, ""),
+            ),
             runs: state.runs + 1,
         }
     }

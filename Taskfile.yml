@@ -65,18 +65,15 @@ tasks:
       - '{{.RUN}} --system tutorial-tools/Graphs --scenario write -p bin={{.ENTAXIS}}/bin --execute'
 
   release:
-    desc: 'Record what changed in a release of entaxis into records/releases/<version>.json (tutorial-tools/ReleaseRecord): the semantic difference of each package of its pillars and std from the release before it. task release DIST=<unpacked release> PREV=<unpacked release before it>, PREV empty for the first release; JOBS differences at once (default 1), REPO the repository of the release commit (default two levels above DIST). Then add the record to tutorial_releases in spec/tutorial-outline/sources.spec.'
+    desc: 'Record what changed in a release of this tutorial into records/releases/<VERSION>.json (tutorial-tools/ReleaseRecord): the semantic difference of every package of spec/ with the one of the release PREV, and every page of content/ compared by its text, computed by the entaxis release the tutorial is built on (ENTAXIS). A release is a tag vX.Y.Z of this repository. The release being made is the working tree: task release VERSION=vX.Y.Z PREV=vA.B.C, then the release commit, then its tag. An existing release: REV=<its tag>; PREV empty for the first. JOBS differences at once (default 1). Then add the record to tutorial_releases in spec/tutorial-outline/sources.spec.'
     requires:
-      vars: [DIST]
+      vars: [VERSION]
     vars:
       PREV: '{{.PREV | default ""}}'
-      REPO: '{{.REPO | default ""}}'
-    env:
-      TUTORIAL_RELEASE: '{{.DIST}}'
-      TUTORIAL_RELEASE_BEFORE: '{{.PREV}}'
+      REV: '{{.REV | default ""}}'
     cmds:
       - rm -rf build/release-record
-      - '{{.RUN}} --system tutorial-tools/ReleaseRecord --scenario record -p dist={{.DIST}} -p prev={{.PREV}} -p repo={{.REPO}} -p at_once={{.JOBS}} --execute'
+      - '{{.RUN}} --system tutorial-tools/ReleaseRecord --scenario record -p version={{.VERSION}} -p prev={{.PREV}} -p rev={{.REV}} -p dist={{.ENTAXIS}} -p at_once={{.JOBS}} --execute'
 
   image-context:
     internal: true

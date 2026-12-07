@@ -60,13 +60,12 @@ fn tutorial_texts() -> Any {
 }
 
 // excerpt releases
-/// Every release of entaxis, oldest first, each with the semantic difference of every package of
-/// its pillars and std from the release before it, computed by the release's own binary (`task
-/// release`). A new release adds its record here; the production refuses a list out of order, a
-/// difference computed by another binary, and an interpreter in the pages that is not of the newest
-/// release.
+/// Every release of this tutorial, oldest first, each with the semantic difference of every package
+/// of the tutorial from the release before it and its pages compared by their text (`task
+/// release`). A new release adds its record here; the production refuses a list out of order and a
+/// difference computed by another entaxis than the release the tutorial is built on.
 fn tutorial_releases() -> List<Any> {
-    [release_0_2_0(), release_0_3_0()]
+    [release_v0_1_0(), release_v0_2_0()]
 }
 
 // end releases
@@ -121,12 +120,12 @@ data-input library_session {
     file: "../records/deploy/library-session.txt";
 }
 
-/// What changed in release 0.2.0, the first: every package of its pillars and std, new.
-data-input release_0_2_0 {
-    file: "../records/releases/0.2.0.json";
+/// What changed in release v0.1.0 of the tutorial, the first: every package and every page, new.
+data-input release_v0_1_0 {
+    file: "../records/releases/v0.1.0.json";
 }
 
-/// What changed in release 0.3.0, from 0.2.0.
-data-input release_0_3_0 {
-    file: "../records/releases/0.3.0.json";
+/// What changed in release v0.2.0 of the tutorial, against v0.1.0.
+data-input release_v0_2_0 {
+    file: "../records/releases/v0.2.0.json";
 }

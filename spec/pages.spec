@@ -24,7 +24,7 @@ use html, tutorial-markdown, tutorial-design;
 //     Code > Token
 //     Runner: RunnerScenario, RunnerControl > RunnerField, RunnerPart > RunnerValue
 //     StateGraph: GraphVerdict
-//     Releases > Release: ReleaseStat, ReleasePackage > ReleaseDecl > ReleaseNote, ReleaseChip
+//     Releases > Release: ReleasePage, ReleasePackage > ReleaseDecl > ReleaseNote, ReleaseChip
 
 // excerpt doc
 /// A whole page: its head (title, description, icon, the one style sheet), then the bar, the page's
@@ -417,15 +417,15 @@ component GraphVerdict(v: Any) {
     </li>
 }
 
-/// Every release, newest first. Its data: releases_block (releases.spec).
+/// Every release of the tutorial, newest first. Its data: releases_block (releases.spec).
 component Releases(b: Any) {
     <div class="rel-list"><Each of={b.releases} as="r"><Release r={r} labels={b.labels}/></Each></div>
 }
 
 // excerpt release
-/// A release: its version, date and bump; its packages added, changed, removed and the same; its
-/// declarations and differences counted; every changed package with its declarations; the packages
-/// added and removed; the binary that computed it and the tag it was released under.
+/// A release of the tutorial: its version, bump, day and the release before; the pages added,
+/// changed and removed with their titles; every changed package with its declarations; the packages
+/// added and removed; the entaxis that computed it.
 component Release(r: Any, labels: Any) {
     <section class="rel" id={r.anchor}>
         <header class="rel-head">
@@ -437,19 +437,18 @@ component Release(r: Any, labels: Any) {
             </p>
         </header>
         <If test={r.first}><p class="rel-first">{labels.first}</p></If>
-        <dl class="rel-stats">
-            <ReleaseStat n={r.packages} label={labels.packages}/>
-            <ReleaseStat n={r.added} label={labels.added}/>
-            <ReleaseStat n={r.changed} label={labels.changed}/>
-            <ReleaseStat n={r.removed} label={labels.removed}/>
-            <ReleaseStat n={r.same} label={labels.same}/>
-        </dl>
-        <dl class="rel-stats rel-stats-quiet">
-            <ReleaseStat n={r.declarations} label={labels.declarations}/>
-            <ReleaseStat n={r.interface} label={labels.interface}/>
-            <ReleaseStat n={r.structure} label={labels.structure}/>
-            <ReleaseStat n={r.behaviour} label={labels.behaviour}/>
-        </dl>
+        <If test={len(r.pages_added) > 0}>
+            <h4>{labels.new_pages}</h4>
+            <ul class="rel-pages"><Each of={r.pages_added} as="p"><ReleasePage p={p}/></Each></ul>
+        </If>
+        <If test={len(r.pages_changed) > 0}>
+            <h4>{labels.changed_pages}</h4>
+            <ul class="rel-pages"><Each of={r.pages_changed} as="p"><ReleasePage p={p}/></Each></ul>
+        </If>
+        <If test={len(r.pages_removed) > 0}>
+            <h4>{labels.removed_pages}</h4>
+            <ul class="rel-pages"><Each of={r.pages_removed} as="p"><ReleasePage p={p}/></Each></ul>
+        </If>
         <If test={len(r.changed_packages) > 0}>
             <h4>{labels.changed_packages}</h4>
             <ul class="rel-packages"><Each of={r.changed_packages} as="p"><ReleasePackage p={p} labels={labels}/></Each></ul>
@@ -462,23 +461,23 @@ component Release(r: Any, labels: Any) {
             <h4>{labels.removed_packages}</h4>
             <ul class="rel-chips"><Each of={r.removed_packages} as="p"><ReleaseChip p={p}/></Each></ul>
         </If>
-        <p class="rel-tool"><span>{labels.computed}</span><code>{r.tool}</code><span>{labels.tag}</span><code>{r.tag}</code></p>
+        <p class="rel-tool"><span>{labels.computed}</span><code>{r.tool}</code></p>
     </section>
 }
 // end release
 
-/// A figure of a release.
-component ReleaseStat(n: Any, label: String) {
-    <div class="rel-stat"><dt>{label}</dt><dd>{n}</dd></div>
+/// A page of a release: its title and its file.
+component ReleasePage(p: Any) {
+    <li><span class="rel-page-title">{p.title}</span><code class="rel-file">{p.file}</code></li>
 }
 
-/// A changed package, folded: its name, root, bump and counts; open, its declarations.
+/// A changed package, folded: its name, file, bump and counts; open, its declarations.
 component ReleasePackage(p: Any, labels: Any) {
     <li>
         <details class="rel-pkg">
             <summary>
                 <code class="rel-name">{p.name}</code>
-                <span class="rel-root">{p.root}</span>
+                <span class="rel-file">{p.file}</span>
                 <span class={`rel-bump rel-bump-${p.bump}`}>{p.bump}</span>
                 <span class="rel-counts">{str(p.interface) + " " + labels.interface + " · " + str(p.structure) + " " + labels.structure + " · " + str(p.behaviour) + " " + labels.behaviour}</span>
             </summary>

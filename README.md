@@ -1,12 +1,13 @@
 # Entaxis tutorial
 
 A tutorial about entaxis: what it is, how it differs from Lean, how its systems are tested and
-model-checked, what you can do with it, and what changed in each release. The
+model-checked, what you can do with it, and what changed in each release of the tutorial. The
 site in `site/` is self-contained: open `site/index.html` in a browser. It loads nothing from
 another host and follows the light or dark setting of the system. The chapter "Run it in your
 browser" runs the example library on the language's interpreter compiled to WebAssembly, in the
 page. The chapter "The state space" draws the state graphs the model checker wrote, and "What
-changed in each release" lists the semantic difference of every package of each release.
+changed in each release of this tutorial" lists, for each release (a tag `vX.Y.Z`), the pages it
+added, changed and removed and the semantic difference of every package of the tutorial.
 
 Read it at https://entaxis.github.io/tutorial/. The workflow `.github/workflows/site.yml` checks
 and builds the site on every push and pull request, and publishes it from `main`. To build it
@@ -24,7 +25,7 @@ look is `spec/design.spec`, the style sheet's rules in `spec/*.css` and the comp
 `spec/pages.spec`. Every example on the pages is cut from `spec/examples/library.spec`, which the
 language checks and tests.
 
-The records the pages show (state graphs, release differences, container sessions) are written by
+The records the pages show (state graphs, the tutorial's releases, container sessions) are written by
 systems in entaxis too, in `spec/tools.spec`, which start `entaxis-systems` and `docker` through
 the vendor packages in `spec/vendors/`. There are no scripts: each task runs one of these systems
 with `entaxis-systems run ... --execute`.
@@ -36,9 +37,11 @@ with `entaxis-systems run ... --execute`.
   records the session the chapter "Deploy the shelf as a web service" shows. `task library-image`
   and `task library-session` do the same for the two containers of the chapter "A page and two
   containers". They need Docker; `LABEL=key=value` labels the containers.
-- `task release DIST=<unpacked release> PREV=<unpacked release before it>` records a new release
-  into `records/releases/`; then give it a `data-input` and an entry in `tutorial_releases`, both
-  in `spec/tutorial-outline/sources.spec`.
+- A release of the tutorial is a tag `vX.Y.Z`. `task release VERSION=vX.Y.Z PREV=<tag before>`
+  records the working tree as that release into `records/releases/`; give the record a
+  `data-input` and an entry in `tutorial_releases`, both in `spec/tutorial-outline/sources.spec`,
+  then make the release commit and tag it. `REV=<tag>` records an existing release from its tag
+  (`PREV` empty for the first).
 
 A new chapter:
 

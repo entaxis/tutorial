@@ -16,10 +16,10 @@ Each kind of source has its own place:
 | `spec/tutorial.spec`, `spec/tutorial/` | the stages, the rules and the scenarios that hold them | entaxis |
 | `spec/runner.spec`, `spec/runner.js`, `spec/runner.css` | the scenario runner: its data, page script and style | entaxis; JavaScript; CSS |
 | `spec/charts.spec`, `spec/charts.css` | the layout of a state graph and the records the graphs are kept as | entaxis; CSS |
-| `spec/releases.spec`, `spec/releases.css` | the summary of a release | entaxis; CSS |
+| `spec/releases.spec`, `spec/releases.css` | the summary of a release of this tutorial | entaxis; CSS |
 | `spec/eval.spec`, `spec/vendors/` | the walkthrough: a model reads the site as a newcomer and says what it learned | entaxis |
 | `runtime/` | the browser unit of the library and the interpreter as WebAssembly | written by `task unit` and `task module` |
-| `records/` | the state graphs of the library, what changed in each release, and the sessions with the containers | written by `task graphs`, `task release`, `task session` and `task library-session` |
+| `records/` | the state graphs of the library, what changed in each release of this tutorial, and the sessions with the containers | written by `task graphs`, `task release`, `task session` and `task library-session` |
 | `deploy/` | the Dockerfiles of the shelf's image and the library's, and the compose file of the library's two containers | Dockerfile, compose |
 | `spec/examples/` | the packages `library` and `library-web`, which every example on these pages is cut from | entaxis, `library-web` with JSX |
 

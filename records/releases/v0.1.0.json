@@ -1,0 +1,5600 @@
+{
+"version": "v0.1.0",
+"previous": null,
+"date": "2026-12-07",
+"tool": "entaxis-systems 0.3.0 (commit f02aa549db809671950878e455ccab2b8e1bf60a clean, kernel sha256:4a48b211ddd2dbcd69ee6244f277579d4fccd6a3bf0654bf094a2fe646e0e281)",
+"pages": [
+{"file": "a-first-system.md", "title": "A first system", "status": "added"},
+{"file": "a-page-and-two-containers.md", "title": "A page, and the library in two containers", "status": "added"},
+{"file": "contracts-and-parts.md", "title": "Contracts, ports and parts", "status": "added"},
+{"file": "deploy-a-web-service.md", "title": "Deploy the shelf as a web service", "status": "added"},
+{"file": "developer-tools.md", "title": "Developer tools", "status": "added"},
+{"file": "entaxis-and-lean.md", "title": "Entaxis and Lean", "status": "added"},
+{"file": "functions-and-unknowns.md", "title": "Functions and unknowns", "status": "added"},
+{"file": "how-this-site-is-made.md", "title": "How this tutorial is made", "status": "added"},
+{"file": "index.md", "title": "Systems you can check, run and build", "status": "added"},
+{"file": "run-it-in-your-browser.md", "title": "Run it in your browser", "status": "added"},
+{"file": "scenarios-and-tests.md", "title": "Scenarios and tests", "status": "added"},
+{"file": "the-state-space.md", "title": "The state space", "status": "added"},
+{"file": "what-changed.md", "title": "What changed in each release", "status": "added"},
+{"file": "what-is-entaxis.md", "title": "What entaxis is", "status": "added"},
+{"file": "what-you-can-do.md", "title": "What you can do with it", "status": "added"}
+],
+"packages": [
+{"package": "claude-code", "file": "spec/vendors/claude-code.spec", "diff": {
+  "a": {
+    "operand": "none/claude-code.spec",
+    "package": "claude-code",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "claude-code",
+    "package": "claude-code",
+    "problems": 0,
+    "declarations": 5
+  },
+  "declarations": [
+    {
+      "section": "contracts",
+      "a": null,
+      "b": "claude-code/headless-turns",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "contract added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "domains",
+      "a": null,
+      "b": "claude-code/language-model-cli",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "domain added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "claude-code/cc_argv",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "claude-code/cc_reply",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "claude-code/ClaudeCode",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 5,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "docker", "file": "spec/vendors/docker.spec", "diff": {
+  "a": {
+    "operand": "none/docker.spec",
+    "package": "docker",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "docker",
+    "package": "docker",
+    "problems": 0,
+    "declarations": 9
+  },
+  "declarations": [
+    {
+      "section": "domains",
+      "a": null,
+      "b": "docker/container-cli",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "domain added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "docker/dk_address",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "docker/dk_build",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "docker/dk_compose",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "docker/dk_failure",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "docker/dk_label",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "docker/dk_labels",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "docker/dk_run",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "docker/Docker",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 9,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "entaxis-cli", "file": "spec/vendors/entaxis-cli.spec", "diff": {
+  "a": {
+    "operand": "none/entaxis-cli.spec",
+    "package": "entaxis-cli",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "entaxis-cli",
+    "package": "entaxis-cli",
+    "problems": 0,
+    "declarations": 8
+  },
+  "declarations": [
+    {
+      "section": "domains",
+      "a": null,
+      "b": "entaxis-cli/specification-cli",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "domain added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "entaxis-cli/ec_check_model",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "entaxis-cli/ec_commit_time",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "entaxis-cli/ec_diff",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "entaxis-cli/ec_env",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "entaxis-cli/ec_failure",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "entaxis-cli/ec_world",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "entaxis-cli/EntaxisSystems",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 8,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "library", "file": "spec/examples/library.spec", "diff": {
+  "a": {
+    "operand": "none/library.spec",
+    "package": "library",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "library",
+    "package": "library",
+    "problems": 0,
+    "declarations": 9
+  },
+  "declarations": [
+    {
+      "section": "contracts",
+      "a": null,
+      "b": "library/lending",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "contract added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "domains",
+      "a": null,
+      "b": "library/lending",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "domain added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "library/late_fee",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library/Branch",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library/Desk",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library/Library",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library/LibraryInBrowser",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library/Shelf",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library/ShelfService",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 9,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "library-web", "file": "spec/examples/library-web.spec", "diff": {
+  "a": {
+    "operand": "none/library-web.spec",
+    "package": "library-web",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "library-web",
+    "package": "library-web",
+    "problems": 0,
+    "declarations": 9
+  },
+  "declarations": [
+    {
+      "section": "components",
+      "a": null,
+      "b": "library-web/DeskPage",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "elements",
+      "a": null,
+      "b": "library-web/form",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "element added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library-web/DeskApart",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library-web/DeskWeb",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library-web/LibraryApart",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library-web/LibraryFront",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library-web/LibraryTwoProcesses",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library-web/LibraryWeb",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "library-web/ShelfOverHttp",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 9,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial", "file": "spec/tutorial.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial.spec",
+    "package": "tutorial",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial",
+    "package": "tutorial",
+    "problems": 0,
+    "declarations": 42
+  },
+  "declarations": [
+    {
+      "section": "contracts",
+      "a": null,
+      "b": "tutorial/publishable",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "contract added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "domains",
+      "a": null,
+      "b": "tutorial/tutorial-production",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "domain added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/book_chapters",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/breaking_book",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/breaking_fields",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/breaking_texts",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/chapter_page",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/close_braces",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/code_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/dedent",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/excerpt",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/expand_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/fill_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/finding",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/found_in_time",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/gather_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/heading_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/home_page",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/inspect_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/is_excerpt_mark",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/leaves_site",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/link_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/link_reaches",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/navigation",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/no_finding",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/page_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/parse_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/parse_page",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/provenance",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/reading_minutes",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/record_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/region",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/release_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/roman",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/rules",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/script_is_site_file",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/shown_text",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/site_files",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/small_book",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial/two_digits",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial/Production",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "types",
+      "a": null,
+      "b": "tutorial/Stage",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "type added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 42,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-charts", "file": "spec/charts.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-charts.spec",
+    "package": "tutorial-charts",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-charts",
+    "package": "tutorial-charts",
+    "problems": 0,
+    "declarations": 22
+  },
+  "declarations": [
+    {
+      "section": "domains",
+      "a": null,
+      "b": "tutorial-charts/tutorial-records",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "domain added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/arc_path",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/arrow_tips",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/axis_ticks",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/charts_css",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/counterexample",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/drawing_plan",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/drawn_move",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/drawn_state",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/graph_axes",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/graph_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/graph_drawing",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/graph_named",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/graph_record",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/graph_record_text",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/graph_words",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/grid",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/px",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/state_cell",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/transitions",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-charts/verdict_line",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-charts/GraphRecord",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 22,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-design", "file": "spec/design.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-design.spec",
+    "package": "tutorial-design",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-design",
+    "package": "tutorial-design",
+    "problems": 0,
+    "declarations": 19
+  },
+  "declarations": [
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/brand",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/code_colours",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/contrast",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/contrast_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/css_hex",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/css_rgb",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/custom_properties",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/dark_tokens",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/design_css",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/hex_digit",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/light_tokens",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/linear_channel",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/luminance",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/mark_pairs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/media_css",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/pair_findings",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/style_sheet",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/text_pairs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-design/theme",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 19,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-eval", "file": "spec/eval.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-eval.spec",
+    "package": "tutorial-eval",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-eval",
+    "package": "tutorial-eval",
+    "problems": 0,
+    "declarations": 37
+  },
+  "declarations": [
+    {
+      "section": "domains",
+      "a": null,
+      "b": "tutorial-eval/tutorial-evaluation",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "domain added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_2",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_block_text",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_declaration_text",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_dollars",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_early_terms",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_flow",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_flows",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_glossary",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_kpi_table",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_kpis",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_markdown",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_met",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_pages",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_prompt",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_prose",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_prose_runs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_readers",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_reading",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_report",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_runs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_schema",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_sentences",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_system",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_targets",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_text_kpis",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_unresolved",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_uses",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_walk_path",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/ev_words",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/walk_kpis",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/walk_report",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-eval/walk_script",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-eval/Reader",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-eval/Report",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-eval/Script",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-eval/Walkthrough",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 37,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-markdown", "file": "spec/markdown.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-markdown.spec",
+    "package": "tutorial-markdown",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-markdown",
+    "package": "tutorial-markdown",
+    "problems": 0,
+    "declarations": 28
+  },
+  "declarations": [
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/block_text",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/blocks_so_far",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/close_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/code_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/heading_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/highlight",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/highlight_sh",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/highlight_spec",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/inline_runs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/line_kind",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/line_outside_fence",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/list_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/merge_runs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/para_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/paragraphs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/piece_runs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/plain_text",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/quote_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/read_line",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/read_markdown",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/slug",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/spec_keywords",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/spec_token_class",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/table_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/table_cells",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/text_runs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/token_run",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-markdown/word_count",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 28,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-outline", "file": "spec/tutorial-outline.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-outline.spec",
+    "package": "tutorial-outline",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-outline",
+    "package": "tutorial-outline",
+    "problems": 0,
+    "declarations": 36
+  },
+  "declarations": [
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/a_first_system_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/a_page_and_two_containers_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/branch_graph",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/content_files",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/contracts_and_parts_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/deploy_a_web_service_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/developer_tools_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/entaxis_and_lean_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/entaxis_systems_wasm",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/functions_and_unknowns_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/how_this_site_is_made_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/index_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/library_compose",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/library_dockerfile",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/library_in_browser_unit",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/library_session",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/package_text",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/release_0_2_0",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/release_0_3_0",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/run_it_in_your_browser_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/scenarios_and_tests_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/shelf_dockerfile",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/shelf_graph",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/shelf_session",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/the_state_space_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/tutorial_book",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/tutorial_graphs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/tutorial_labels",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/tutorial_releases",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/tutorial_runtime",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/tutorial_site",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/tutorial_specs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/tutorial_texts",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/what_changed_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/what_is_entaxis_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-outline/what_you_can_do_md",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 36,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-pages", "file": "spec/pages.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-pages.spec",
+    "package": "tutorial-pages",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-pages",
+    "package": "tutorial-pages",
+    "problems": 0,
+    "declarations": 44
+  },
+  "declarations": [
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Blocks",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Card",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ChapterBody",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Code",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Contents",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ContentsItem",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ContentsPart",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Doc",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Foot",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/GraphVerdict",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Heading",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/HomeBody",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Icon",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ListBlock",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Mark",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Pager",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Para",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/PartCards",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Quote",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Release",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ReleaseChip",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ReleaseDecl",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ReleaseNote",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ReleasePackage",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/ReleaseStat",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Releases",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Run",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Runner",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/RunnerControl",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/RunnerField",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/RunnerPart",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/RunnerScenario",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/RunnerValue",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Runs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/StateGraph",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Table",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Toc",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/Token",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/TopBar",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "components",
+      "a": null,
+      "b": "tutorial-pages/TopLink",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "component added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "elements",
+      "a": null,
+      "b": "tutorial-pages/hr",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "element added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "elements",
+      "a": null,
+      "b": "tutorial-pages/pre",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "element added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "elements",
+      "a": null,
+      "b": "tutorial-pages/script",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "element added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 44,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-releases", "file": "spec/releases.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-releases.spec",
+    "package": "tutorial-releases",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-releases",
+    "package": "tutorial-releases",
+    "problems": 0,
+    "declarations": 10
+  },
+  "declarations": [
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/bump_rank",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/changed_packages",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/declaration_summary",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/difference_note",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/larger_bump",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/package_status",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/release_summary",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/releases_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/releases_css",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-releases/short_value",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 10,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-runner", "file": "spec/runner.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-runner.spec",
+    "package": "tutorial-runner",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-runner",
+    "package": "tutorial-runner",
+    "problems": 0,
+    "declarations": 5
+  },
+  "declarations": [
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-runner/runner_block",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-runner/runner_css",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-runner/runner_files",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-runner/runner_js",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-runner/shown_value",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 5,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+},
+{"package": "tutorial-tools", "file": "spec/tools.spec", "diff": {
+  "a": {
+    "operand": "none/tutorial-tools.spec",
+    "package": "tutorial-tools",
+    "problems": 1,
+    "declarations": 0
+  },
+  "b": {
+    "operand": "tutorial-tools",
+    "package": "tutorial-tools",
+    "problems": 0,
+    "declarations": 22
+  },
+  "declarations": [
+    {
+      "section": "domains",
+      "a": null,
+      "b": "tutorial-tools/tutorial-upkeep",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "domain added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/ls_page",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_date",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_dir",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_file",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_json_or_null",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_operands",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_order",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_package",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_pairs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_record",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/rr_specs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/ss_answer",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/ss_failure",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "functions",
+      "a": null,
+      "b": "tutorial-tools/ss_since",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "function added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-tools/Graphs",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-tools/LibraryDeploy",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-tools/LibrarySession",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-tools/ReleaseFiles",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-tools/ReleaseRecord",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-tools/ShelfDeploy",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    },
+    {
+      "section": "systems",
+      "a": null,
+      "b": "tutorial-tools/ShelfSession",
+      "interface": [
+        {
+          "kind": "added",
+          "what": "system added",
+          "meaning": "widens",
+          "bump": "minor"
+        }
+      ],
+      "structure": [],
+      "behaviour": [],
+      "status": "added",
+      "bump": "minor"
+    }
+  ],
+  "same": 0,
+  "counts": {
+    "interface": 22,
+    "structure": 0,
+    "behaviour": 0
+  },
+  "bump": "minor",
+  "run": true,
+  "model_check": false
+}
+}
+]
+}
