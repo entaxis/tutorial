@@ -82,5 +82,27 @@ fn tutorial_labels() -> Any {
             removed_packages: "Removed packages",
             values: "scenario values differ",
         },
+        copy: {
+            button: "Copy",
+            done: "Copied",
+            failed: "Not copied: the text is selected, copy it with your keys",
+            what: {
+                sh: "the commands",
+                spec: "the spec",
+                text: "the text",
+                yaml: "the YAML",
+                dockerfile: "the Dockerfile",
+                code: "the code",
+            },
+        },
+        search: "Search the tutorial",
+        menu: "Menu",
+        find: {
+            hint: "Search",
+            none: "No section matches",
+            one: "section matches",
+            many: "sections match",
+            first: "showing the first",
+        },
     }
 }

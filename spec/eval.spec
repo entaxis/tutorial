@@ -316,6 +316,40 @@ fn ev_release_text(r: Any) -> String {
         + "]"
 }
 
+/// A row of a table as the reader gets it: each cell's text between bars.
+fn ev_row(cells: List<Any>) -> String {
+    "| " + join_with(map(cells, |c| ev_runs(c)), " | ") + " |"
+}
+
+/// The line under a table's head, for a table of n columns.
+fn ev_rule(n: Int) -> String {
+    "|" + join_with(map(range(n), |i| "---"), "|") + "|"
+}
+
+/// A drawing of a state graph in words: the system and its params, the counts, the axes, the
+/// actions, and each property's verdict with its path.
+fn ev_graph_text(b: Any) -> String {
+    "[A drawing: the reachable states of " + b.system
+        + (if b.params == "" { "" } else { " with " + b.params })
+        + ": "
+        + b.counts
+        + ". "
+        + b.axes
+        + ". Each state is a circle labelled with its values; each move an arrow coloured by its \
+            action: "
+        + join_with(pluck(b.legend, "name"), ", ")
+        + ". "
+        + join_with(
+            map(
+                b.verdicts,
+                |v| "Property " + v.property + " (" + v.formula + "): " + v.verdict + " " + v.note
+                    + (if v.steps == "" { "" } else { "; its path: " + v.steps }),
+            ),
+            ". ",
+        )
+        + ".]"
+}
+
 /// A block of a page as the reader gets it: text as text, code as a fenced block, and a drawing or
 /// an interactive part as the words that describe it.
 fn ev_block_text(b: Any) -> String {
@@ -342,10 +376,7 @@ fn ev_block_text(b: Any) -> String {
             "\n",
         )
     } else if b.kind == "table" {
-        join_with(
-            map([b.head] + b.rows, |row| "| " + join_with(map(row, |c| ev_runs(c)), " | ") + " |"),
-            "\n",
-        )
+        join_with([ev_row(b.head), ev_rule(len(b.head))] + map(b.rows, |row| ev_row(row)), "\n")
     } else if b.kind == "runner" {
         "[An interactive panel in the page: it runs the scenarios of " + b.system + " ("
             + join_with(pluck(b.scenarios, "name"), ", ")
@@ -354,31 +385,22 @@ fn ev_block_text(b: Any) -> String {
             + join_with(pluck(b.controls, "name"), " and ")
             + " and show the state of the parts after each.]"
     } else if b.kind == "graph" {
-        "[A drawing: the reachable states of " + b.system
-            + (if b.params == "" { "" } else { " with " + b.params })
-            + ": "
-            + b.counts
-            + ". "
-            + b.axes
-            + ". Each state is a circle labelled with its values; each move an arrow coloured by \
-                its action: "
-            + join_with(pluck(b.legend, "name"), ", ")
-            + ". "
-            + join_with(
-                map(
-                    b.verdicts,
-                    |v| "Property " + v.property + " (" + v.formula + "): " + v.verdict + " "
-                        + v.note
-                        + (if v.steps == "" { "" } else { "; its path: " + v.steps }),
-                ),
-                ". ",
-            )
-            + ".]"
+        ev_graph_text(b)
     } else if b.kind == "releases" {
         join_with(map(b.releases, |r| ev_release_text(r)), "\n")
     } else {
         "---"
     }
+}
+
+examples ev_block_text {
+    case(
+        {
+            kind: "table",
+            head: [[{kind: "text", text: "Layer"}], [{kind: "text", text: "Holds"}]],
+            rows: [[[{kind: "text", text: "kernel"}], [{kind: "code", text: "check"}]]],
+        },
+    ) => "| Layer | Holds |\n|---|---|\n| kernel | `check` |";
 }
 
 // excerpt pages
@@ -494,6 +516,11 @@ fn ev_glossary() -> List<Any> {
         {term: "unit", at: "run-it-in-your-browser.md"},
         {term: "binding", at: "a-page-and-two-containers.md"},
         {term: "atomic", at: "a-page-and-two-containers.md"},
+        {term: "port", at: "what-is-entaxis.md"},
+        {term: "drift", at: "what-is-entaxis.md"},
+        {term: "realize", at: "what-is-entaxis.md"},
+        {term: "deadlock", at: "the-state-space.md"},
+        {term: "host", at: "run-it-in-your-browser.md"},
     ]
 }
 

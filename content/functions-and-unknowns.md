@@ -22,9 +22,12 @@ A value is known or unknown. Unknown spreads through every operator, except wher
 | `unknown > 2 && false` | false |
 | `unknown > 2 \|\| true` | true |
 | `default(unknown, 0)` | 0 |
+| `!unknown`, `unknown == unknown` | unknown |
 
 A rule that gives unknown fails; it does not pass. A guard that reads unknown refuses the operation. So a scenario cannot go green on a value nobody knows.
 
-Values also say where they come from. `#[source(tuned)]` on the shelf's `copies` marks a number that was chosen; a package declares its sources (a paper, a standard, a measurement with its file and date) and a value names the one it rests on. `entaxis-systems provenance` follows those chains for a declaration.
+Unknown comes in from outside the model. When a system served over HTTP ([Deploy the shelf as a web service](deploy-a-web-service.html)) gets a request without a field its operation takes, that field is unknown, and a guard that reads it refuses. Under `test`, a call to the outside world that the scenario gives no answer for answers unknown.
+
+Values also say where they come from. `#[source(tuned)]` on the shelf's `copies` marks a number someone chose. `entaxis-systems provenance` counts the values of the world by their source: tuned, measured, cited, derived, unknown and more.
 
 A function is checked by its examples. A system is checked by its scenarios, and past them by the two audits of [Scenarios and tests](scenarios-and-tests.html), `derive-suite` and `mutants`, and the model checker of [The state space](the-state-space.html).

@@ -20,6 +20,51 @@ examples reading_minutes {
     case(1001, 200) => 6;
 }
 
+/// The most characters a chapter card's summary holds: about four lines of a card at its narrowest
+/// (UXF-011).
+fn card_chars() -> Int {
+    220
+}
+
+/// The sentences of a text, each to its `.`, `?` or `!` before a space or the end; a point inside a
+/// word (`0.3.0`) ends none.
+fn text_sentences(t: String) -> List<String> {
+    map(regex_find_all(t, "\\S(?:[^.!?]|[.!?]+[^\\s.!?])*[.!?]*"), |m| trim(m[0]))
+}
+
+examples text_sentences {
+    case("One. Two two. Release 0.3.0 is out.") => ["One.", "Two two.", "Release 0.3.0 is out."];
+    case("Really?! Yes. No end") => ["Really?!", "Yes.", "No end"];
+    case("") => [];
+}
+
+/// A chapter's lead as its card shows it: its first sentences, as many whole ones as `most`
+/// characters hold, and the first one whatever its length (rule card-summary refuses one longer
+/// than a card holds). Never a sentence cut.
+fn card_summary(lead: String, most: Int) -> String {
+    let picked = fold(
+        text_sentences(regex_replace(lead, "\\s+", " ")),
+        {text: "", open: true},
+        |acc, s| if !acc.open {
+            acc
+        } else if acc.text == "" {
+            {text: s, open: true}
+        } else if len(acc.text) + 1 + len(s) <= most {
+            {text: acc.text + " " + s, open: true}
+        } else {
+            {text: acc.text, open: false}
+        },
+    );
+    picked.text
+}
+
+examples card_summary {
+    case("One. Two two.\nThree three three.", 14) => "One. Two two.";
+    case("A first sentence, long. Short.", 10) => "A first sentence, long.";
+    case("One. A longer second. Three.", 12) => "One.";
+    case("", 10) => "";
+}
+
 /// The list of chapters every page shows: the parts with their chapters as cards, the first
 /// chapter, and the chapter the footer names.
 fn navigation(book: Any, chapters: List<Any>, wpm: Int) -> Any {
@@ -31,7 +76,7 @@ fn navigation(book: Any, chapters: List<Any>, wpm: Int) -> Any {
             number: two_digits(c.number),
             title: c.title,
             href: c.id + ".html",
-            lead: plain_text(c.lead),
+            lead: card_summary(plain_text(c.lead), card_chars()),
             minutes: str(reading_minutes(c.words, wpm)) + " " + book.site.labels.minutes,
         },
     );
@@ -76,13 +121,21 @@ fn expand_block(b: Any, book: Any) -> Any {
 
 // end expand
 /// The start page: the title, the first paragraph as the line under it, the first code block beside
-/// them, the rest of the text below.
+/// them with the paragraph right after it as its note, the rest of the text below (after the
+/// chapters, UXF-012). How many code blocks it shows, each with its Copy button (UXF-007).
 fn home_page(book: Any, home: Any) -> Any {
     let bs = home.blocks;
     let p = find(range(len(bs)), |i| bs[i].kind == "para");
     let q = find(range(len(bs)), |i| bs[i].kind == "code");
+    let n = if q == null {
+        null
+    } else if q + 1 < len(bs) && bs[q + 1].kind == "para" && q + 1 != p {
+        q + 1
+    } else {
+        null
+    };
     let blocks = map(
-        map(filter(range(len(bs)), |i| i != p && i != q), |i| bs[i]),
+        map(filter(range(len(bs)), |i| i != p && i != q && i != n), |i| bs[i]),
         |b| expand_block(b, book),
     );
     {
@@ -95,8 +148,10 @@ fn home_page(book: Any, home: Any) -> Any {
         title: home.title,
         lead: home.lead,
         showcase: if q == null { null } else { bs[q] },
+        note: if n == null { [] } else { bs[n].runs },
         blocks: blocks,
         runners: count(blocks, |b| b.kind == "runner"),
+        codes: count(blocks, |b| b.kind == "code") + (if q == null { 0 } else { 1 }),
         toc: [],
         source: "content/" + home.file,
         digest: home.digest,
@@ -122,6 +177,7 @@ fn chapter_page(book: Any, home: Any, chapters: List<Any>, i: Int, wpm: Int) -> 
         words: str(c.words) + " " + labels.words,
         blocks: blocks,
         runners: count(blocks, |b| b.kind == "runner"),
+        codes: count(blocks, |b| b.kind == "code"),
         toc: c.toc,
         prev: if i > 0 {
             {href: chapters[i - 1].id + ".html", title: chapters[i - 1].title}

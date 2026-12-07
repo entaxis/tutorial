@@ -18,6 +18,10 @@ source wcag21 = "Web Content Accessibility Guidelines 2.1, W3C Recommendation 20
     for text; success criterion 1.4.11 Non-text Contrast, level AA, 3:1 for a graphic and for \
     what shows the state of a control.";
 
+source ui_heuristics = "The heuristics the UI rounds of this tutorial review the site against \
+    (ux/rounds/R-01/review-heuristics.md): 15, readable in every theme, key data at 14 px or \
+    more.";
+
 /// Producing a static site from markdown, as a process of stages.
 domain tutorial-production within design-science::design-process;
 
@@ -47,6 +51,9 @@ system Production {
         /// and its ground.
         #[source(wcag21)]
         least_contrast_mark: Number = 3;
+        /// The least size of text, in CSS pixels at the browser's own root size of 16.
+        #[source(ui_heuristics)]
+        least_text_size: Number = 14;
     }
 
     state {
@@ -136,6 +143,7 @@ system Production {
                 state.book.theme,
                 params.least_contrast,
                 params.least_contrast_mark,
+                params.least_text_size,
             ),
             stage: "inspected",
         }
@@ -200,6 +208,18 @@ system Production {
         require no_finding(state.findings, "layout") else layout;
         /// inspect: text stands out from its ground by 4.5:1, other marks by 3:1, in both schemes
         require no_finding(state.findings, "low-contrast") else low-contrast;
+        /// inspect: every code block has a Copy button a keyboard reaches, named for what it
+        /// copies, with a live region that says it copied, and its page loads copy.js
+        require no_finding(state.findings, "copy-control") else copy-control;
+        /// inspect: the start page offers one next step, the first chapter, and puts every other
+        /// text after the list of chapters
+        require no_finding(state.findings, "one-action") else one-action;
+        /// inspect: every chapter card shows its summary whole: sentences that fit, never cut off
+        require no_finding(state.findings, "card-summary") else card-summary;
+        /// inspect: the style sheet sets no text under 14 px
+        require no_finding(state.findings, "small-type") else small-type;
+        /// inspect: every page's bar on top holds a labelled search field and a named menu button
+        require no_finding(state.findings, "search-and-menu") else search-and-menu;
         update {
             files: state.drafts,
             stage: "published",
@@ -223,7 +243,9 @@ system Production {
             keys(state.files)
                 == ["index.html"] + map(state.chapters, |c| c.id + ".html")
                     + ["style.css", "mark.svg"]
-                    + ["runner/runner.js", "runner/units.js", "runner/module.js"];
+                    + ["nav.js", "search-index.js"]
+                    + ["runner/runner.js", "runner/units.js", "runner/module.js"]
+                    + ["copy.js"];
         }
     }
 
@@ -238,9 +260,12 @@ system Production {
         step inspect() expect { state.findings == []; };
         step publish();
         expect {
-            keys(state.files) == ["index.html", "a.html", "b.html", "style.css", "mark.svg"];
+            keys(state.files)
+                == ["index.html", "a.html", "b.html", "style.css", "mark.svg"]
+                    + ["nav.js", "search-index.js"];
             contains(state.files["a.html"], "<h2 id=\"one\">");
             state.nav.first.href == "a.html";
+            contains(state.files["search-index.js"], "[\"one\",\"One\",\"text\"]");
         }
     }
 
@@ -285,6 +310,25 @@ system Production {
                 "low-contrast theme light",
             ],
         },
+        {rule: "one-action", found: ["one-action index.html"]},
+        {rule: "card-summary", found: ["card-summary index.html"]},
+        {
+            rule: "search-and-menu",
+            found: [
+                "search-and-menu index.html",
+                "search-and-menu a.html",
+                "search-and-menu b.html",
+            ],
+        },
+        {
+            rule: "search-and-menu",
+            book: "nameless-menu",
+            found: [
+                "search-and-menu index.html",
+                "search-and-menu a.html",
+                "search-and-menu b.html",
+            ],
+        },
     ])]
     scenario a-broken-rule-is-refused {
         step gather(book: breaking_book(default(case.book, case.rule)));
@@ -327,7 +371,7 @@ system Production {
             has(state.files, "runner/runner.js") && has(state.files, "runner/units.js")
                 && has(state.files, "runner/module.js");
             contains(state.files["b.html"], "<script src=\"runner/runner.js\"");
-            !contains(state.files["a.html"], "<script");
+            !contains(state.files["a.html"], "runner/runner.js");
         }
     }
 
@@ -375,6 +419,26 @@ system Production {
         expect {
             contains(state.files["b.html"], "docker restart shelf");
             !contains(state.files["b.html"], "library sha256:");
+        }
+    }
+
+    /// A code span is drawn as a chip: one word as it is, several as their words with the spaces
+    /// between them, so the style sheet breaks a chip at its spaces only.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({
+        book: small_book(
+            {"b.md": "# B\n\n## Two\n\nRefused `none-left` by `entaxis-systems check-model`.\n"},
+            {},
+        )
+    })]
+    scenario a-code-span-keeps-its-words {
+        expect {
+            contains(state.files["b.html"], "<code class=\"chip\">none-left</code>");
+            contains(
+                state.files["b.html"],
+                "<code class=\"chip-words\"><span>entaxis-systems</span> \
+                    <span>check-model</span></code>",
+            );
         }
     }
 }

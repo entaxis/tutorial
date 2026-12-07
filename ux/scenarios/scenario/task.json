@@ -1,0 +1,13 @@
+{
+  "task": "From the start page, find what a scenario is",
+  "start": "index.html",
+  "target": { "page": "scenarios-and-tests.html", "role": "heading", "name": "A scenario, step by step" },
+  "cues": [
+    { "role": "link", "name": "A scenario, step by step" },
+    { "role": "link", "name": "Scenarios and tests" },
+    { "role": "link", "name": "Check" },
+    { "role": "button", "name": "Chapters" },
+    { "role": "link", "name": "Chapters" }
+  ],
+  "limit": { "pointer": 3, "keyboard": 40 }
+}

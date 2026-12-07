@@ -28,6 +28,13 @@ For each declaration that differs, `diff` reports three kinds of change:
 
 Each interface change says what it means for a user: it `widens` (a user can do more, such as call a new operation) or `narrows` (a user can do less, such as pass a value that is now refused), and it names the version bump it asks for: a new declaration is `minor`, a narrowed one `major`. A package asks for the largest bump among its declarations, and a release of the tutorial for the largest among its packages.
 
+The behaviour kind compares only what the scenarios run; `diff --model-check` also compares the reachable states and the properties. For a package of your own in a git repository, `entaxis-systems diff library@HEAD~1 library` compares it with itself one commit back:
+
+```text
+diff library@HEAD~1 -> library
+0 declaration(s) differ, 9 the same; interface 0, structure 0, behaviour 0; bump none
+```
+
 ## The rules
 
 The production holds the list to two rules: a release follows the one before it and names it, and its differences were computed by the entaxis release the tutorial is built on, the one whose interpreter the pages run. Each is a refusal of `publish`, so a list that breaks one is not published:

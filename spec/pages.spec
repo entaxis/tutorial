@@ -3,7 +3,8 @@
 /// then the runner, the state graph and the list of releases. A component holds no prose: every
 /// word on a page comes from the content or from the labels of the outline. The renderer escapes
 /// every value, so no page holds markup it was not built with. A page holds no script text and asks
-/// no other host for anything; the one script, the runner's, is a file of the site.
+/// no other host for anything; its scripts, the bar's (nav.js), the runner's and the Copy
+/// buttons' (copy.js), are files of the site.
 ///
 /// Every component of the site is here: a JSX component cannot stand in a file `fmt` formats. The
 /// data each special block is drawn from is made where its kind lives: runner.spec, charts.spec,
@@ -14,13 +15,13 @@ use html, tutorial-markdown, tutorial-design;
 // Which component draws which (`refs` does not follow JSX):
 //
 //   Doc: a whole page
-//     TopBar: Mark, TopLink
-//     HomeBody: Mark, Runs, Code, Blocks, PartCards > Card
+//     TopBar: Mark, TopLink, Search, MenuIcon, Contents > ContentsPart > ContentsItem
+//     HomeBody: Runs, Code, PartCards > Card, Blocks
 //     ChapterBody: Contents > ContentsPart > ContentsItem; Blocks; Pager; Toc
 //     Foot
 //   Icon: the icon file, mark.svg
 //   Blocks > Block, by the block's kind:
-//     Heading, Para, ListBlock, Quote, Table: Runs > Run
+//     Heading, Para, ListBlock, Quote, Table: Runs > Run > Chip
 //     Code > Token
 //     Runner: RunnerScenario, RunnerControl > RunnerField, RunnerPart > RunnerValue
 //     StateGraph: GraphVerdict
@@ -41,7 +42,9 @@ component Doc(page: Any, nav: Any) {
             <title>{page.head_title}</title>
             <link rel="icon" href="mark.svg" type="image/svg+xml"/>
             <link rel="stylesheet" href="style.css"/>
+            <script src="nav.js" defer="true"></script>
             <If test={page.runners > 0}><script src="runner/runner.js" defer="true"></script></If>
+            <If test={page.codes > 0}><script src="copy.js" defer="true"></script></If>
         </head>
         <body>
             <a class="skip" href="#content">{nav.labels.skip}</a>
@@ -64,7 +67,9 @@ component Icon(theme: Any) {
     </svg>
 }
 
-/// The bar on top: the mark and the name, then the parts.
+/// The bar on top: the mark and the name, then the parts and the search. On a narrow screen the
+/// parts give way to the button of the menu, which holds the parts and the chapters; nav.js opens
+/// it and answers the search.
 component TopBar(page: Any, nav: Any) {
     <header class="top">
         <div class="top-in">
@@ -76,8 +81,39 @@ component TopBar(page: Any, nav: Any) {
             <nav class="top-nav" aria-label={nav.labels.parts}>
                 <Each of={nav.parts} as="p"><TopLink p={p} page={page}/></Each>
             </nav>
+            <Search nav={nav}/>
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><MenuIcon/><span>{nav.labels.menu}</span></button>
+        </div>
+        <div id="site-menu" class="menu" hidden="true">
+            <nav class="menu-parts" aria-label={nav.labels.parts}>
+                <Each of={nav.parts} as="p"><TopLink p={p} page={page}/></Each>
+            </nav>
+            <Contents nav={nav} page={page}/>
         </div>
     </header>
+}
+
+/// The search of the bar on top: a labelled field, the sections it finds as links under it, and a
+/// line that tells a screen reader how many. nav.js answers it from search-index.js; the words it
+/// shows are the labels of `find`.
+component Search(nav: Any) {
+    <div class="search" role="search" data-labels={to_json(nav.labels.find)}>
+        <label class="search-label" for="site-search">{nav.labels.search}</label>
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M15.5 15.5 L20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input id="site-search" class="search-field" type="search" placeholder={nav.labels.find.hint} aria-controls="site-search-results"/>
+        <div id="site-search-results" class="search-results" hidden="true"></div>
+        <p class="search-status" role="status"></p>
+    </div>
+}
+
+/// Three bars, the sign of a menu.
+component MenuIcon() {
+    <svg class="menu-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M4 7 H20 M4 12 H20 M4 17 H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
 }
 
 /// The mark: two brackets, the specification, around a dot, a running system (the brand of the
@@ -96,27 +132,29 @@ component TopLink(p: Any, page: Any) {
     <a href={p.href} aria-current={let.here}>{p.title}</a>
 }
 
-/// The start page: the title and its line beside the first example, the rest of the start text,
-/// then every chapter as a card, part by part.
+/// The start page: the title, its line and the one next step, the first chapter, beside the first
+/// example and its note; then every chapter as a card, part by part; then the rest of the start
+/// text (UXF-012).
 component HomeBody(page: Any, nav: Any) {
     <main id="content" class="home">
         <section class="hero">
             <div class="hero-text">
-                <div class="hero-mark"><Mark size="56"/></div>
                 <h1>{page.title}</h1>
                 <p class="tagline"><Runs rs={page.lead}/></p>
-                <div class="cta">
-                    <a class="btn btn-primary" href={nav.first.href}>{nav.labels.start}</a>
-                    <a class="btn" href="#chapters">{nav.labels.chapters}</a>
-                </div>
+                <p class="cta"><a class="btn btn-primary" href={nav.first.href}>{nav.labels.start}</a></p>
             </div>
-            <If test={page.showcase != null}><div class="hero-code"><Code b={page.showcase}/></div></If>
+            <If test={page.showcase != null}>
+                <div class="hero-code">
+                    <Code b={page.showcase} labels={nav.labels}/>
+                    <If test={len(page.note) > 0}><p class="hero-note"><Runs rs={page.note}/></p></If>
+                </div>
+            </If>
         </section>
-        <section class="home-prose prose"><Blocks bs={page.blocks} labels={nav.labels}/></section>
         <section id="chapters" class="parts">
             <h2 class="parts-title">{nav.labels.chapters}</h2>
             <Each of={nav.parts} as="p"><PartCards p={p}/></Each>
         </section>
+        <section class="home-prose prose"><Blocks bs={page.blocks} labels={nav.labels}/></section>
     </main>
 }
 
@@ -147,7 +185,6 @@ component ChapterBody(page: Any, nav: Any) {
     <div class="shell">
         <aside class="side"><Contents nav={nav} page={page}/></aside>
         <main id="content" class="main">
-            <details class="mobile-contents"><summary>{nav.labels.contents}</summary><Contents nav={nav} page={page}/></details>
             <article class="prose">
                 <header class="chapter-head">
                     <p class="kicker">{page.kicker}</p>
@@ -224,7 +261,7 @@ component Blocks(bs: List<Any>, labels: Any) {
 component Block(b: Any, labels: Any) {
     <If test={b.kind == "heading"}><Heading b={b}/></If>
     <If test={b.kind == "para"}><Para rs={b.runs}/></If>
-    <If test={b.kind == "code"}><Code b={b}/></If>
+    <If test={b.kind == "code"}><Code b={b} labels={labels}/></If>
     <If test={b.kind == "list"}><ListBlock b={b}/></If>
     <If test={b.kind == "quote"}><Quote b={b} labels={labels}/></If>
     <If test={b.kind == "table"}><Table b={b}/></If>
@@ -246,11 +283,15 @@ component Para(rs: List<Any>) {
     <p><Runs rs={rs}/></p>
 }
 
-/// A code block: a bar with its language, then its text, highlighted for the language.
-component Code(b: Any) {
+/// A code block: a bar with its language, the word that says it copied and its Copy button, named
+/// for what it copies (copy.js, UXF-007), then its text, highlighted for the language.
+component Code(b: Any, labels: Any) {
     let runs = highlight(b.lang, b.text);
-    <figure class="code">
+    let what = if has(labels.copy.what, b.lang) { labels.copy.what[b.lang] } else { labels.copy.what.code };
+    <figure class="code" data-lang={b.lang}>
         <figcaption class="code-bar"><span>{b.lang}</span></figcaption>
+        <span class="code-copied" aria-live="polite"></span>
+        <button class="code-copy" type="button" aria-label={labels.copy.button + " " + let.what} data-done={labels.copy.done} data-failed={labels.copy.failed}>{labels.copy.button}</button>
         <pre tabindex="0"><code><Each of={let.runs} as="r"><Token r={r}/></Each></code></pre>
     </figure>
 }
@@ -295,11 +336,20 @@ component Runs(rs: List<Any>) {
 /// One run of inline text, by its kind.
 component Run(r: Any) {
     <If test={r.kind == "text"}>{r.text}</If>
-    <If test={r.kind == "code"}><code>{r.text}</code></If>
+    <If test={r.kind == "code"}><Chip text={r.text}/></If>
     <If test={r.kind == "strong"}><strong>{r.text}</strong></If>
     <If test={r.kind == "em"}><em>{r.text}</em></If>
     <If test={r.kind == "link"}><a href={r.href}>{r.text}</a></If>
     <If test={r.kind == "img"}><img src={r.href} alt={r.text}/></If>
+}
+
+/// A code span as a chip that breaks at its spaces only, never inside a word (at a hyphen or a
+/// slash): a span of one word is that word; a span of several draws each word as a span and the
+/// spaces between them as text (code_words). The style sheet keeps a word whole unless it alone is
+/// wider than its line (layout guard chip-words).
+component Chip(text: String) {
+    let words = code_words(text);
+    <If test={len(let.words) == 1}><code class="chip">{text}</code><Else><code class="chip-words"><Each of={let.words} as="w">{w.gap}<span>{w.word}</span></Each></code></Else></If>
 }
 
 // excerpt runner
@@ -531,4 +581,10 @@ element hr {
 /// holds no script text of its own.
 element script {
     attributes: {src: "url", defer: "bool"};
+}
+
+/// The script of the Copy buttons of code blocks (copy.js): a page that holds a code block loads it
+/// from the site (UXF-007).
+data-input copy_js {
+    file: "copy.js";
 }

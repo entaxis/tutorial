@@ -15,7 +15,7 @@ Entaxis has no proof method. The evidence it gives is of four kinds:
 - a **reference**: a value measured or published outside the model, held to a tolerance;
 - an **endorsement**: a person or a body vouching for a claim.
 
-Each is as strong as what was run. `explore` says so itself: it confirms only that no counterexample was found within its bound.
+Each is as strong as what was run. `explore` says so itself: it confirms only that no counterexample was found within its bound. Only the first two are checks a program runs: a reference is a value compared with one from outside, and an endorsement records who vouches.
 
 ## Side by side
 
@@ -32,11 +32,15 @@ Each is as strong as what was run. `explore` says so itself: it confirms only th
 
 Lean is ahead where a guarantee must hold for every input: a property of an algorithm, a bound in arithmetic, the safety of a protocol over runs of any length. Its trusted base is small, and a proof can be checked again by a second, independent checker.
 
-Entaxis is ahead where a system must be described as a whole and then run: its parts and how they are wired, where each part runs, what it measures over time, what it becomes (services, binaries, libraries, pages, container images and the charts that deploy them), and whether those still pass its scenarios. It has a model checker that visits every reachable state one by one and decides temporal properties, which say how states follow each other along every run, a simulator with measures, and writers that build all of these from the same text.
+Entaxis is ahead where a system must be described as a whole and then run: its parts and how they are wired, where each part runs, what it measures over time, what it becomes (services, binaries, libraries, pages, container images and the charts that deploy them), and whether those still pass its scenarios. It has a simulator with measures, and writers that build all of these from the same text. [Deploy the shelf as a web service](deploy-a-web-service.html) builds one: a service in a container image.
+
+It also has a model checker, `check-model`. When the states a system can reach are finite and fit its bounds, it visits every one and decides temporal properties over every run. These are formulas of the temporal logics CTL and LTL, such as "from every state, every copy can still come back". When a bound cuts the search short, the verdict is `unknown`, not `holds`.
+
+The trusted base of entaxis is its two release binaries. A verdict is as right as the interpreter and the model checker inside them, and no second program checks it again.
 
 ## Using both
 
 The two fit together. A property that must hold in every case is Lean's to prove; the system it sits in is entaxis's to describe, run and build. An export of a system's transitions and invariants to a proof assistant has been proposed for entaxis; it is not built. Until it is, a result of entaxis is as strong as the scenarios and bounds behind it; `explore` and `check-model` report the depth and the number of states behind each verdict.
 
 > [!TIP]
-> Read a green `test` as "these scenarios pass", a `holds` from `explore` as "no counterexample within this depth", and a Lean proof as "true in every case".
+> Read a green `test` as "these scenarios pass", a `holds` from `explore` as "no counterexample within this depth", a `holds` from `check-model` that was not `truncated` as "true in every state the system can reach", and a Lean proof as "true in every case".

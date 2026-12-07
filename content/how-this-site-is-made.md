@@ -1,6 +1,6 @@
 # How this tutorial is made
 
-This site is the output of a system written in entaxis. Its text is markdown, its structure an outline, its look a set of tokens and components, and its production a process with stages and rules. No page of it was written as HTML, and no page loads anything from another host. The one script is the runner's, a file the production writes beside the pages.
+This site is the output of a system written in entaxis. Its text is markdown, its structure an outline, its look a set of tokens and components, and its production a process with stages and rules. No page of it was written as HTML, and no page loads anything from another host. Its three scripts, the bar's (search and menu), the Copy buttons' and the runner's, are files the production writes beside the pages.
 
 ## Content apart from structure
 
@@ -15,6 +15,7 @@ Each kind of source has its own place:
 | `spec/pages.spec` | the page components | entaxis, with JSX |
 | `spec/tutorial.spec`, `spec/tutorial/` | the stages, the rules and the scenarios that hold them | entaxis |
 | `spec/runner.spec`, `spec/runner.js`, `spec/runner.css` | the scenario runner: its data, page script and style | entaxis; JavaScript; CSS |
+| `spec/nav.js`, `spec/copy.js`, `spec/tutorial/search.spec` | the scripts of the bar on top (search, menu) and of the Copy buttons; the search index | JavaScript; entaxis |
 | `spec/charts.spec`, `spec/charts.css` | the layout of a state graph and the records the graphs are kept as | entaxis; CSS |
 | `spec/releases.spec`, `spec/releases.css` | the summary of a release of this tutorial | entaxis; CSS |
 | `spec/eval.spec`, `spec/vendors/` | the walkthrough: a model reads the site as a newcomer and says what it learned | entaxis |
@@ -39,12 +40,9 @@ The system `tutorial/Production` takes the book through six stages in order: gat
 
 ## The rules
 
-Every rule the site is held to is a refusal of `publish`. The line above it names the stage that finds a break of it, and what it asks:
+Every rule the site is held to is a refusal of `publish`, the last operation above. The `///` line over each `require` names the stage that finds a break of it, and what it asks.
 
-```spec excerpt=tutorial#refusals
-```
-
-The table of rules is read from those refusals, so a rule is written in one place:
+The table of rules is read from those refusals, so a rule is written in one place. `decl(name)` reads a declaration of the world as a value, here the production itself:
 
 ```spec excerpt=tutorial#rules
 ```
@@ -56,7 +54,7 @@ One scenario holds every rule a book can break. Each case gives the production a
 
 `#[cases([...])]` runs the scenario once for each case in its list, and `case.rule` and `case.found` read the fields of the case being run.
 
-A book of markdown cannot break the rules `script` and `one-title`, since the components write the script tags and the one `h1`; the examples of `page_findings` hold them on pages written by hand.
+A book of markdown cannot break the rules `script` and `one-title`, since the components write the script tags and the one `h1`; the examples of `page_findings` hold them on pages written by hand. The production declares no property: scenarios hold it, not the model checker.
 
 ## Examples cut from checked packages
 
@@ -83,7 +81,7 @@ The pages are JSX components of the package `tutorial-pages`, drawn by the langu
 ```spec excerpt=tutorial-pages#card
 ```
 
-The style sheet names tokens, and the tokens are numbers. The rule `low-contrast` computes the WCAG contrast ratio of every pair the design lists, in both colour schemes, and refuses text under 4.5 to 1 and any other mark under 3 to 1:
+The style sheet names tokens, and the tokens are numbers. The rule `low-contrast` computes the contrast ratio of the Web Content Accessibility Guidelines (WCAG) for every pair the design lists, in both colour schemes, and refuses text under 4.5 to 1 and any other mark under 3 to 1:
 
 ```spec excerpt=tutorial-design#contrast
 ```

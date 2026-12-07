@@ -10,17 +10,23 @@ The shelf from [A first system](a-first-system.html) can answer HTTP requests. B
 ```
 
 - `#[http({...})]` gives the method, the path and a status for each outcome: `ok`, and each refusal by its reason. A reason with no status answers 409.
-- A `query` reads the state and changes nothing. Here it answers `GET /shelf`.
-- `#[extends(Shelf)]` takes the shelf's params, state and invariant, and its scenarios. `test` runs the shelf's three scenarios on the service too: `ok library/ShelfService / lend-them-all`.
+- A `query` reads the state and changes nothing. Here it answers `GET /shelf`; `-> Any` says its answer may be any value.
+- `#[extends(Shelf)]` takes the shelf's params, state and invariant, and its scenarios. `ShelfService` declares `lend` and `give-back` again, with the same guards and updates, to bind them. `test` runs the shelf's three scenarios on the service too, so a redeclared operation that behaves otherwise fails there: `ok library/ShelfService / lend-them-all`.
 
 ## Serve it on your machine
 
+In the directory of [A first system](a-first-system.html):
+
 ```sh
-entaxis-realize -w spec -w <release>/systems/specs/pillars -w <release>/systems/specs/std \
+entaxis-realize -w library.spec -w <release>/systems/specs/pillars -w <release>/systems/specs/std \
   serve --system library/ShelfService --port 8080
 ```
 
-It prints `serving library/ShelfService on http://127.0.0.1:8080` and runs one instance of the system until stopped. A request goes to the operation whose method and path it fits. An accepted operation answers its `ok` status. A refused one answers the status of its reason with a body such as `{"reason":"none-left"}`. A path no operation binds answers 404 `{"reason":"no-route"}`. Requests run one at a time, in the order they arrive.
+It prints `serving library/ShelfService on http://127.0.0.1:8080` and runs one instance of the system until stopped. A request goes to the operation whose method and path it fits. An accepted operation answers its `ok` status. A refused one answers the status of its reason with a body such as `{"reason":"none-left"}`. A path no operation binds answers 404 `{"reason":"no-route"}`; there is no health route of its own, so a probe can ask `GET /shelf`.
+
+An operation that takes an input reads it from the request by name: the fields of a JSON body, or of a form post. A request without the field leaves it unknown, and a guard that reads it refuses.
+
+`serve` reads up to 8 connections at once (`--workers`), and its one instance takes their commands one at a time. 20 loans sent at once give three 201s and seventeen 409s.
 
 With `--store dir:<directory>` the service writes every command it takes to that directory and replays them when it starts again. Without it, the state lives in memory and is gone when the service stops.
 
@@ -33,13 +39,18 @@ The binaries of release 0.3.0 are linked against the GNU C library, version 2.34
 
 The entry point loads the world from `/world` with `-w` paths, as the command line does. `--closure library` keeps only the package `library` and the packages it uses, so the pillars and std that nothing uses are not read at start.
 
-`task image`, a recipe of this site's `Taskfile.yml` (`task` is the runner that reads it), puts those files into a build directory and builds the image `entaxis-tutorial/shelf:0.3.0`, 52.7 MB. Then run it:
+The build directory holds the binary, the world and an empty `data/`. With the Dockerfile saved as `Dockerfile` beside `library.spec`:
 
 ```sh
-task image
+mkdir -p image/world image/data
+cp <release>/bin/entaxis-realize image/
+cp -r library.spec <release>/systems/specs/pillars <release>/systems/specs/std image/world/
+docker build --tag entaxis-tutorial/shelf:0.3.0 --file Dockerfile image
 docker run -d --name shelf -p 8080:8080 -v shelf-data:/data entaxis-tutorial/shelf:0.3.0
 curl -s -X POST http://localhost:8080/loans
 ```
+
+This site does the same with `task image`, a recipe of its `Taskfile.yml` (`task` is the runner that reads it). The image is 52.7 MB.
 
 ## A session with the container
 
@@ -50,11 +61,8 @@ curl -s -X POST http://localhost:8080/loans
 
 The fourth loan is refused with the shelf's own reason, `none-left`, and status 409. After the restart the shelf still has two copies out: the service read the 5 commands kept in `/data`, the refused one included, and ran them again.
 
-The record names the digest of `library.spec` it ran with. When the package changes, the production refuses to publish this page (rule `stale-record`) until `task session` records a new session:
-
-```spec excerpt=tutorial#record
-```
+The record's first line names the digest of `library.spec` it ran with. When the package changes, this site's production refuses to publish until `task session` records a new session, so the page never shows a session of another shelf.
 
 ## Next steps
 
-`entaxis-realize client --system library/ShelfService --lang ts` writes a typed client of the service for TypeScript, or Go with `--lang go`. Next to it, it writes a test program that runs the shelf's scenarios through the client against a running service. To run the service in Kubernetes, place it as a deployed unit; `entaxis-systems synthesize --target model` then writes the placement model that the Helm chart of std `synthesis` renders.
+`entaxis-realize client --system library/ShelfService --lang ts` writes a typed client of the service for TypeScript, or Go with `--lang go`. Next to it, it writes a test program that runs the shelf's scenarios through the client against a running service. To run the service in Kubernetes, place it as a deployed unit; `entaxis-systems synthesize --target model` then writes the placement model that the Helm chart of std `synthesis` renders. This tutorial stops before that: it runs Docker and Compose, and renders no chart.

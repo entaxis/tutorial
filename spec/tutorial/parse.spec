@@ -22,10 +22,12 @@ fn fill_block(b: Any, book: Any) -> Any {
 }
 
 /// What the headings of a text break: no title or a second one, a heading two levels below the one
-/// before, two headings of one anchor (or one the pages use: content, chapters).
+/// before, two headings of one anchor (or one the pages use: content, chapters, and the search and
+/// the menu of the bar on top).
 fn heading_findings(file: String, titled: Bool, heads: List<Any>) -> List<Any> {
     let ids = pluck(heads, "id");
     let levels = [1] + pluck(heads, "level");
+    let taken = ["content", "chapters"] + ["site-search", "site-search-results", "site-menu"];
     (if titled { [] } else { [finding("untitled", file, "no level-one heading first")] })
         + map(filter(heads, |h| h.level == 1), |h| finding("second-title", file, h.text))
         + map(
@@ -33,10 +35,7 @@ fn heading_findings(file: String, titled: Bool, heads: List<Any>) -> List<Any> {
             |i| finding("skipped-level", file, heads[i].text),
         )
         + map(
-            filter(
-                range(len(ids)),
-                |i| index_of(ids, ids[i]) != i || contains(["content", "chapters"], ids[i]),
-            ),
+            filter(range(len(ids)), |i| index_of(ids, ids[i]) != i || contains(taken, ids[i])),
             |i| finding("duplicate-anchor", file, ids[i]),
         )
 }

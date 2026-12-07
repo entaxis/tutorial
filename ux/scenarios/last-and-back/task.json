@@ -1,0 +1,22 @@
+{
+  "task": "From the start page, reach the last chapter, then go back to the start page",
+  "start": "index.html",
+  "legs": [
+    {
+      "target": { "page": "what-changed.html", "role": "heading", "level": 1 },
+      "cues": [
+        { "role": "link", "name": "What changed in each release of this tutorial" },
+        { "role": "link", "name": "Use" },
+        { "role": "button", "name": "Chapters" },
+        { "role": "link", "name": "Chapters" }
+      ]
+    },
+    {
+      "target": { "page": "index.html", "role": "heading", "level": 1 },
+      "cues": [
+        { "role": "link", "name": "entaxis tutorial" }
+      ]
+    }
+  ],
+  "limit": { "pointer": 4, "keyboard": 50 }
+}

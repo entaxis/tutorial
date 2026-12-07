@@ -4,7 +4,7 @@ A placement says where the parts of a system run. This chapter gives the library
 
 ## Placements
 
-[Run it in your browser](run-it-in-your-browser.html) placed the whole library in one unit, a browser page. A placement can also name several units. Each unit has a kind (`browser`, `process`, `deployment`), a host that runs it, the parts it holds, and the endpoints it listens on. A link between parts of two units crosses between them over the placement's `binding`, here HTTP:
+[Run it in your browser](run-it-in-your-browser.html) placed the whole library in one unit, a browser page. A placement can also name several units. Each unit has a kind (`browser`, `process`, `deployment`), a host that runs it (`synthesis/ProcessHost` runs a process), the parts it holds, and the endpoints it listens on. A link between parts of two units crosses between them over the placement's `binding`: the way a crossing travels, here HTTP (`synthesis/NotifyOverHttp`):
 
 ```spec excerpt=library-web#apart
 ```
@@ -12,12 +12,12 @@ A placement says where the parts of a system run. This chapter gives the library
 The library of the earlier chapters cannot be placed like this as it is, and the language says why:
 
 - **A carry does not cross units.** `carry desk.free = ...` reads the shelf in the same instant. Across two processes that is refused: `ES414 … carry desk.free reads part shelf of unit back: a continuous coupling across units is not placed`. `LibraryApart` drops the carry. The desk learns from the shelf's answer instead.
-- **A link that can break needs an answer for the break.** The link is `atomic`, so a loan the shelf refuses is refused at the desk too. HTTP can break, so the link names the operation that hears a broken crossing: `failure({"desk.lent": "desk.unheard", ...})`.
+- **A link that can break needs an answer for the break.** The link is marked `#[atomic(true)]`: a loan the shelf refuses refuses the desk's check-out too, where the plain link of [Contracts, ports and parts](contracts-and-parts.html) left it done. HTTP can break, so the link names the operation that hears a broken crossing: `failure({"desk.lent": "desk.unheard", ...})`.
 
-`entaxis-systems synthesize library-web/LibraryTwoProcesses --target model` writes the placement model: the units, the front's peer (`back`), and each crossing with its event, its request and the faults the binding has. `entaxis-systems service library-web/LibraryTwoProcesses --unit front` runs one unit as a long-running process, which sends each delivery to the other unit with an id until it is answered.
+`entaxis-systems synthesize library-web/LibraryTwoProcesses --target model` writes the placement model: the units, the front's peer (`back`), and each crossing with its event, its request and the faults the binding has. For HTTP these are `reorder`, `delay` and `break`. The scenarios of this chapter give the front the back's answers; no search over those faults is shown here. `entaxis-systems service library-web/LibraryTwoProcesses --unit front` runs one unit as a long-running process, which sends each delivery to the other unit with an id until it is answered.
 
 > [!NOTE]
-> In release 0.3.0 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP.
+> In release 0.3.0 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `synthesize` and `service` read; the containers do not use it.
 
 ## A page
 
@@ -82,3 +82,5 @@ The compose file starts the back with the shelf service and the front with the p
 - With the back stopped, a check-out is refused `unreachable` and nothing is counted. Once the back is up again, the same check-out goes through.
 
 The page shows the shelf as the front counts it. A back that other clients also use can lend copies the front does not see, and then the page shows more than is left. The back still refuses the loan, so the desk still refuses it.
+
+An answer lost on its way back has the same effect. The back has lent, but the front sees a failure, refuses `unreachable` and counts nothing. In the model the link is atomic; over HTTP that holds only while every answer arrives.

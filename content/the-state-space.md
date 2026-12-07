@@ -4,12 +4,12 @@ A scenario follows one run. The state space holds all of them: every state a sys
 
 ## States and moves
 
-A state is one value for every field of `state`, with the params fixed. The shelf has one field, `on_loan`, and three copies. It starts at 0. `lend` moves it up by one, `give-back` down by one, and a refused step does not move it at all: `lend` at 3 and `give-back` at 0 change nothing.
+A state is one value for every field of `state`, with the params fixed. The shelf has one field, `on_loan`, and three copies. It starts at 0. `lend` moves it up by one, `give-back` down by one. A refused step is no move at all: `lend` at 3 and `give-back` at 0 lead nowhere.
 
 ```graph name=shelf
 ```
 
-`check-model library/Shelf` built this graph: 4 states and 10 transitions, the 6 moves drawn here and 4 steps that stay where they are. Every scenario of the shelf is a path through it. `lend-them-all` is the path 0, 1, 2, 3, then a refused step at 3.
+`check-model library/Shelf` built this graph: 4 states and 10 transitions. 6 are the moves drawn here. The other 4 are idle steps, one in each state, in which nothing happens; they let every path go on for ever, and the drawing leaves them out. A state where no operation can be taken is a deadlock, and the answer counts those in `deadlocks`. Every scenario of the shelf is a path through it. `lend-them-all` is the path 0, 1, 2, 3, then a refused step at 3.
 
 ## Two fields, a grid
 
@@ -31,7 +31,7 @@ The formulas are CTL. `A` is every path and `E` some path; `G` is every state al
 - `AG EF {...}`: from every state reached, some path still leads back to every copy in. No state traps a copy. No finite scenario can say that.
 - `params`, `expect` and `length` check a variant: with `keep` 0, the invariant must break, and the shortest path to the break must have 5 steps.
 
-`check-model` also decides LTL formulas, which speak of each path on its own (`G F p`: `p` holds again and again along it), and a property can declare fairness for operations, `fairness: {weak: [return-north]}`, which leaves out the paths that skip such an operation for ever while it stays possible. `entaxis-systems test` runs every declared property with the scenarios, so these three are checked on every test run.
+`check-model` also decides LTL formulas, which speak of each path on its own (`G F p`: `p` holds again and again along it), and a property can declare weak or strong fairness for operations, `fairness: {weak: ["return-north"]}`. Weak fairness leaves out the paths that skip such an operation for ever while it stays possible. `entaxis-systems test` runs every declared property with the scenarios, so these three are checked on every test run.
 
 ## The first draft and its counterexample
 
@@ -71,9 +71,15 @@ Part of its answer, each step on one line:
 }
 ```
 
-Without the `explore` block the search stopped at depth 4, saw 11 states and answered `holds`: the broken state is five steps from the start. Its answer showed `"depth": 4` and `"truncated": false`, and `truncated` only reports a bound on states or memory, not the depth, so nothing in it says that states lie further out. When a `holds` matters, raise the depth (`--depth 8`, or `explore { depth: 8; }`) until the answer stops changing, or run `check-model`, which has no depth bound by default and searches every reachable state up to its bounds on states (100 000) and memory (512 MB); its answer says when a bound cut it short. `--set` runs a variant of the params without changing the package, and `check-model --write-scenario <file>` writes the path it found as a scenario to run again.
+Without the `explore` block the search stopped at depth 4, saw 11 states and answered `holds`: the broken state is five steps from the start. Its answer showed `"depth": 4` and `"truncated": false`, and `truncated` only reports a bound on states or memory, not the depth, so nothing in it says that states lie further out. When a `holds` matters, raise the depth (`--depth 8`, or `explore { depth: 8; }`) until the answer stops changing, or run `check-model`, which has no depth bound by default and searches every reachable state up to its bounds on states (100 000) and memory (512 MB). When a bound cuts it short, its answer reads `"truncated": true` and the verdict `unknown`. `check-model --write-scenario <file>` writes the path it found as a scenario to run again.
+
+## What a search takes
+
+A search fixes every param: the declared values, or those `--set` gives, as in `--set keep=0`. `breaking`, `sensitivity` and `optimize` are the commands that vary a param.
+
+A search takes the operations the system declares. One that takes an input is taken only with the values `explore { inputs: {...} }` lists, such as `inputs: {"check-out": {card: ["", "c-1"]}}`; without them, it is not taken. The searches of 0.3.0 do not step the operations of a composition's parts, so `check-model library/Library` reaches one state and answers `holds`. Read `actions` and `states` in an answer before you trust its `holds`.
 
 > [!IMPORTANT]
-> `explore` and `check-model` search within bounds: a depth, a number of states, a size in memory. A verdict of `holds` says that no counterexample exists within them. For a system whose states never end, such as a counter with no limit, it is not a proof for every case.
+> `explore` and `check-model` search within bounds: a depth, a number of states, a size in memory. A verdict of `holds` says that no counterexample exists within them. For a system whose states never end, such as a counter with no limit, it is not a proof for every case. Give such a field a limit in a guard, as the shelf's `copies` limits `on_loan`.
 
 The drawings on this page come from the graphs `check-model --graph` wrote; [How this site is made](how-this-site-is-made.html) shows how the production lays them out.

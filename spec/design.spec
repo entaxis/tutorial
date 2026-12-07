@@ -4,7 +4,9 @@
 /// mark, and its ground is computed, not assumed. The style sheet is the tokens as custom
 /// properties, light first and dark under the reader's preference, then the rules (design.css), the
 /// rules of each kind of block, and last the adjustments for narrow screens, reduced motion and
-/// print (media.css); the rules name tokens only. No font is loaded from anywhere.
+/// print (media.css); the rules name tokens only. No font is loaded from anywhere, and no text is
+/// set under 14 px: the size of every font declaration is read from the style sheet
+/// (type_findings).
 package tutorial-design;
 
 source wcag21 = "Web Content Accessibility Guidelines 2.1, W3C Recommendation 2018-06-05, \
@@ -274,6 +276,107 @@ fn style_sheet(theme: Any, kinds: List<String>) -> String {
     )
         + "\n"
         + join_with([design_css()] + kinds + [media_css()], "\n")
+}
+
+/// The size a font declaration sets, from its value: a `font-size` value, or the size of a `font`
+/// shorthand (after its style and weight, before its line height and family).
+fn font_size_of(value: String) -> String {
+    let m = regex_captures(
+        trim(value),
+        "(?:(?:italic|oblique|normal|small-caps|bold|bolder|lighter|[0-9]{3})\\s+)*((?:max|min|\
+            clamp)\\([^)]*\\)|[^\\s/]+).*",
+    );
+    if m == null { trim(value) } else { m[1] }
+}
+
+examples font_size_of {
+    case("600 .68rem/1 var(--font-text)") => ".68rem";
+    case(".85rem") => ".85rem";
+    case("max(.875rem, .86em) var(--font-mono)") => "max(.875rem, .86em)";
+    case(
+        "600 clamp(2.25rem, 4.2vw, 3.15rem)/1.08 var(--font-display)",
+    ) => "clamp(2.25rem, 4.2vw, 3.15rem)";
+}
+
+/// Whether a size with no function around it can set text under `least` CSS pixels, at the root
+/// size of 16 px: a length under it, a size relative to the text around it under that text's own
+/// (`em` under 1, `%` under 100: nested, it shrinks again), a keyword under the default size.
+fn plain_size_low(size: String, least: Number) -> Bool {
+    let m = regex_captures(size, "([0-9]*\\.?[0-9]+)(rem|px|em|%)");
+    if m == null {
+        any(["smaller", "small", "x-small", "xx-small"], |k| k == size)
+    } else if m[2] == "rem" {
+        parse_number(m[1]) * 16 < least
+    } else if m[2] == "px" {
+        parse_number(m[1]) < least
+    } else if m[2] == "em" {
+        parse_number(m[1]) < 1
+    } else {
+        parse_number(m[1]) < 100
+    }
+}
+
+/// Whether a font size can set text under `least` CSS pixels: a `max()` when each of its sizes can,
+/// a `min()` when one can, a `clamp()` when its least can, any other size by plain_size_low.
+fn size_low(size: String, least: Number) -> Bool {
+    let f = regex_captures(size, "(max|min|clamp)\\((.*)\\)");
+    let args = if f == null { [] } else { map(split(f[2], ","), |a| trim(a)) };
+    if f == null {
+        plain_size_low(size, least)
+    } else if f[1] == "max" {
+        all(args, |a| plain_size_low(a, least))
+    } else if f[1] == "min" {
+        any(args, |a| plain_size_low(a, least))
+    } else {
+        plain_size_low(args[0], least)
+    }
+}
+
+examples size_low {
+    case(".68rem", 14) => true;
+    case(".875rem", 14) => false;
+    case("12px", 14) => true;
+    case(".86em", 14) => true;
+    case("1.2em", 14) => false;
+    case("max(.875rem, .86em)", 14) => false;
+    case("min(.875rem, .86em)", 14) => true;
+    case("clamp(2.25rem, 4.2vw, 3.15rem)", 14) => false;
+    case("smaller", 14) => true;
+}
+
+/// The font declarations of a style sheet that can set text under `least` CSS pixels, each a
+/// finding of the rule small-type: its selector and the size.
+fn type_findings(css: String, least: Number) -> List<Any> {
+    flatten(
+        map(
+            regex_find_all(css, "([^{}]*)\\{([^{}]*)\\}"),
+            |r| map(
+                filter(
+                    map(
+                        regex_find_all(r[2], "(?:^|;)\\s*font(?:-size)?\\s*:\\s*([^;]*)"),
+                        |d| font_size_of(d[1]),
+                    ),
+                    |s| size_low(s, least),
+                ),
+                |s| {rule: "small-type", at: "style.css", what: trim(r[1]) + ": " + s},
+            ),
+        ),
+    )
+}
+
+examples type_findings {
+    case(
+        ".a { color: red; font: 600 .68rem/1 var(--font-text); }\n@media (x) {\n  .b { \
+            font-size: .875rem; }\n  .c code { font-size: .9em; }\n}",
+        14,
+    ) => [
+             {rule: "small-type", at: "style.css", what: ".a: .68rem"},
+             {rule: "small-type", at: "style.css", what: ".c code: .9em"},
+         ];
+    case(
+        ":root { --font-mono: monospace; }\n.a { font: max(.875rem, .86em) var(--font-mono); }",
+        14,
+    ) => [];
 }
 
 /// The rules of the style sheet (design.css). They name tokens (`var(--...)`) and never a colour;

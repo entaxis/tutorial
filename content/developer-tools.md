@@ -38,7 +38,7 @@ completion          after params.copie: copies
 A folder with an `entaxis.world.yaml` is checked over the roots it names, like `entaxis-systems check` there. Any other folder is checked against the whole catalog the server was built with. `ENTAXIS_LSP_CATALOG` names another catalog.
 
 > [!NOTE]
-> The language server is not part of release 0.3.0. It runs on a newer build of the language that `entaxis-dev-tools` pins, and its launcher refuses a build of other commits, with the reason and the command that fetches the right one.
+> The language server is not part of release 0.3.0. It runs on a newer build of the language that `entaxis-dev-tools` pins, and its launcher refuses a build of other commits, with the reason and the command that fetches the right one. Every command of the other chapters is one of release 0.3.0.
 
 ## Editors
 
@@ -81,5 +81,5 @@ For Claude Code, the plugin `entaxis` bundles the language server, the MCP serve
 
 The tools are held to what they ask of other code:
 
-- **Their own systems.** Each of their 24 systems is model-checked, 62 properties in all, and the scenarios each obliges are derived: 119, none unreached. Surviving mutants are a ratchet that may only go down.
+- **Their own systems.** Each of their 24 systems is model-checked, 62 properties in all, and the scenarios each obliges are derived: 119, none unreached. The count of surviving mutants may only go down.
 - **Agents with them.** Ten tasks (refactor, rename with traps, repair, repair of a model, synthesis, mutants, analysis, analysis through inheritance, a move, writing a package) are graded by entaxis itself, each run three times in five setups, from no plugin to MCP tools only. In the latest suite 149 of 150 runs passed. With the whole plugin, the median run took 6 turns and 8.7 s, against 5 turns and 14.6 s without it. With MCP, the question about inheritance takes one `query` call, 2 turns and 3 to 4 s, against 9 turns and 29 s without the plugin. In the tools-only setup an agent needs 2 to 4 times the turns where a tool is missing, such as moving a declaration.

@@ -1,0 +1,9 @@
+{
+  "task": "At the end of a chapter, go on to the next one",
+  "start": "a-first-system.html",
+  "target": { "page": "contracts-and-parts.html", "role": "heading", "level": 1 },
+  "cues": [
+    { "role": "link", "name": "Next" }
+  ],
+  "limit": { "pointer": 1, "keyboard": 60 }
+}

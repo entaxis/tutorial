@@ -24,7 +24,9 @@ The package file opens with its name, the packages it uses, and its domain:
 ```spec excerpt=library#package
 ```
 
-`use` makes the declarations of `economics` (a pillar: a base package for one science) and `synthesis` (one of the standard library) readable here. A domain is an area of knowledge inside one a used package declares. `#[domain(lending)]` on a system places it there; `check` refuses a system without a domain; every problem it prints carries a code, this one ES101. Every command below runs in this directory and finds the world file by itself.
+`use` makes the declarations of other packages readable here: `economics`, a pillar (a base package for one science), and `synthesis`, the package of the standard library that places systems, which [Run it in your browser](run-it-in-your-browser.html) needs. `::` reads a name of another package.
+
+A domain is an area of knowledge, and it only sorts systems. `domain lending within economics::exchange` puts the area `lending` under the area `exchange` of `economics`. A domain of your own may also stand alone: `domain lending;` loads too. `#[domain(lending)]` on a system places it there; `check` refuses a system without a domain; every problem it prints carries a code, this one ES101. Every command below runs in this directory and finds the world file by itself.
 
 ## The shelf
 
@@ -35,7 +37,7 @@ A shelf owns some copies of one title and lends them out. `copies` is a param: i
 
 ## Operations and refusals
 
-An operation changes the state. Each `require` states a condition; when it is false the operation is refused, and `else none-left` gives the refusal its name. A caller, a scenario or another system sees that name, not only that something failed. `update` lists the new values of the state fields the operation changes. These operations take no input; one that does declares it, `operation check-out(card: String)`, and a step passes it by name, `step check-out(card: "c-1")`.
+An operation changes the state. Each `require` states a condition; when it is false the operation is refused, and `else none-left` gives the refusal its name. A caller, a scenario or another system sees that name, not only that something failed. `update` lists the new values of the state fields the operation changes; a field it does not list keeps its value. The operations, and the scenarios after them, go inside the braces of `system Shelf`, below the port. These operations take no input; one that does declares it, `operation check-out(card: String)`, and a step passes it by name, `step check-out(card: "c-1")`.
 
 ```spec excerpt=library#shelf-ops
 ```
@@ -47,6 +49,8 @@ A scenario is a list of steps and the results they must give. `step lend() * 3` 
 ```spec excerpt=library#shelf-scenarios
 ```
 
+The file holds two more scenarios, written the same way. `a-copy-comes-back` lends twice, gives one back and expects `state.on_loan == 1`. `nothing-to-give-back` expects `give-back()` refused `none-out` and `state.on_loan == 0`.
+
 ## Run it
 
 ```sh
@@ -55,7 +59,7 @@ entaxis-systems test --system library/Shelf
 entaxis-systems simulate library/Shelf lend-them-all
 ```
 
-`check` loads the world, your package and the part of the standard library it uses, and prints every problem with its code and place. `test` runs the scenarios:
+`library/Shelf` names the system `Shelf` of the package `library`, not a path. `check` loads the world, your package and the part of the standard library it uses, and prints every problem with its code and place. `test` runs the scenarios:
 
 ```text
 ok   library/Shelf / lend-them-all

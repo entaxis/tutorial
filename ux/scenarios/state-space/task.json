@@ -1,0 +1,12 @@
+{
+  "task": "From the start page, reach the chapter on the state space",
+  "start": "index.html",
+  "target": { "page": "the-state-space.html", "role": "heading", "level": 1 },
+  "cues": [
+    { "role": "link", "name": "The state space" },
+    { "role": "link", "name": "Check" },
+    { "role": "button", "name": "Chapters" },
+    { "role": "link", "name": "Chapters" }
+  ],
+  "limit": { "pointer": 3, "keyboard": 40 }
+}

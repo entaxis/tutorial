@@ -9,6 +9,8 @@ The examples of this chapter and the next use a second system of the library, a 
 ```spec excerpt=library#branch
 ```
 
+`let room = ...` names a value computed from the params: the copies the guards may lend, 4 with `keep` 1. The guards read it as `let.room`.
+
 One of its scenarios:
 
 ```spec excerpt=library#branch-scenarios
@@ -17,6 +19,8 @@ One of its scenarios:
 - `step lend-north() * 3` takes the same step three times.
 - `refused(keep-one)` says the step must be refused, by the refusal named `keep-one`. An accepted step fails the scenario.
 - `expect` at the end holds each expression in the state the run ends in. It can read `state`, `params`, the measures, and the events the run emitted.
+
+The second scenario, `empty-shelves`, asks both shelves to take a copy back while none is out (refused `none-out`), then lends the south shelf until it is empty (refused `none-left`).
 
 A step can carry its own `expect`, checked right after that step. `events` holds every event of the run so far, so the first check-out shows one event:
 
@@ -62,11 +66,11 @@ entaxis-systems derive-suite library/Branch
     reason: keep-one
 ```
 
-For the branch it derived 11 scenarios over 11 states and reported `0 target(s) unreached`.
+For the branch it derived 11 scenarios over 11 states and reported `0 target(s) unreached`. It searches as `explore` does, to 6 steps and 2,000 states unless `--depth` and `--max-states` say otherwise; a target it does not reach within them is listed as unreached.
 
 ## Which rules no scenario pins
 
-`mutants` changes one thing in an operation at a time: it drops a refusal, an effect or an event. Then it runs the passing scenarios against each change. A change that no scenario notices survives, and points at a rule nothing pins down. With the first two scenarios of the branch, `one-copy-stays` and `empty-shelves`, the audit printed:
+`mutants` changes one thing in an operation at a time: it drops a refusal or an effect, negates a guard, or emits another event in place of the declared one. It negates a guard whole; it does not change a comparison inside it, such as `<` into `<=`. Then it runs the passing scenarios against each change. A change that no scenario notices survives, and points at a rule nothing pins down. With the first two scenarios of the branch, `one-copy-stays` and `empty-shelves`, the audit printed:
 
 ```text
 survived: lend-north drop-refusal none-left

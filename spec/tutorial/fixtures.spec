@@ -52,15 +52,23 @@ fn breaking_texts(rule: String) -> Any {
             "unknown-graph": {"b.md": "# B\n\n## Two\n\n```graph name=branch keep=7\n```\n"},
             "broken-link": {"a.md": "# A\n\nTo [nowhere](b.html#three).\n"},
             "external-link": {"a.md": "# A\n\nSee [the source](https://example.org/a.html).\n"},
-            "external-request": {"a.md": "# A\n\n![A mark](https://example.org/a.png)\n"},
+            "external-request": {
+                "a.md": "# A\n\nIts mark.\n\n![A mark](https://example.org/a.png)\n",
+            },
+            "one-action": {"index.md": "# Home\n\nThe line under the title, then [B](b.html).\n"},
+            "card-summary": {
+                "a.md": "# A\n\n" + join_with(map(range(50), |i| "word"), " ") + " and so on.\n",
+            },
         }[rule],
         {},
     )
 }
 
 /// The fields other than texts a small book breaks a rule with, laid over the book: its files, its
-/// runtime, its records, its releases or its theme. By the rule's name, or by the book's own name
-/// when a rule has two (`pale-accent`: an accent no one sees on the page, a rule low-contrast).
+/// runtime, its records, its releases, its theme or its labels. By the rule's name, or by the
+/// book's own name when a rule has two (`pale-accent`: an accent no one sees on the page, a rule
+/// low-contrast; `nameless-menu`: a menu button with no name, a rule search-and-menu, beside a
+/// search field with no label).
 fn breaking_fields(name: String) -> Any {
     if name == "orphan-source" {
         {files: ["index.md", "a.md", "b.md", "c.md"]}
@@ -105,6 +113,10 @@ fn breaking_fields(name: String) -> Any {
         {theme: put(theme(), "light", put(theme().light, "muted", [170, 178, 184]))}
     } else if name == "pale-accent" {
         {theme: put(theme(), "light", put(theme().light, "accent", [205, 232, 226]))}
+    } else if name == "search-and-menu" {
+        {site: put(tutorial_site(), "labels", put(tutorial_labels(), "search", ""))}
+    } else if name == "nameless-menu" {
+        {site: put(tutorial_site(), "labels", put(tutorial_labels(), "menu", ""))}
     } else {
         {}
     }

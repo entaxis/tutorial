@@ -1,0 +1,9 @@
+{
+  "task": "Reading the first chapter, find where to download a release of entaxis",
+  "start": "what-is-entaxis.html",
+  "target": { "page": "index.html", "text": "github.com/entaxis/entaxis/releases" },
+  "cues": [
+    { "role": "link", "name": "entaxis tutorial" }
+  ],
+  "limit": { "pointer": 2, "keyboard": 6 }
+}

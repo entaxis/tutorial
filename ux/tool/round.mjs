@@ -1,7 +1,9 @@
 // UI round measure for the tutorial site (ux/README.md).
-// usage: node round.mjs <site dir> <round dir> [<baseline.json>]
+// usage: node round.mjs <site dir> <round dir> [<baseline.json> | --gates]
 // With a baseline it exits 1 when a key is worse than its value beyond its tolerance, better than
-// its value (take it into the baseline in the same change), or missing.
+// its value (take it into the baseline in the same change), or missing. With --gates it exits 1
+// only when a hard gate fails (gate_fails above 0), and names each failure: what CI holds, where
+// fonts differ from the machine the baseline was measured on.
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
@@ -11,7 +13,7 @@ import { createHash } from 'node:crypto';
 
 const [, , siteArg, roundArg, baselineArg] = process.argv;
 if (!siteArg || !roundArg) {
-  console.error('usage: node round.mjs <site dir> <round dir> [<baseline.json>]');
+  console.error('usage: node round.mjs <site dir> <round dir> [<baseline.json> | --gates]');
   process.exit(2);
 }
 const site = resolve(siteArg);
@@ -186,7 +188,10 @@ const lines = [
 writeFileSync(join(round, 'report.md'), lines.join('\n') + '\n');
 console.log(JSON.stringify(summary));
 
-if (baselineArg) {
+if (baselineArg === '--gates') {
+  for (const r of gateFails) console.error(`gate: ${r.page} ${r.viewport} ${r.theme}: hscroll ${r.hscroll}, past ${r.past_count} ${r.past_viewport.join('; ')}, header ${r.header_visible}, axe ${r.axe ? r.axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id).join(' ') : '–'}`);
+  if (gateFails.length) process.exit(1);
+} else if (baselineArg) {
   const baseline = JSON.parse(readFileSync(resolve(baselineArg), 'utf8'));
   const problems = [];
   for (const [scenario, keys] of Object.entries(baseline.scenarios)) {

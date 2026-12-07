@@ -111,6 +111,20 @@ examples inline_runs {
          ];
 }
 
+/// The words of a code span, each with the gap before it: none before the first, a space before
+/// every other. A page draws each word whole, so a code span breaks at its spaces only.
+fn code_words(text: String) -> List<Any> {
+    let w = split(text, " ");
+    map(range(len(w)), |i| {gap: if i == 0 { "" } else { " " }, word: w[i]})
+}
+
+examples code_words {
+    case("none-left") => [{gap: "", word: "none-left"}];
+    case(
+        "entaxis-systems check",
+    ) => [{gap: "", word: "entaxis-systems"}, {gap: " ", word: "check"}];
+}
+
 /// What a line starts: blank, a fence, a heading, a thematic break, an item of a list without
 /// (`ul`) or with numbers (`ol`), a quote, a table row, else paragraph text.
 fn line_kind(l: String) -> String {

@@ -2,12 +2,12 @@
 .rel { padding: 1.2rem 1.3rem 1rem; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
 .rel-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
 .prose .rel-version { margin: 0; font: 700 1.5rem/1.1 var(--font-mono); }
-.prose .rel-meta { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0 0 0 auto; color: var(--muted); font-size: .82rem; }
-.rel-bump { padding: .1rem .5rem; border-radius: 999px; background: var(--raised); color: var(--muted); font: 700 .7rem/1.5 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.prose .rel-meta { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0 0 0 auto; color: var(--muted); font-size: .875rem; }
+.rel-bump { padding: .1rem .5rem; border-radius: 999px; background: var(--raised); color: var(--muted); font: 700 .875rem/1.5 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
 .rel-bump-major { background: var(--bad-soft); color: var(--bad-text); }
 .rel-bump-minor { background: var(--accent-soft); color: var(--accent-text); }
 .prose .rel-first { margin: .7rem 0 0; color: var(--muted); }
-.prose .rel h4 { margin: 1.3rem 0 .5rem; color: var(--muted); font: 700 .68rem/1.2 var(--font-text); letter-spacing: .14em; text-transform: uppercase; }
+.prose .rel h4 { margin: 1.3rem 0 .5rem; color: var(--muted); font: 700 .875rem/1.2 var(--font-text); letter-spacing: .08em; text-transform: uppercase; }
 .prose .rel-pages, .prose .rel-packages, .prose .rel-chips, .prose .rel-decls, .prose .rel-notes { margin: 0; padding: 0; list-style: none; }
 .prose .rel-pages > li, .prose .rel-packages > li, .prose .rel-chips li, .prose .rel-decls > li, .prose .rel-notes li { margin: 0; padding: 0; }
 .rel-pages { display: grid; gap: .25rem; }
@@ -18,20 +18,20 @@
 .rel-pkg[open] { background: var(--bg); }
 .rel-pkg summary { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; padding: .5rem .8rem; cursor: pointer; }
 .rel-name { font-weight: 700; }
-.rel-file, .rel-counts { color: var(--muted); font-size: .78rem; }
+.rel-file, .rel-counts { color: var(--muted); font-size: .875rem; }
 .rel-counts { margin-left: auto; font-family: var(--font-mono); }
 .rel-decls { display: grid; gap: .55rem; padding: .2rem .8rem .8rem; }
-.prose .rel-decl-head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin: 0; font-size: .85rem; }
-.rel-section, .rel-status { color: var(--muted); font-size: .74rem; }
+.prose .rel-decl-head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin: 0; font-size: .875rem; }
+.rel-section, .rel-status { color: var(--muted); font-size: .875rem; }
 .rel-added { color: var(--accent-text); }
 .rel-removed { color: var(--bad-text); }
 .rel-notes { display: grid; gap: .15rem; margin-top: .3rem; padding-left: .9rem; border-left: 2px solid var(--border); }
-.rel-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; font-size: .8rem; }
-.rel-axis { min-width: 5.6rem; color: var(--muted); font: .7rem var(--font-mono); }
+.rel-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; font-size: .875rem; }
+.rel-axis { min-width: 5.6rem; color: var(--muted); font: .875rem var(--font-mono); }
 .rel-what { color: var(--ink); }
 .rel-meaning { color: var(--muted); }
-.prose .rel-values { margin: .2rem 0 0 .9rem; color: var(--muted); font-size: .78rem; }
+.prose .rel-values { margin: .2rem 0 0 .9rem; color: var(--muted); font-size: .875rem; }
 .rel-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-.rel-chips li { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .35rem .2rem .55rem; border: 1px solid var(--border); border-radius: 999px; font-size: .8rem; }
-.rel-chips li span { padding: 0 .4rem; border-radius: 999px; background: var(--raised); color: var(--muted); font: .72rem var(--font-mono); }
-.prose .rel-tool { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin: 1.1rem 0 0; color: var(--muted); font-size: .76rem; }
+.rel-chips li { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .35rem .2rem .55rem; border: 1px solid var(--border); border-radius: 999px; font-size: .875rem; }
+.rel-chips li span { padding: 0 .4rem; border-radius: 999px; background: var(--raised); color: var(--muted); font: .875rem var(--font-mono); }
+.prose .rel-tool { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin: 1.1rem 0 0; color: var(--muted); font-size: .875rem; }

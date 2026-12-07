@@ -10,9 +10,10 @@ A shelf, a lending desk, a running service, an organisation and a specification 
 - **state**: values that change, such as how many copies are out on loan;
 - **operations**: commands that change the state, each with the conditions it is refused on;
 - **flows**: rates of change, for quantities that move continuously over time, such as water filling a tank (the library of these pages has none);
-- **invariants** and **measures**: what must hold in every state, and what the system reports;
-- **ports** and **contracts**: what a system offers to others and what it needs from them;
-- **parts** and **links**: the systems a composition is made of, and how they are wired;
+- **invariants**: what must hold in every state;
+- **measures**: numbers the system reports during a run, such as how many copies are left;
+- **ports** and **contracts**: a port is a named socket of a system; the contract on it lists the operations and promises one side offers and the other needs;
+- **parts** and **links**: the systems a composition is made of, and the wires between their ports;
 - **scenarios**: the tests, steps with the results they must give.
 
 Here is one operation of a library shelf. It lends a copy, and it is refused, with a reason, when none is left.
@@ -26,16 +27,18 @@ Packages are loaded together into a world, and every command works on one world.
 
 | Layer | What it holds |
 |---|---|
-| kernel | the language itself: for each kind of declaration, the rules it must hold (a metaspec) |
+| kernel | the language itself: for each kind of declaration, the rules it must hold |
 | pillar | a science or a first principle: logic, math, physics, economics |
 | std | the standard library, built on the pillars |
 | domain | a field of work, built on pillars and the standard library |
 | vendor | a format, protocol or provider someone else publishes |
 | world | instances and worlds: the systems you write |
 
-A package uses only its own layer or a lower one. The kernel is a package of the language too: it declares what every package, system and scenario must hold, and it is held to those rules itself. `entaxis-systems check` reads the whole world and reports every problem it finds; a world with a problem runs nothing.
+A package uses only its own layer or a lower one. The kernel is a package of the language too: it declares what every package, system and scenario must hold, and it is held to those rules itself.
 
-Release 0.3.0 ships 638 package files beside its binaries: 24 pillars, 64 packages of the standard library, 325 domains, 113 vendors, 111 examples, and one brand: the project's logo and colours written as data, which a page can wear.
+`entaxis-systems check` reads the whole world without running it. Every name must resolve, every declaration must hold the kernel's rules (a system needs a domain, for one), and every link must join ports whose contracts fit. It reports every problem it finds, and a world with a problem runs nothing. Running a system is `test`; searching its states is `explore` and `check-model`.
+
+Release 0.3.0 ships 638 package files beside its binaries: 24 pillars, 64 packages of the standard library, 325 domains, 113 vendors, 111 examples, and one package of the project's logo and colours. A package of your own names the few it uses.
 
 ## The loop
 
@@ -46,12 +49,14 @@ The project describes its work as one loop of seven phases:
 3. **Simulate**: scenarios and measures with expected ranges, run on the model.
 4. **Validate**: evidence, every check passed or failed.
 5. **Execute**: the running system, realized from the specification.
-6. **Observe**: measured behaviour, and the drift: where what runs no longer matches its specification.
+6. **Observe**: measured behaviour, and the drift: where what runs no longer matches its specification. `observe-world` reads the declared instances from what runs and reports each as matched or drifting.
 7. **Evolve**: a deliberate change to the specification, and the loop again.
 
 ## Two programs
 
-`entaxis-systems` is the command line of the language: `check`, `test`, `simulate`, `explore`, `check-model`, `mutants`, `query`, `plan` and more. `entaxis-realize` writes what leaves the language as files: a state field of a system as one file or a tree of them, a model, a client library, and it validates written documents against the schemas of their formats.
+`entaxis-systems` is the command line of the language. It checks, tests, searches and compares a world: `check`, `test`, `explore`, `check-model` and more. [What you can do with it](what-you-can-do.html) maps them.
+
+`entaxis-realize` realizes systems: it turns them into something that runs or is read outside the language. It writes a state field of a system as one file or a tree of them, writes a client library, and serves a system over HTTP. [Deploy the shelf as a web service](deploy-a-web-service.html) puts one in a container.
 
 > [!NOTE]
-> Entaxis checks; it does not prove. A scenario holds for the steps it runs, and a search for the states it reaches within its bound. The next chapter puts that next to a proof assistant.
+> Entaxis checks; it does not prove. A scenario holds for the steps it runs. A search holds for the states it reaches within its bounds: a number of steps from the start, a number of states, a size in memory. The next chapter puts that next to a proof assistant.

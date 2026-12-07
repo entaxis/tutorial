@@ -248,9 +248,64 @@ fn rr_json_or_null(text: String) -> String {
     if text == "" { "null" } else { to_json(text) }
 }
 
+/// A behaviour note of a difference as the record keeps it: whole for a scenario's verdict, without
+/// `before` and `after` otherwise. Those are the values a scenario ends with, up to a production's
+/// whole state; the chapter counts them and lists only the verdicts (releases.spec).
+fn rr_note(i: Any) -> Any {
+    if endswith(default(i.what, ""), ": verdict") {
+        i
+    } else {
+        remove(remove(i, "before"), "after")
+    }
+}
+
+examples rr_note {
+    case(
+        {what: "s: verdict", before: "passes", after: "fails"},
+    ) => {what: "s: verdict", before: "passes", after: "fails"};
+    case(
+        {what: "s: state.book", kind: "changed", before: "x", after: "y"},
+    ) => {what: "s: state.book", kind: "changed"};
+}
+
+/// A package's difference as `diff --json` printed it, with its behaviour notes as `rr_note` keeps
+/// them; the text unchanged when it holds no declarations.
+fn rr_trimmed(diff: String) -> String {
+    let d = parse_document(diff);
+    if d == null || !has(d, "declarations") {
+        diff
+    } else {
+        to_json(
+            merge(
+                d,
+                {
+                    declarations: map(
+                        d.declarations,
+                        |x| if has(x, "behaviour") {
+                            merge(x, {behaviour: map(x.behaviour, |i| rr_note(i))})
+                        } else {
+                            x
+                        },
+                    ),
+                },
+            ),
+        )
+    }
+}
+
+examples rr_trimmed {
+    case("null") => "null";
+    case(
+        "{\"declarations\": [{\"a\": \"p/S\", \"behaviour\": [{\"what\": \"s: verdict\", \
+            \"after\": \"fails\"}, {\"what\": \"s: state.x\", \"after\": \"big\"}]}]}",
+    ) => "{\"declarations\":[{\"a\":\"p/S\",\"behaviour\":[{\"after\":\"fails\",\"what\":\"s: \
+             verdict\"},{\"what\":\"s: state.x\"}]}]}";
+}
+
 /// The record of a release of the tutorial: its version, the release before (null for the first),
 /// its day, the tool that compared, every page with its title and what became of it, and for each
-/// package the file of its root and its difference as `diff --json` printed it.
+/// package the file of its root and its difference as `diff --json` printed it, its behaviour notes
+/// trimmed (`rr_trimmed`).
 fn rr_record(version: String, previous: String, date: String, tool: String, pages: List<Any>,
     pairs: List<Any>, diffs: List<String>) -> String {
     "{\n\"version\": " + to_json(version) + ",\n\"previous\": " + rr_json_or_null(previous)
@@ -276,7 +331,7 @@ fn rr_record(version: String, previous: String, date: String, tool: String, page
                 |i| "{\"package\": " + to_json(pairs[i].name) + ", \"file\": "
                     + to_json(pairs[i].file)
                     + ", \"diff\": "
-                    + diffs[i]
+                    + rr_trimmed(diffs[i])
                     + "}",
             ),
             ",\n",

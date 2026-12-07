@@ -75,3 +75,54 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  ux:
+    name: UI gates of the site
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: tutorial
+      - name: fetch the entaxis release beside the checkout, as ../entaxis/dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p entaxis/dist
+          cd entaxis/dist
+          gh release download "$ENTAXIS_TAG" --repo entaxis/entaxis --pattern "$ENTAXIS_ARCHIVE" --pattern "$ENTAXIS_ARCHIVE.sha256"
+          sha256sum -c "$ENTAXIS_ARCHIVE.sha256"
+          tar -xzf "$ENTAXIS_ARCHIVE"
+      - name: fetch task
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/task"
+          cd "$RUNNER_TEMP/task"
+          gh release download "$TASK_TAG" --repo go-task/task --pattern task_linux_amd64.tar.gz --pattern task_checksums.txt
+          grep ' task_linux_amd64.tar.gz$' task_checksums.txt | sha256sum -c
+          tar -xzf task_linux_amd64.tar.gz task
+          echo "$RUNNER_TEMP/task" >> "$GITHUB_PATH"
+      - name: task build
+        working-directory: tutorial
+        run: task build
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: install ux/tool (Playwright 1.65.0, axe-core 4.14.0) and its browser
+        id: install
+        working-directory: tutorial/ux/tool
+        run: |
+          set -eu
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium-headless-shell
+      - name: measure, hard gates only
+        working-directory: tutorial
+        run: node ux/tool/round.mjs site "$RUNNER_TEMP/ux-round" --gates
+      - name: screen-only user, every task completed
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: tutorial
+        run: node ux/tool/screen-user.mjs site ux/scenarios "$RUNNER_TEMP/screen-user.json"

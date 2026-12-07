@@ -10,7 +10,7 @@ vars:
   REALIZE: '{{.ER}} {{.WORLD}} simulate --system tutorial/Production --scenario publish --field files --as tree'
   SCRIPT: '{{.ER}} {{.WORLD}} simulate --system tutorial-eval/Script --scenario write --field pages --as json --out records/eval/script.json'
   REPORT: '{{.ER}} {{.WORLD}} simulate --system tutorial-eval/Report --scenario write --field markdown --as text --out records/eval/walkthrough.md'
-  CANONICAL: spec/tutorial-outline.spec spec/tutorial-outline/*.spec spec/markdown.spec spec/design.spec spec/tutorial.spec spec/tutorial/*.spec spec/runner.spec spec/charts.spec spec/releases.spec spec/eval.spec spec/tools.spec spec/vendors/claude-code.spec spec/vendors/entaxis-cli.spec spec/vendors/docker.spec spec/examples/library.spec
+  CANONICAL: spec/tutorial-outline.spec spec/tutorial-outline/*.spec spec/markdown.spec spec/design.spec spec/tutorial.spec spec/tutorial/*.spec spec/runner.spec spec/charts.spec spec/releases.spec spec/eval.spec spec/tools.spec spec/vendors/claude-code.spec spec/vendors/entaxis-cli.spec spec/vendors/docker.spec spec/examples/library.spec spec/ux.spec
   UNIT: '{{.ES}} {{.WORLD}} synthesize library/LibraryInBrowser --target browser'
   RUN: '{{.ES}} run --run-home build/run --logs build/run/.entaxis-run'
   IMAGE: entaxis-tutorial/shelf:0.3.0
@@ -30,11 +30,12 @@ tasks:
       - task: build
 
   check:
-    desc: The world loads clean, every scenario and example passes (the production of the real book among them), the code packages are canonical, the browser unit in runtime/ and the state graphs in records/graphs/ are what synthesize and check-model write now, and the reading script, its report and site/ are what a fresh realization writes (the realizations of entaxis.world.yaml).
+    desc: The world loads clean, every scenario and example passes (the production of the real book among them), the code packages are canonical, every closed S1 or S2 finding of ux/findings/ names its regression asset (tutorial-ux/Findings), the browser unit in runtime/ and the state graphs in records/graphs/ are what synthesize and check-model write now, and the reading script, its report and site/ are what a fresh realization writes (the realizations of entaxis.world.yaml).
     cmds:
       - '{{.ES}} check'
       - '{{.ES}} test'
       - '{{.ES}} fmt --check {{.CANONICAL}}'
+      - '{{.RUN}} --system tutorial-ux/Findings --scenario check --execute'
       - rm -rf build/unit-check
       - '{{.UNIT}} --out build/unit-check'
       - cmp build/unit-check/unit.json runtime/library-in-browser.unit.json
