@@ -1,0 +1,19 @@
+{
+  "about": "Lower is better. Values of ux/rounds/R-01/after (15 pages x 5 viewports x 2 themes = 150 runs). node ux/tool/round.mjs site <round dir> ux/baseline.json exits 1 on a key worse than its value beyond its tolerance, a key better than its value (take it in, in the same change) or a missing key.",
+  "scenarios": {
+    "all-runs": {
+      "gate_fails": { "value": 0, "tolerance": 0 },
+      "user_scroll_x": { "value": 0, "tolerance": 0 },
+      "layout_wider": { "value": 0, "tolerance": 0 },
+      "hscroll": { "value": 0, "tolerance": 0 },
+      "past_viewport": { "value": 0, "tolerance": 0 },
+      "header_not_visible": { "value": 0, "tolerance": 0 },
+      "axe_serious_or_critical": { "value": 0, "tolerance": 0 },
+      "axe_nodes": { "value": 0, "tolerance": 0 },
+      "axe_best_practice": { "value": 15, "tolerance": 0 },
+      "small_text_runs": { "value": 150, "tolerance": 0 },
+      "max_cls": { "value": 0, "tolerance": 0.01 }
+    }
+  },
+  "tolerances": { "counts": 0, "max_cls": 0.01 }
+}

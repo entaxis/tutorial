@@ -1,2 +1,4 @@
 build/
 .entaxis-run/
+ux/tool/node_modules
+ux/tool/package-lock.json

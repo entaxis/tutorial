@@ -190,6 +190,15 @@ markdown documents. content + structure must be seperated".
   without it `run --execute` refuses every path at the first write, after all calls before it.
   `run` writes its process record under `--logs` (default `.entaxis-run` of the working
   directory, not of `--run-home`): the tasks pass `--logs build/run/.entaxis-run` (`RUN`).
+- `ux/` (`ux/README.md`): UI rounds on `site/`. `ux/tool/round.mjs` (Playwright and axe-core,
+  the one file of the repository not in entaxis: entaxis drives no browser) measures 150 runs
+  and, given `ux/baseline.json`, exits 1 on a value worse, better and not taken in, or missing.
+  `ux/findings/UXF-nnn.md`: one record per finding; a closed S1 or S2 record names its regression
+  asset, a rule of `spec/tutorial/inspect.spec` (`hidden-focus`, `code-focus`, `layout` and its
+  guards in `layout_guards()`). A round: measure into `ux/rounds/R-nn/before`, five screeners
+  and two reviewers, `triage.md` (at most five changes, every S1 in, cost 1 for every finding),
+  build each change against a rule that refuses it first, measure `after`, move
+  `ux/baseline.json` and a row of `ux/rounds/trend.md` in the same change.
 
 ## Rules the production enforces
 

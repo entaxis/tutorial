@@ -236,8 +236,8 @@ component Block(b: Any, labels: Any) {
 
 /// A heading of a chapter, its anchor beside it.
 component Heading(b: Any) {
-    <If test={b.level <= 2}><h2 id={b.id}><a class="anchor" href={`#${b.id}`} aria-hidden="true">#</a><Runs rs={b.runs}/></h2></If>
-    <If test={b.level == 3}><h3 id={b.id}><a class="anchor" href={`#${b.id}`} aria-hidden="true">#</a><Runs rs={b.runs}/></h3></If>
+    <If test={b.level <= 2}><h2 id={b.id}><a class="anchor" href={`#${b.id}`} aria-label="Link to this section">#</a><Runs rs={b.runs}/></h2></If>
+    <If test={b.level == 3}><h3 id={b.id}><a class="anchor" href={`#${b.id}`} aria-label="Link to this section">#</a><Runs rs={b.runs}/></h3></If>
     <If test={b.level >= 4}><h4 id={b.id}><Runs rs={b.runs}/></h4></If>
 }
 
@@ -251,7 +251,7 @@ component Code(b: Any) {
     let runs = highlight(b.lang, b.text);
     <figure class="code">
         <figcaption class="code-bar"><span>{b.lang}</span></figcaption>
-        <pre><code><Each of={let.runs} as="r"><Token r={r}/></Each></code></pre>
+        <pre tabindex="0"><code><Each of={let.runs} as="r"><Token r={r}/></Each></code></pre>
     </figure>
 }
 
@@ -279,7 +279,7 @@ component Quote(b: Any, labels: Any) {
 
 /// A table with its header row.
 component Table(b: Any) {
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead><tr><Each of={b.head} as="c"><th scope="col"><Runs rs={c}/></th></Each></tr></thead>
             <tbody><Each of={b.rows} as="row"><tr><Each of={row} as="c"><td><Runs rs={c}/></td></Each></tr></Each></tbody>

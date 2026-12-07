@@ -1,0 +1,4353 @@
+{
+ "summary": {
+  "pages": 15,
+  "runs": 150,
+  "gate_fails": 45,
+  "hscroll": 10,
+  "past_viewport": 0,
+  "header_not_visible": 0,
+  "small_text_runs": 150,
+  "min_font_px": 10.4576,
+  "axe_serious_or_critical": 68,
+  "max_cls": 0
+ },
+ "results": [
+  {
+   "page": "a-first-system",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "a-first-system--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5418,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 149,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#a-package-and-its-world\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 4,
+      "target": "figure:nth-child(7) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "a-page-and-two-containers--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 12067,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 454,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href$=\"#placements\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 9,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "contracts-and-parts--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 6064,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 290,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href$=\"#a-contract\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 3,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "deploy-a-web-service--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5613,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 149,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href=\"#bind-the-operations-to-http\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 6,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "developer-tools--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5839,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 30,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#the-command-line\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "figure:nth-child(11) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "entaxis-and-lean--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 3202,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.2,
+   "small_text_count": 28,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#what-lean-is\"][aria-hidden=\"true\"]"
+     }
+    ]
+   }
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "functions-and-unknowns--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 2307,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 84,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 2,
+      "target": ".anchor[href$=\"#functions-with-examples\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "how-this-site-is-made--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 15415,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1069,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 7,
+      "target": ".anchor[href=\"#content-apart-from-structure\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 9,
+      "target": "figure:nth-child(7) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "index",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "index--1280x800--light.png",
+   "hscroll": true,
+   "scroll_width": 1872,
+   "page_height": 3652,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "a[href$=\"#what-you-will-learn\"]"
+     }
+    ]
+   }
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "run-it-in-your-browser--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 3894,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 94,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 3,
+      "target": ".anchor[href$=\"#what-you-see\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "figure:nth-child(9) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "scenarios-and-tests--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 7042,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 277,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href$=\"#a-scenario-step-by-step\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 5,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "the-state-space--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5959,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 101,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#states-and-moves\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": ".code:nth-child(12) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-changed",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "what-changed--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 4502,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 596,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href=\"#a-release-of-the-tutorial\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "figure:nth-child(8) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "what-is-entaxis--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 3493,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 44,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href$=\"#everything-is-a-system\"][aria-hidden=\"true\"]"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "light",
+   "shot": "what-you-can-do--1280x800--light.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5039,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 88,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#specify-and-check\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "figure:nth-child(7) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "a-first-system--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5418,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 149,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#a-package-and-its-world\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 4,
+      "target": "figure:nth-child(7) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "a-page-and-two-containers--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 12067,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 454,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href$=\"#placements\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 9,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "contracts-and-parts--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 6064,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 290,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href$=\"#a-contract\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 3,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "deploy-a-web-service--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5613,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 149,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href=\"#bind-the-operations-to-http\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 6,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "developer-tools--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5839,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 30,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#the-command-line\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "figure:nth-child(11) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "entaxis-and-lean--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 3202,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.2,
+   "small_text_count": 28,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#what-lean-is\"][aria-hidden=\"true\"]"
+     }
+    ]
+   }
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "functions-and-unknowns--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 2307,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 84,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 2,
+      "target": ".anchor[href$=\"#functions-with-examples\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "how-this-site-is-made--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 15415,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1069,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 7,
+      "target": ".anchor[href=\"#content-apart-from-structure\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 9,
+      "target": "figure:nth-child(7) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "index",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "index--1280x800--dark.png",
+   "hscroll": true,
+   "scroll_width": 1872,
+   "page_height": 3652,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "a[href$=\"#what-you-will-learn\"]"
+     }
+    ]
+   }
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "run-it-in-your-browser--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 3894,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 94,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 3,
+      "target": ".anchor[href$=\"#what-you-see\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "figure:nth-child(9) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "scenarios-and-tests--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 7042,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 277,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href$=\"#a-scenario-step-by-step\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 5,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "the-state-space--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5959,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 101,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#states-and-moves\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": ".code:nth-child(12) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-changed",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "what-changed--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 4502,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 596,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href=\"#a-release-of-the-tutorial\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "figure:nth-child(8) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "what-is-entaxis--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 3493,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 44,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 4,
+      "target": ".anchor[href$=\"#everything-is-a-system\"][aria-hidden=\"true\"]"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "1280x800",
+   "gating": true,
+   "theme": "dark",
+   "shot": "what-you-can-do--1280x800--dark.png",
+   "hscroll": false,
+   "scroll_width": 1280,
+   "page_height": 5039,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 88,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 2,
+    "violations": [
+     {
+      "id": "aria-hidden-focus",
+      "impact": "serious",
+      "nodes": 5,
+      "target": ".anchor[href$=\"#specify-and-check\"][aria-hidden=\"true\"]"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "figure:nth-child(7) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "a-first-system--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 6591,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 8,
+      "target": "figure:nth-child(7) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "a-page-and-two-containers--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 14280,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 449,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 10,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "contracts-and-parts--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 7080,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 285,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 6,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "deploy-a-web-service--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 6962,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 6,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "developer-tools--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 8919,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 24,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "figure:nth-child(11) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "entaxis-and-lean--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 4940,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.52,
+   "small_text_count": 22,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 0,
+    "violations": []
+   }
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "functions-and-unknowns--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 3032,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 81,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "how-this-site-is-made--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 17604,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1061,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 11,
+      "target": ".table-wrap"
+     }
+    ]
+   }
+  },
+  {
+   "page": "index",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "index--390x844--light.png",
+   "hscroll": true,
+   "scroll_width": 565,
+   "page_height": 6513,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "run-it-in-your-browser--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 5359,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 90,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "figure:nth-child(9) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "scenarios-and-tests--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 8700,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 272,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 9,
+      "target": "figure:nth-child(5) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "the-state-space--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 7761,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 95,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 3,
+      "target": ".code:nth-child(12) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-changed",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "what-changed--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 6405,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 591,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 3,
+      "target": "figure:nth-child(8) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "what-is-entaxis--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 4993,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 39,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "target": "pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "light",
+   "shot": "what-you-can-do--390x844--light.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 8386,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 82,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": {
+    "serious_or_critical": 1,
+    "violations": [
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 2,
+      "target": "figure:nth-child(7) > pre"
+     }
+    ]
+   }
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "a-first-system--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 6591,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "a-page-and-two-containers--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 14280,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 449,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "contracts-and-parts--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 7080,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 285,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "deploy-a-web-service--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 6962,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "developer-tools--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 8919,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 24,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "entaxis-and-lean--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 4940,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.52,
+   "small_text_count": 22,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "functions-and-unknowns--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 3032,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 81,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "how-this-site-is-made--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 17604,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1061,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "index",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "index--390x844--dark.png",
+   "hscroll": true,
+   "scroll_width": 565,
+   "page_height": 6513,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "run-it-in-your-browser--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 5359,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 90,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "scenarios-and-tests--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 8700,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 272,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "the-state-space--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 7761,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 95,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-changed",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "what-changed--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 6405,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 591,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "what-is-entaxis--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 4993,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 39,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "390x844",
+   "gating": true,
+   "theme": "dark",
+   "shot": "what-you-can-do--390x844--dark.png",
+   "hscroll": false,
+   "scroll_width": 390,
+   "page_height": 8386,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 82,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "a-first-system--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5243,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 149,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "a-page-and-two-containers--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 11804,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 454,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "contracts-and-parts--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5975,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 290,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "deploy-a-web-service--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5529,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 149,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "developer-tools--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5518,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 30,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "entaxis-and-lean--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 3032,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.2,
+   "small_text_count": 28,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "functions-and-unknowns--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 2219,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 84,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "how-this-site-is-made--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 15005,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1069,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "index",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "index--1440x900--light.png",
+   "hscroll": true,
+   "scroll_width": 2032,
+   "page_height": 3652,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "run-it-in-your-browser--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 3812,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 94,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "scenarios-and-tests--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 6866,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 277,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "the-state-space--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5754,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 101,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-changed",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-changed--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 4309,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 596,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-is-entaxis--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 3388,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 44,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-you-can-do--1440x900--light.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 4842,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 88,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "a-first-system--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5243,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 149,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "a-page-and-two-containers--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 11804,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 454,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "contracts-and-parts--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5975,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 290,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "deploy-a-web-service--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5529,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 149,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "developer-tools--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5518,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 30,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "entaxis-and-lean--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 3032,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.2,
+   "small_text_count": 28,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "functions-and-unknowns--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 2219,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 84,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "how-this-site-is-made--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 15005,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1069,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "index",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "index--1440x900--dark.png",
+   "hscroll": true,
+   "scroll_width": 2032,
+   "page_height": 3652,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "run-it-in-your-browser--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 3812,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 94,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "scenarios-and-tests--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 6866,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 277,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "the-state-space--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 5754,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 101,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-changed",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-changed--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 4309,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 596,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-is-entaxis--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 3388,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 44,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "1440x900",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-you-can-do--1440x900--dark.png",
+   "hscroll": false,
+   "scroll_width": 1440,
+   "page_height": 4842,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 88,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "a-first-system--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 5410,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "a-page-and-two-containers--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 12051,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 449,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "contracts-and-parts--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 6025,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 285,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "deploy-a-web-service--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 5521,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "developer-tools--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 5743,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 24,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "entaxis-and-lean--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 3142,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.52,
+   "small_text_count": 22,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "functions-and-unknowns--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 2241,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 81,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "how-this-site-is-made--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 15285,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1061,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "index",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "index--1024x768--light.png",
+   "hscroll": true,
+   "scroll_width": 1504,
+   "page_height": 4061,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "run-it-in-your-browser--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 3886,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 90,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "scenarios-and-tests--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 7005,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 272,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "the-state-space--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 5893,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 95,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-changed",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-changed--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 4457,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 591,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-is-entaxis--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 3485,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 39,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-you-can-do--1024x768--light.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 4979,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 82,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "a-first-system--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 5410,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "a-page-and-two-containers--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 12051,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 449,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "contracts-and-parts--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 6025,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 285,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "deploy-a-web-service--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 5521,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "developer-tools--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 5743,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 24,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "entaxis-and-lean--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 3142,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.52,
+   "small_text_count": 22,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "functions-and-unknowns--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 2241,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 81,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "how-this-site-is-made--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 15285,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1061,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "index",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "index--1024x768--dark.png",
+   "hscroll": true,
+   "scroll_width": 1504,
+   "page_height": 4061,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "run-it-in-your-browser--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 3886,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 90,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "scenarios-and-tests--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 7005,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 272,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "the-state-space--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 5893,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 95,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-changed",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-changed--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 4457,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 591,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-is-entaxis--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 3485,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 39,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "1024x768",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-you-can-do--1024x768--dark.png",
+   "hscroll": false,
+   "scroll_width": 1024,
+   "page_height": 4979,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 82,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "a-first-system--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5426,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "a-page-and-two-containers--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 11932,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 449,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "contracts-and-parts--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 6158,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 285,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "deploy-a-web-service--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5689,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "developer-tools--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5701,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 24,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "entaxis-and-lean--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 3215,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.52,
+   "small_text_count": 22,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "functions-and-unknowns--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 2402,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 81,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "how-this-site-is-made--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 15165,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1061,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "index",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "index--768x1024--light.png",
+   "hscroll": true,
+   "scroll_width": 1132,
+   "page_height": 5300,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "run-it-in-your-browser--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 3995,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 90,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "scenarios-and-tests--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 7049,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 272,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "the-state-space--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5937,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 95,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-changed",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-changed--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 4338,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 591,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-is-entaxis--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 3572,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 39,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "light",
+   "shot": "what-you-can-do--768x1024--light.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5025,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 82,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-first-system",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "a-first-system--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5426,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "a-page-and-two-containers",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "a-page-and-two-containers--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 11932,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 449,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "contracts-and-parts",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "contracts-and-parts--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 6158,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 285,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "deploy-a-web-service",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "deploy-a-web-service--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5689,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 143,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "developer-tools",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "developer-tools--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5701,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 24,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "entaxis-and-lean",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "entaxis-and-lean--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 3215,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 11.52,
+   "small_text_count": 22,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "functions-and-unknowns",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "functions-and-unknowns--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 2402,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 81,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "how-this-site-is-made",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "how-this-site-is-made--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 15165,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 1061,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "index",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "index--768x1024--dark.png",
+   "hscroll": true,
+   "scroll_width": 1132,
+   "page_height": 5300,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 61,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span 10.88px: spec",
+    "span.t-doc 13.76px: /// Lend one copy; refused when none is ",
+    "span.t-keyword 13.76px: operation",
+    "span.t-plain 13.76px: lend() {",
+    "span.t-keyword 13.76px: require"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "run-it-in-your-browser",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "run-it-in-your-browser--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 3995,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 90,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "scenarios-and-tests",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "scenarios-and-tests--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 7049,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 272,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "the-state-space",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "the-state-space--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5937,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 95,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-changed",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-changed--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 4338,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.4576,
+   "small_text_count": 591,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-is-entaxis",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-is-entaxis--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 3572,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 39,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  },
+  {
+   "page": "what-you-can-do",
+   "viewport": "768x1024",
+   "gating": false,
+   "theme": "dark",
+   "shot": "what-you-can-do--768x1024--dark.png",
+   "hscroll": false,
+   "scroll_width": 768,
+   "page_height": 5025,
+   "past_viewport": [],
+   "past_count": 0,
+   "min_font_px": 10.88,
+   "small_text_count": 82,
+   "small_text": [
+    "span.brand-sub 11.84px: tutorial",
+    "span.part-no 11.52px: I",
+    "span 11.52px: Understand",
+    "span.part-no 11.52px: II",
+    "span 11.52px: Write",
+    "span.part-no 11.52px: III"
+   ],
+   "header_visible": true,
+   "cls": 0,
+   "axe": null
+  }
+ ]
+}

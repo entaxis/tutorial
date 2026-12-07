@@ -191,6 +191,13 @@ system Production {
         require no_finding(state.findings, "script") else script;
         /// inspect: every page has one h1
         require no_finding(state.findings, "one-title") else one-title;
+        /// inspect: no link a keyboard can reach is hidden from screen readers
+        require no_finding(state.findings, "hidden-focus") else hidden-focus;
+        /// inspect: every code block takes the keyboard's focus, so a block that scrolls can be
+        /// read
+        require no_finding(state.findings, "code-focus") else code-focus;
+        /// inspect: the style sheet holds every declaration a fix of the UI rounds rests on
+        require no_finding(state.findings, "layout") else layout;
         /// inspect: text stands out from its ground by 4.5:1, other marks by 3:1, in both schemes
         require no_finding(state.findings, "low-contrast") else low-contrast;
         update {

@@ -60,6 +60,17 @@ fn page_findings(p: String, drafts: Any) -> List<Any> {
             |m| finding("script", p, m[1]),
         )
         + (if titles != 1 { [finding("one-title", p, str(titles) + " h1 elements")] } else { [] })
+        + map(
+            regex_find_all(html, "<a [^>]*aria-hidden=\"true\"[^>]*>"),
+            |m| finding("hidden-focus", p, m[0]),
+        )
+        + map(
+            filter(
+                regex_find_all(html, "<pre(\\s[^>]*)?>|<div class=\"table-wrap\"[^>]*>"),
+                |m| !contains(m[0], "tabindex=\"0\""),
+            ),
+            |m| finding("code-focus", p, m[0]),
+        )
 }
 
 examples page_findings {
@@ -75,6 +86,23 @@ examples page_findings {
         "p.html",
         {"p.html": "<h1>a</h1><a href=\"https://example.org/\">b</a>"},
     ) => [{rule: "external-link", at: "p.html", what: "https://example.org/"}];
+    case(
+        "p.html",
+        {
+            "p.html": "<h1>a</h1><h2 id=\"x\"><a class=\"anchor\" href=\"#x\" \
+                aria-hidden=\"true\">#</a>X</h2>",
+        },
+    ) => [
+             {
+                 rule: "hidden-focus",
+                 at: "p.html",
+                 what: "<a class=\"anchor\" href=\"#x\" aria-hidden=\"true\">",
+             },
+         ];
+    case(
+        "p.html",
+        {"p.html": "<h1>a</h1><pre><code>x</code></pre><pre tabindex=\"0\"><code>y</code></pre>"},
+    ) => [{rule: "code-focus", at: "p.html", what: "<pre>"}];
 }
 
 // excerpt inspect
@@ -92,5 +120,54 @@ fn inspect_findings(drafts: Any, theme: Any, text: Number, mark: Number) -> List
             |p| finding("external-request", p, "the style sheet loads from another host"),
         )
         + contrast_findings(theme, text, mark)
+        + flatten(map(filter(keys(drafts), |p| p == "style.css"), |p| layout_findings(drafts[p])))
 }
+
 // end inspect
+/// The declarations of the style sheet that fixes of the UI rounds rest on (ux/findings), each with
+/// what it keeps true: a later edit that drops one brings the defect back, so the production
+/// refuses it.
+fn layout_guards() -> List<Any> {
+    [
+        {
+            guard: "page-scroll",
+            keeps: "no page scrolls sideways or is laid out wider than a phone",
+            pattern: "html \\{[^}]*overflow-x: clip",
+        },
+        {
+            guard: "code-scroll-cue",
+            keeps: "a code block that scrolls shows shadows where it goes on",
+            pattern: "\\.code pre \\{[^}]*background-attachment: local",
+        },
+        {
+            guard: "rail-cue",
+            keeps: "the chapter list fades where it scrolls on",
+            pattern: "\\.side, \\.toc \\{[^}]*mask-image",
+        },
+    ]
+}
+
+/// What a style sheet lacks of the layout guards.
+fn layout_findings(css: String) -> List<Any> {
+    map(
+        filter(layout_guards(), |g| regex_find(css, g.pattern) == null),
+        |g| finding("layout", "style.css", g.guard + ": " + g.keeps),
+    )
+}
+
+examples layout_findings {
+    case(
+        "html { overflow-x: clip; }",
+    ) => [
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "code-scroll-cue: a code block that scrolls shows shadows where it goes on",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "rail-cue: the chapter list fades where it scrolls on",
+             },
+         ];
+}
