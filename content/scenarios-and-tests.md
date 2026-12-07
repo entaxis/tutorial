@@ -1,0 +1,87 @@
+# Scenarios and tests
+
+A scenario is a run of a system written down: where it starts, the steps it takes, and what must hold along the way. `entaxis-systems test` runs every scenario of the world. Two audits then ask what the scenarios leave out: which runs the declaration obliges, and which rules no scenario would miss if they were gone.
+
+## A scenario, step by step
+
+The examples of this chapter and the next use a second system of the library, a branch. It lends one title from two shelves, north with three copies and south with two. Its invariant says one copy stays in the building, and its guards hold back `keep` copies: with `keep` 1, a loan that would take the fifth copy out is refused.
+
+```spec excerpt=library#branch
+```
+
+One of its scenarios:
+
+```spec excerpt=library#branch-scenarios
+```
+
+- `step lend-north() * 3` takes the same step three times.
+- `refused(keep-one)` says the step must be refused, by the refusal named `keep-one`. An accepted step fails the scenario.
+- `expect` at the end holds each expression in the state the run ends in. It can read `state`, `params`, the measures, and the events the run emitted.
+
+A step can carry its own `expect`, checked right after that step. `events` holds every event of the run so far, so the first check-out shows one event:
+
+```spec excerpt=library#step-expect
+```
+
+`given` starts a run from another state than the declared one. The desk below starts with no copy free, without steps to empty the shelf first:
+
+```spec excerpt=library#given
+```
+
+## What a test run checks
+
+`test` runs every scenario of every system and every example of every function in the world. After each step it also checks every invariant of the system and every guarantee of a contract its ports offer: a run that passes through a broken state fails, even when it ends in a good one. It runs the declared properties of each system as well; the next chapter shows them.
+
+When a run differs, `test` says where and by how much. With the expectation of `lend-them-all` changed to two copies out, it prints:
+
+```text
+FAIL library/Shelf / lend-them-all
+       end: expected state.on_loan == 2 (left 3, right 2)
+```
+
+`end` is the final `expect`; `left` and `right` are the values of the two sides. A step that is accepted where the scenario said refused reads `step 2 lend-south: accepted, expected refused`. A system declared `#[extends(Shelf)]` is a shelf with more: it has every param, state field, operation and scenario of `Shelf`, and adds or redeclares its own. It runs the inherited scenarios as obligations, so a change that breaks what a shelf promised fails there too; `test` counts them on its line `inherited:`. [Deploy the shelf as a web service](deploy-a-web-service.html) builds one.
+
+## The scenarios a declaration obliges
+
+`derive-suite` reads the declaration, not the scenarios. For every operation it wants a run where it is accepted, for every named refusal a run that meets it, for every invariant a run that witnesses it. It finds the shortest run to each and prints them:
+
+```sh
+entaxis-systems derive-suite library/Branch
+```
+
+```text
+- name: lend-south-refused-keep-one
+  summary: 'Derived: lend-south refused keep-one.'
+  steps:
+  - do: lend-north
+  - do: lend-north
+  - do: lend-north
+  - do: lend-south
+  - do: lend-south
+    refused: true
+    reason: keep-one
+```
+
+For the branch it derived 11 scenarios over 11 states and reported `0 target(s) unreached`.
+
+## Which rules no scenario pins
+
+`mutants` changes one thing in an operation at a time: it drops a refusal, an effect or an event. Then it runs the passing scenarios against each change. A change that no scenario notices survives, and points at a rule nothing pins down. With the first two scenarios of the branch, `one-copy-stays` and `empty-shelves`, the audit printed:
+
+```text
+survived: lend-north drop-refusal none-left
+survived: return-south drop-effect south
+library/Branch: 16 mutant(s), 14 killed, 2 survived, over 2 passing scenario(s)
+```
+
+No scenario asked the north shelf for a fourth copy, so no run needed its `none-left`. No scenario took a copy back to the south shelf and looked at the shelf after. Two scenarios pin both:
+
+```spec excerpt=library#branch-pins
+```
+
+Now the audit reads `16 mutant(s), 16 killed, 0 survived, over 4 passing scenario(s)`. The shelf and the desk went the same way: a `give-back` that changed nothing passed every test of the shelf until `a-copy-comes-back` checked it, and the desk's `none-free`, `lent` and the card check of `check-in` survived until `nothing-free`, `a-book-comes-back` and the `expect` on its events pinned them. Today the shelf reads 6 mutants, 6 killed, and the desk 12, 12 killed.
+
+> [!TIP]
+> `entaxis-systems accept <system> <scenario>` runs one scenario and writes what each failing `X == <constant>` measured into the package file, its layout kept. Use it to fill in a new scenario, then read what it wrote.
+
+Scenarios check the runs someone wrote down. [The state space](the-state-space.html) checks every run, within bounds.

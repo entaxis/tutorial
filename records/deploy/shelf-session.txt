@@ -1,0 +1,24 @@
+library sha256:ae39a92296453d554890ff7977d190b0392a5e21217a797f5a29235107edaf06
+$ docker run -d --name shelf -p 8080:8080 -v shelf-data:/data entaxis-tutorial/shelf:0.3.0
+$ curl -s -X GET $URL/shelf
+{"copies":3,"on_loan":0,"available":3} (200)
+$ curl -s -X POST $URL/loans
+null (201)
+$ curl -s -X POST $URL/loans
+null (201)
+$ curl -s -X POST $URL/loans
+null (201)
+$ curl -s -X POST $URL/loans
+{"reason":"none-left"} (409)
+$ curl -s -X DELETE $URL/loans
+null (200)
+$ curl -s -X GET $URL/shelf
+{"copies":3,"on_loan":2,"available":1} (200)
+$ docker restart shelf
+$ curl -s -X GET $URL/shelf
+{"copies":3,"on_loan":2,"available":1} (200)
+$ docker logs shelf
+serving library/ShelfService on http://0.0.0.0:8080
+serve library/ShelfService: store dir:/data, 0 command(s) replayed
+serving library/ShelfService on http://0.0.0.0:8080
+serve library/ShelfService: store dir:/data, 5 command(s) replayed

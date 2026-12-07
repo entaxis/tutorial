@@ -1,0 +1,85 @@
+# Developer tools
+
+You write entaxis in a terminal and in an editor, and agents will use it too. The command line comes with every release. The language server and the editor support live in the repository `entaxis-dev-tools`, and they are written in entaxis themselves.
+
+## The command line
+
+A release holds two programs. `entaxis-systems` checks, tests, formats, explores, model-checks and compares a world: 91 commands in 0.3.0. `entaxis-realize` writes what systems render and serves them: 12 commands, among them `simulate`, `serve` and `client`. [What you can do with it](what-you-can-do.html) maps the commands by task.
+
+- **A world.** Each command loads the files the `-w` paths name, as in `entaxis-systems -w library.spec -w <release>/systems/specs/pillars -w <release>/systems/specs/std check`. Without `-w` it looks upward for `entaxis.world.yaml` and loads its `roots` ([A first system](a-first-system.html) shows one).
+- **Run records.** Every run writes its record under `.entaxis-run/`, or under the directory `ENTAXIS_RUN_HOME` names.
+- **For other tools.** Many commands answer in JSON with `--json`. `entaxis-systems features` prints what the build offers as JSON: its commit, its 91 commands, its 206 built-in functions with their arity, and the 54 environment variables it reads. `tokens`, `spans` and `refs` give the tokens of a file, where each declaration is written, and every name with the declaration it resolves to. Editors and generators build on these.
+- **One layout.** `fmt` rewrites a `.spec` file in its canonical form, and `fmt --check` says whether a file is in it.
+
+## The language server
+
+`entaxis-lsp` speaks the Language Server Protocol (LSP), which editors use to ask a language's tool for problems, completions and definitions, on its standard input and output, so any editor with an LSP client can use it. It is a package of entaxis, `language-server`. The system `Server` answers the protocol, and the system `Wire` frames its messages. The interpreter runs it: `entaxis-systems run --system language-server/Wire --serve`. Like any system it has scenarios and properties. Its first release checked five temporal properties of `Server` over its whole state graph, 12 states and 72 transitions: for example, shutdown is final and every open document can be closed.
+
+What it gives you:
+
+- **Problems.** Syntax errors at once. After typing pauses for 300 ms, the check of the whole project over the open texts, which also names closed files that the change breaks. In the tools' own measurement, ten edits 50 ms apart on the standard library's `math` package start one check, not ten, published 942 ms after the last edit, and completion answers in 42 ms while you type.
+- **Reading.** Semantic tokens (colours by what a name is, not how it is spelled), the outline, folding, selection ranges, hover with the documentation of each field of the language, signature help, inlay hints, document links and colours.
+- **Navigation across files and packages.** Definition, declaration, type definition, implementation, references, the type and call hierarchies, and workspace symbols. References and rename go by scope: a state field, an input, a parameter and a function of the same name stay apart.
+- **Writing.** Completion of keywords where they fit, names in scope, members, inherited params and state fields, and packages, with the `use` line added. Code actions that fix a problem or refactor, rename, and formatting through `fmt`, which never drops a comment.
+
+A session with this tutorial's folder open, and `params.copies` in `lend` of `library.spec` mistyped as `params.copie`. These are the server's answers, shortened:
+
+```text
+initialize          23 capabilities, answered in 152 ms
+didOpen             1 problem, 564 ms after the file opened:
+                    58:15 ES301 "state.on_loan < params.copie" reads params.copie,
+                    which is not declared; did you mean copies?
+hover on lend       operation lend()  ·  Line 58.  ·  Lend one copy; refused when none is left.
+definition          #[extends(Shelf)] → library.spec, line 36
+references          Shelf → library-web.spec, line 204; library.spec, lines 109 and 343
+completion          after params.copie: copies
+```
+
+A folder with an `entaxis.world.yaml` is checked over the roots it names, like `entaxis-systems check` there. Any other folder is checked against the whole catalog the server was built with. `ENTAXIS_LSP_CATALOG` names another catalog.
+
+> [!NOTE]
+> The language server is not part of release 0.3.0. It runs on a newer build of the language that `entaxis-dev-tools` pins, and its launcher refuses a build of other commits, with the reason and the command that fetches the right one.
+
+## Editors
+
+- **VS Code.** The extension `entaxis-vscode` starts the server for `.spec` files. `task vscode` in `entaxis-dev-tools` packages and installs it (`task <name>` runs a named recipe of a repository's `Taskfile.yml`). It brings a grammar generated from the language's own, so `.spec` code is coloured in hovers, in diff views and in Markdown code fences marked `spec` too. A dashed name is one word, `///` comments continue on Enter, and a status bar item restarts the server or shows its log. Copy Reference copies `pkg/Name`, and in the terminal a `pkg/Name` or an ES code is a link: Ctrl+click opens the declaration, or the code's entry in the format document. A setting that starts a program can only be set by the user, and nothing runs in Restricted Mode.
+- **Helix.** `task helix` builds a tree-sitter grammar for `.spec` files (the parser format Helix highlights with), generated from the language's own grammar together with its highlight queries. It checks them and prints the lines to add to `~/.config/helix/languages.toml`. Helix then highlights `.spec` files, highlights the YAML, JSON, Markdown, CSS and JavaScript inside raw blocks, and shows the server's problems.
+- **Other editors.** Any editor that starts a language server on standard input and output can start `lsp/bin/entaxis-lsp`. A configuration for Neovim is planned, generated like the other two.
+
+The Helix lines name the server and the grammar:
+
+```text
+[language-server.entaxis-lsp]
+command = "<checkout>/lsp/bin/entaxis-lsp"
+
+[[language]]
+name = "entaxis"
+scope = "source.entaxis"
+file-types = ["spec"]
+comment-token = "//"
+language-servers = ["entaxis-lsp"]
+grammar = "entaxis"
+```
+
+## For agents: MCP and a Claude Code plugin
+
+`entaxis-dev-mcp` is an MCP server (Model Context Protocol: how an agent's model calls tools), written in entaxis like the language server. Its 43 tools come in eight groups:
+
+- **docs**: the sections of the format, the constructs, the built-in functions, the keywords and examples.
+- **query**: references, spans, semantic differences, provenance, and what a system inherits and offers.
+- **simulate**: simulate, run a scenario, explore, model-check, and compare two systems for equivalence.
+- **stats**: metrics, quality, scores, measures and sizes.
+- **visualize**: a composition, a state machine, a refinement or a run, drawn as a diagram.
+- **synthesise**: derive the scenarios a system obliges, run mutants, suggest expectations and accept them.
+- **refactor** and **edit**: rename, code actions, formatting, and reading and changing a file by its outline, then check and test.
+
+An edit is shown first and written only when the agent applies it, and only inside the workspace. The protocol itself is in the catalog too: release 0.3.0 has the package `mcp` (`domains/mcp.spec`), whose system `McpSession` agrees on one protocol version and calls a tool only with the arguments its input schema requires.
+
+For Claude Code, the plugin `entaxis` bundles the language server, the MCP server and the knowledge to use them. Its skills cover the language, verifying, navigating and setting up. Its commands `/entaxis:check`, `/entaxis:test`, `/entaxis:review` and `/entaxis:new-package` run the tools, and its agents write and review packages. One agent works with the MCP tools, the language server and reading alone, without a shell or a file editor.
+
+## How the tools are checked
+
+The tools are held to what they ask of other code:
+
+- **Their own systems.** Each of their 24 systems is model-checked, 62 properties in all, and the scenarios each obliges are derived: 119, none unreached. Surviving mutants are a ratchet that may only go down.
+- **Agents with them.** Ten tasks (refactor, rename with traps, repair, repair of a model, synthesis, mutants, analysis, analysis through inheritance, a move, writing a package) are graded by entaxis itself, in seven setups from no plugin to MCP tools only. In the first suite, 147 of 150 runs passed. The tools made the difference on mutants, where an agent with MCP needed 10 to 14 turns and one without needed 25, and on the question about inheritance.

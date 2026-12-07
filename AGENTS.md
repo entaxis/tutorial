@@ -1,0 +1,329 @@
+# entaxis/tutorial
+
+A self-contained tutorial site about entaxis (what it is, how it differs from Lean, how its
+systems are tested and model-checked, what it does, what changed in each release), produced by a
+system written in entaxis. The owner, 2026-12-07: "write the production process of
+that website/tutorial in entaxis itself. everything needs to be formalized. content comes from
+markdown documents. content + structure must be seperated".
+
+## Layout
+
+- `content/*.md`: the text of every page, prose only. A file's first block is its title (a
+  level-one heading); its first paragraph is its lead. No HTML, no front matter.
+- `spec/tutorial-outline.spec` (package `tutorial-outline`): the structure. `tutorial_book()`:
+  four parts in order (Understand, Write, Check, Use), each chapter's file and text; `tutorial_site()`;
+  one `data-input` per markdown file, named after it (`what-is-entaxis.md` → `what_is_entaxis_md`)
+  and in book order; a code-tree input listing `content/`. A page is named after its file
+  (`a-first-system.md` → `a-first-system.html`). Its parts, in `spec/tutorial-outline/`:
+  - `labels.spec`: the words the pages put around the text (`tutorial_labels`).
+  - `sources.spec`: the files the pages show besides the text, each list with its data-inputs, in
+    book order: the packages excerpts may come from (`tutorial_specs`, every file of a package
+    joined by `package_text`), the state graphs (`tutorial_graphs`), the runtime
+    (`tutorial_runtime`), the shown files (`tutorial_texts`), the release records oldest first
+    (`tutorial_releases`).
+- `spec/markdown.spec` (`tutorial-markdown`): the markdown reader (`read_markdown`: headings,
+  paragraphs, fences with `key=value` info words, one-level lists, quotes with `[!NOTE]`-style
+  alerts, pipe tables with `\|` escapes, breaks; inline code, strong, emphasis, links, images, no
+  nesting) and the highlighter (`highlight`: `spec` and `sh`). A block is `{kind, ...}`, a run of
+  inline text `{kind, text}`.
+- `spec/design.spec` (`tutorial-design`), `spec/design.css`, `spec/media.css`: every colour written
+  once as RGB numbers (`brand`, `code_colours`, `light_tokens`, `dark_tokens`; `theme` holds both
+  schemes); the WCAG 2.1 contrast of text and its ground (`text_pairs`, 4.5:1) and of any other mark
+  and its ground (`mark_pairs`, 3:1), `contrast_findings`; the style sheet (`style_sheet`: the tokens
+  via `css_rule`, then `design.css`, the CSS of each special block, `media.css` last).
+- `spec/pages.spec` (`tutorial-pages`): every JSX component, top-down from `Doc`, with a comment
+  tree of which component draws which (`refs` does not follow JSX); `Icon` draws `mark.svg` from
+  the theme. It declares `pre`, `hr` and `script`, which std `html` lacks.
+- `spec/tutorial.spec` (package `tutorial`): `tutorial/Production`, six stages (`gather`, `parse`,
+  `compose`, `render`, `inspect`, `publish`), the contract `publishable`, the rules (the refusals of
+  `publish`) and the scenarios: `publish` over the real book, `a-broken-rule-is-refused` with a case
+  per rule, the fixture books. Its parts, in `spec/tutorial/`, one per stage:
+  - `gather.spec`, `parse.spec`, `excerpts.spec` (cutting a region out of a package, for parse),
+    `compose.spec` (`expand_block`: one switch on a block's kind), `render.spec`, `inspect.spec`;
+  - `findings.spec`: `finding`, `no_finding`, `rules` (read from the refusals), `found_in_time`;
+  - `fixtures.spec`: the books of the scenarios (`small_book`, `breaking_book`).
+- The special blocks, each in one package with its CSS beside it; its components are in
+  `pages.spec` (`fmt` cannot hold a JSX component):
+  - `spec/runner.spec` (`tutorial-runner`), `spec/runner.js`, `spec/runner.css`: a ```` ```runner
+    system=<placed system> ```` block places a runner; `runner_block` draws it from the browser unit
+    (the CLI's expected rows, controls, start state), `runner_files` are the files it loads. The
+    script loads `runner/units.js` and `runner/module.js` on the first click, runs the module in a
+    Worker (falls back to the page) and confirms each row by value (keys sorted: the language
+    normalises key order when it reads `unit.json`).
+  - `spec/charts.spec` (`tutorial-charts`), `spec/charts.css`: `graph_block` and `graph_drawing` (a
+    `check-model --graph` graph as a drawing: one varying field a row, two a grid, more layers by
+    depth; self-loops not drawn; a verdict's `path` lit); `graph_record` and `GraphRecord`.
+  - `spec/releases.spec` (`tutorial-releases`), `spec/releases.css`: `releases_block` and
+    `release_summary` (a release record summed up: packages added, removed, changed, same;
+    declarations; interface, structure, behaviour; largest bump; changed packages with notes).
+- `spec/examples/library.spec` (`library`, world layer): the example package. `Branch` (two
+  shelves, `keep` param) carries three properties, one of them the first draft (`keep` 0) expected
+  `violated` with a 5-step path, and `explore { depth: 6; }`. Every `spec` code
+  block of the content is an excerpt of a package listed in `tutorial_specs`.
+- `runtime/`: the browser unit of `library/LibraryInBrowser` (`task unit`, held fresh by `task
+  check`) and the interpreter as WebAssembly as base64 text (`task module`; its digest is pinned
+  in `spec/tutorial-outline/sources.spec`). The module is built from core `f02aa549` (release 0.3.0) in the managed
+  worktree `tutorial-wasm-030`, by core's own `task wasm` recipe; unit and module must be of one
+  commit (rule `runner-version`). `--as tree` cannot write bytes (an `{octets}` value comes out as
+  YAML), so the module ships as text inside a script.
+- `records/graphs/`: `check-model --graph` of `library/Shelf` and `library/Branch` (`task graphs`:
+  `tutorial-tools/Graphs`, scenario `write`, `-p out=<dir>`: the model checker through
+  `entaxis-cli`, then one `tutorial-charts/GraphRecord` (`spec/charts.spec`, `fn graph_record`) per
+  graph reads its file, writes the record and removes the file: the fields `written` and
+  `profile.ms` of every graph taken out and the graphs sorted by params, so `task check` can
+  compare: `check-model` wrote them in another order inside `task check` than alone). Tool code is
+  entaxis, not Python (the owner, 2026-12-07); a sed of it stripped `ms` from the first graph of a
+  line only. A ```` ```graph name=<record> <param>=<value> ```` block draws the graph of that
+  record built with those params (none: the graph of no params).
+- `records/releases/<version>.json`: what changed in a release of entaxis, `task release
+  DIST=<unpacked> PREV=<unpacked before>` (`tutorial-tools/ReleaseRecord`, scenario `record`):
+  `diff --json` of every package of `pillars` and `std` (found at every level, paired by package
+  name, names in the order of the first records: `-` and `_` weigh nothing first, `rr_order`)
+  against the release before, by the release's own binary (`-p dist`, its `bin` on the search
+  path), all differences in one `exec_all` (`JOBS` at once, default 1); operands named `a/`, `b/`,
+  `none/` (a stub for a package one side lacks) in place of the directories given (`rr_operands`);
+  the date is the release commit's day in UTC, read by `entaxis-systems repo log` (no git
+  program); every value a JSON text by `to_json`, each difference as `diff` printed it. Both
+  release directories are read as `confine.homes` named by `TUTORIAL_RELEASE` and
+  `TUTORIAL_RELEASE_BEFORE` (the task sets them). The first release against nothing. A record
+  needs an entry in `tutorial_releases` and a `data-input` (`spec/tutorial-outline/sources.spec`). A ```` ```releases ```` block lists
+  them. 0.3.0 against 0.2.0 (88 packages) and 0.2.0 alone are written byte for byte as before.
+- `site/`: the generated site. Never hand-edit. Opens from the file system; no server needed
+  (`fetch` and file Workers are blocked on `file://`, so data comes as scripts and the Worker from a
+  Blob).
+- `build/` (run home, `site.next`, `site.prev`): ignored.
+- `deploy/shelf/Dockerfile.txt`: the image of `library/ShelfService` (`.txt`: a data-input reads a
+  file with no known extension as YAML). Base `distroless/cc-debian12:nonroot` by digest: the
+  release binaries need glibc 2.34 or later, libm and libgcc_s, so no `FROM scratch`. `task image`
+  copies the build context into `build/shelf-image/` and builds `entaxis-tutorial/shelf:0.3.0`
+  (`tutorial-tools/ShelfDeploy`, scenario `image`); `task session` (scenario `session`) runs it on
+  a free loopback port, waits for the log line `command(s) replayed` (a followed `docker logs`,
+  no polling), records `records/deploy/shelf-session.txt` (first line `library sha256:<digest of
+  library.spec>`, rule `stale-record`), removes container and volume, and writes the record only
+  when every command succeeded. A ```` ```<lang> file=<path> ```` block shows a text of
+  `tutorial_texts` without that first line (rule `unknown-file`). Run the session with `task
+  session LABEL=claude.pid=$CLAUDE_PID` (the machine's hook asks for the label; the spec holds
+  none).
+- `spec/examples/library-web.spec` (`library-web`, world layer, not in `fmt`: the printer turns its
+  JSX into `yaml!` and `-> html` into `-> Any`): the page (`DeskPage`, `DeskWeb`, `LibraryWeb`,
+  served by `entaxis-realize serve --page page`), the front of two containers (`ShelfOverHttp`
+  calling the back over `boundary-http::http`, `LibraryFront` with `#[host]` scenarios), and the
+  two-unit placement (`LibraryApart`, `LibraryTwoProcesses`). It needs 19 files of the release's
+  `domains` (the `uses` closure of `boundary-http`): listed in `entaxis.world.yaml` and as
+  `DOMAIN_FILES` in the Taskfile (`DOMAINS`, the `-w` flags, made from it). `deploy/library/`
+  (Dockerfile, `compose.yaml.txt`): `task library-image`, `task library-session`
+  (`tutorial-tools/LibraryDeploy`; records `records/deploy/library-session.txt`, first line naming
+  the digests of `library` and `library-web`; both ports on free loopback ports, `FRONT_PORT` and
+  `BACK_PORT` set to `127.0.0.1:`); run it with `LABEL=claude.pid=$CLAUDE_PID`: `docker::Docker`
+  writes `build/library-session/labels.json`, a compose override that labels both services.
+- `entaxis.world.yaml`: roots `spec`, `content`, `runtime`, `records`, `deploy` and the 19 domain
+  files; run home `build/run`; `realizations` (the reading script, its report, `site/`), which
+  `task check` holds with one `entaxis-realize ... batch --check` (`entaxis-realize` reads them
+  from the manifest but ignores its roots, so it keeps `WORLD`). Without `-w`, `entaxis-systems`
+  takes `pillars` and `std` from the release's library: 63 packages, which `check`, `test` and the
+  graphs use. `pillars` and `std` are not roots: as roots, `test` runs every package of the
+  release's `std` (122 packages, 2467 scenarios) and `formats/fmt_rel` example 3 fails there
+  (0.3.0). `synthesize` keeps `WORLD`: from the library it names a file `computer-science.spec`
+  where the unit has `pillars/computer-science.spec`.
+- `spec/tools.spec` (`tutorial-tools`, `layer world;`): the tools that keep `records/` current,
+  each a composite of a vendor part and a part of its own, stepped by its scenario (step arguments
+  read `params` and `parts.<p>.<field>`): `Graphs`, `ReleaseFiles` + `ReleaseRecord`,
+  `ShelfSession` + `ShelfDeploy`, `LibrarySession` + `LibraryDeploy`. Each keeps the failures of
+  the commands it ran and writes nothing when one failed. Under `test` no call is made; scenarios
+  with recorded answers replay each tool offline (`a-graph-is-recorded`, `a-release-is-recorded`,
+  `a-session-is-replayed`, ...).
+- `spec/vendors/entaxis-cli.spec` (`entaxis-cli`): `entaxis-systems` as an installed program
+  (`version`, `check-model`, `diff-all` over `exec_all`, `commit-time` by `repo log`); `bin`, the
+  release's binary directory, is the only search path of each command. `spec/vendors/docker.spec`
+  (`docker`): `build`, `run`, `port`, `restart`, `logs`, `remove`, `remove-volume`, `follow` (a
+  `spawn` of `docker logs --follow --since` that returns at a line), `unfollow`, `compose`,
+  `compose-port`, `compose-follow`, `label-services`; `label` is the label every container gets.
+- No script files (`.sh`, `.py`, ...; the repository's organization refuses them): a step of a
+  workflow is an operation of a specification run by `entaxis-systems run --system <S> --scenario
+  <s> -p name=value --execute`. The Taskfile keeps one-line shell only (`rm`, `mkdir`, `cp`,
+  `cmp`, `diff`; the swap of `task build` and the build recipe of `task module`).
+- `spec/eval.spec` (`tutorial-eval`, `layer world;` so it may use a vendor package): the
+  walkthrough, a model reading the tutorial as a newcomer (the owner, 2026-12-07: "a claude-code
+  based eval simulating a clueless user reading the tutorial ... return structured data for each
+  step ... then we use that as feedback loop", then "all of the eval code needs to be written in
+  entaxis"; "find measurements and kpis for the quality of the tutorial, optimize against them";
+  "explore some variations of the flows"). `ev_readers` (personas: `app-developer`,
+  `ops-engineer`, `formal-methods`), `ev_flows` (page lists: `book`, `build-first`,
+  `quick-start`, `ops`), `ev_kpis` and `ev_targets` (per walk: confidence, hard pages, stops
+  before the end, unexplained words, unclear points and questions per page, what the reader can
+  do at the end; per text: words per sentence, share over 30 words, `early_terms` from
+  `ev_glossary`, the page that explains each word). Every walk adds its measures, labelled with
+  ROUND, FLOW and READER, to `records/eval/kpis.json`; `walkthrough.md` tables them against the
+  targets. Two equal walks differ by about 0.7 in unexplained words per page and 2 in "can do",
+  so a change smaller than that is noise. `would_stop` counted the last page of every flow
+  (rounds r1, r2); `stops_before_end` (from r3) does not. `ev_schema` (the JSON schema of one
+  answer), `ev_pages`
+  (each page as text: excerpts cut in, runner, graphs and releases described in words), `Script`
+  (writes `records/eval/script.json`, `task walk-script`, held fresh by `task check`), `Reader`
+  (one page per turn, keeps the answers, writes the report), `Walkthrough` (Reader linked to
+  `claude-code::ClaudeCode`; scenario `walk`, `task walkthrough`, writes
+  `records/eval/walkthrough.json`), `Report` (`task walk-report`: `walkthrough.md` from the
+  `.json`, no model call; held fresh by `task check`). Under `test`, `walk` makes no call and
+  stops after one turn; two scenarios replay recorded answers (`#[host]`). One walk of 15 pages
+  cost 0.45 USD on the default model (2026-12-07).
+- `spec/vendors/claude-code.spec` (`claude-code`, vendor): one headless turn of `claude -p` per
+  `ask`: `--output-format json --tools "" --setting-sources "" --system-prompt ... --json-schema
+  ...`, `--resume <session>` after the first turn. `--setting-sources ""` keeps the machine's
+  CLAUDE.md and hooks out. `effects exec`, `confine { programs: ["claude"] }`, `stand_in` on the
+  open security gap `agent-cli-installed-program` (ES430 otherwise). `total_cost_usd` of a resumed
+  session is its running total, not the turn's: `cost` keeps the largest seen, never a sum.
+- A system with `effects fs` needs `confine { roots: [...] }` (relative to where the run starts);
+  without it `run --execute` refuses every path at the first write, after all calls before it.
+  `run` writes its process record under `--logs` (default `.entaxis-run` of the working
+  directory, not of `--run-home`): the tasks pass `--logs build/run/.entaxis-run` (`RUN`).
+
+## Rules the production enforces
+
+- A `spec` block in markdown is ```` ```spec excerpt=<package>#<region> ```` with an empty body;
+  the region is the lines between `// excerpt <region>` and `// end <region>` in that package,
+  marks of other regions dropped, common indent removed. `excerpt=<package>` alone is the whole
+  file. A typed-in `spec` block is the finding `unchecked-spec`.
+- Every rule is a refusal of `publish` in `spec/tutorial.spec`, its `///` line `<stage>: <what it
+  asks>`; `rules()` (`spec/tutorial/findings.spec`) reads them, and two invariants hold every
+  finding to a declared rule and to a stage that has run. `publish` is refused by the rule's name
+  while a finding is open; the failing `expect` of the scenario `publish` prints the findings.
+- Excerpt marks in a package that `fmt` formats: `// end a` and the next `// excerpt b` must be
+  adjacent lines, and regions follow the canonical declaration order (functions, contracts,
+  systems, then inputs), else `fmt` refuses the file. A region may be in any file of a package.
+- Every page's text (excerpts cut in) is in `records/eval/script.json`, and `task check` holds it
+  and `site/` to a fresh run: a change to a page or to code a page shows needs `task walk-script`
+  and `task build`.
+
+New chapter, so `task check` passes:
+
+1. `content/<name>.md`: a level-one heading first (its title), then a paragraph (its lead); a
+   `spec` block only as an excerpt.
+2. `spec/tutorial-outline.spec`: `data-input <name>_md { file: "../content/<name>.md"; }` in book
+   order, and `{file: "<name>.md", text: <name>_md()}` in its part of `tutorial_book()` (a file
+   without one is `orphan-source`).
+3. An excerpt from a package not yet in `tutorial_specs` (`spec/tutorial-outline/sources.spec`):
+   add it there. A shown file: a `data-input` and an entry in `tutorial_texts`; a graph: a record
+   by `task graphs` and an entry in `tutorial_graphs`.
+4. `task fmt`, `task walk-script`, `slot --here task build`, `slot --here task check`.
+
+New rule, so `task check` passes:
+
+1. The check, in the part of `spec/tutorial/` named after the stage that finds a break: each break
+   `finding("<rule>", <where>, <what>)`, added to that stage's findings (`gather_findings`,
+   `parse_findings`, `inspect_findings`).
+2. In `spec/tutorial.spec`, a refusal of `publish` among its stage's: `/// <stage>: <what it
+   asks>` then `require no_finding(state.findings, "<rule>") else <rule>;`.
+3. A book that breaks it, in `spec/tutorial/fixtures.spec`: its texts in `breaking_texts` or its
+   other fields in `breaking_fields`, by the rule's name; and a case `{rule: "<rule>", found:
+   [...]}` (each finding as `<rule> <at>`) in `a-broken-rule-is-refused`.
+4. `task fmt`, `task walk-script` (the chapter "How this tutorial is made" shows the refusals and
+   the cases), `slot --here task build`, `slot --here task check`.
+
+## Commands
+
+- Language: release 0.3.0 at `../entaxis/dist/entaxis-0.3.0-x86_64-unknown-linux-gnu`
+  (`ENTAXIS` in the Taskfile). Its standard library is found next to `bin/`.
+- `slot --here task check`: `check`, `test`, `fmt --check` of the code packages (`CANONICAL`), the
+  unit and the graphs written again and compared, and the realizations of `entaxis.world.yaml`
+  (script, report, `site/`) held to a fresh realization (`batch --check`, ES520/ES521).
+- `task graphs`: the state graphs again, after a change to `spec/examples/library.spec`.
+- `task release DIST=... PREV=...`: a new release record. Both releases unpacked; one `diff` per
+  package with its scenarios run (88 for 0.3.0: about a minute with `JOBS=1`); start it in the
+  background.
+- `task session`, `task library-session` (each builds its image first), `task image-check`,
+  `task library-image-check`: with `LABEL=claude.pid=$CLAUDE_PID` on this machine.
+- `task unit`: the browser unit again, after a change to `spec/examples/library.spec`.
+- `slot --here task module`: the interpreter module again (core `task wasm` recipe; its build output
+  in the worktree was 220 MB on 2026-12-07, `worktree discard-cache tutorial-wasm-030` frees it),
+  then pin the printed digest of the `.b64.txt` in `spec/tutorial-outline/sources.spec`.
+- `slot --here task build`: realizes `tutorial/Production` scenario `publish` into
+  `build/site.next`, then swaps it in as `site/`.
+- `task fmt`: canonical form of the files of `CANONICAL` (Taskfile): every `.spec` file but
+  `pages.spec` and `examples/library-web.spec`, since the 0.3.0 printer turns a JSX component into
+  a `yaml!` block. A new `.spec` file goes into `CANONICAL` unless it holds a component.
+- Screenshots for a visual check: the headless shell under `~/.cache/ms-playwright/`,
+  `--window-size=1440,1000 --screenshot=<png> file://<abs>/site/<page>.html`; dark scheme with
+  `--blink-settings=preferredColorScheme=0`.
+
+## Language facts met here (0.3.0)
+
+- `spec_source(p)` reads a file only when the scenario's own expressions call it (directly or
+  through declared functions); inside an operation it fails. So the book carries the texts.
+- A package over several files: the root file `<p>.spec` beside a directory `<p>/` of parts, each
+  starting `part <p>;` (no `///` line before it) and holding declarations only (no `use`, no
+  `source`). Every name is the package's, whichever file declares it. A data-input path in a part
+  is relative to the root file's directory, not the part's. `spec_source(p)` gives the root
+  file's `text` and `parts`, a list of `{file, text}`.
+- `#[cases([...])]` rows need not have the same fields: `default(case.book, case.rule)` reads one
+  that only some rows have.
+- `synthesize --target browser` takes into the unit every function of the world whose name is a
+  word of a declaration it holds, summaries included: a tutorial function named `reaches` (a word
+  of a summary in `math`) put `tutorial` into the browser unit, and `task check` failed at `cmp`.
+  Give a tutorial function a name of two words joined by `_` (`link_reaches`).
+- A data-input reads `.md` and `.txt` as text and `.json` as a document; `.spec` would be read as
+  YAML. Use `spec_source` for specs. A data-input outside the roots is ES1129: `runtime` is a root.
+- A component result passed as an argument to another component is escaped; compose through a
+  component's `let` (`let d = Para(...); ... {let.d}`), which draws it as markup.
+- std `html` has no `script`, `style`, `pre` or `hr`. The only script is `runner/runner.js`; the rule
+  `script` refuses script text in a page and any script that is no file of the site.
+- `--as tree` puts its "Generated by entaxis" line after the first line of a file; `Doc` writes a
+  line break after the doctype so the line lands there and not inside a `<pre>`.
+- A delivered event that is refused does not undo the step that emitted it (chapter 4).
+- `given { <state field>: v }` sets state; not `given { state: {...} }`.
+- `fmt` moves an `// end x` mark that stands right before a closing brace into the first member of
+  region `x` (it then ends inside that member; `close_braces` closes the braces it leaves open). Put
+  another member after an end mark; a system's `explore {}` (no `///`) comes after its properties.
+- Canonical member order puts properties after scenarios.
+- `test` runs a system's declared properties too (`ok <system> / property <name>: holds`).
+- A property with `expect: "violated"` marks its path `role: "witness"`, not `counterexample`.
+- `explore` without an `explore {}` block searched to depth 4 here.
+- `diff <a file> <b file>` loads both files into the one world `-w` names: the older file runs in
+  the newer world.
+- In JSX, a template string works in an attribute only; in text use `{a + " " + b}`.
+- `entaxis-realize serve --system S` routes only operations with an `#[http({...})]` binding (else
+  404 `no-route`); a system that `#[extends]` another may declare its operations again with a
+  binding, and runs the inherited scenarios.
+- `spec_source` runs in a scenario, not in `examples`, and not under `run` (the interpreted host):
+  so the walkthrough reads the script `Script` wrote.
+- An `if` inside an operation ends each branch with `return update {..}`.
+- A package under no zone is a domain package; a domain package may not use a vendor package
+  (ES205). A file under no zone may declare `layer world;`.
+- Under `test`, a primitive call without a `#[host]` answer answers unknown: read it with
+  `default(...)`. `--closure` leaves the book's data-inputs out: run `test` whole.
+- `#[host({"<part>.<op>": [..]})]` answers only a call a delivery reaches; a step that calls a
+  part's operation itself takes its recorded answers as `answers {..}` on the step, which `fmt`
+  prints among the step's arguments (`step files.read-head(content: "..", found: true);`). `run
+  --execute` performs the call either way.
+- Under `test`, a `boundary-http::http` call without an answer is refused `shape` (its answer is
+  an `http::Response`, and `Any` in its place is ES408): the tools step a request `when` the
+  service has an address.
+- `exec` starts only a program whose `argv[0]` is a name in `confine.programs` (a path is refused
+  `not-declared`); a `PATH` in the call's `env` picks the binary (a relative directory works).
+  `confine { homes: [{env: "X"}] }` adds the directory an environment variable names as a root.
+- `spawn` with `ready` returns at the first line of output that holds it (no polling); `kill`
+  ends it. A `when` reading an unknown value skips the step.
+- In 0.3.0 a placement's own realization cannot carry a page: `service --unit` answers JSON only,
+  and a browser unit whose link crosses units is refused (gap `synthesis-browser-crossing`). A
+  `carry` across units is ES414. So the two containers run two served systems.
+- A package in a directory outside `examples` is domain layer and may not use `library` (ES205).
+
+## Content
+
+- Name Lean: the owner asked for the comparison. Naming Lean, Docker, Helix, VS Code and Claude is fine (the owner, 2026-12-07), an exception to the org rule of no product names in what Entaxis publishes. Facts about entaxis come from the release, its
+  notes (`../entaxis/notes/0.3.0.md`) and runs of the release binary; quoted output is copied
+  from a run. Entaxis has no proof method; say "checks", never "proves".
+- No personal names, no links to other hosts, no request to another host.
+
+## Git
+
+- Repository `entaxis/tutorial` (public), branch `main`. `.github/workflows/site.yml` runs
+  `task check` and `task build` on every push and pull request (the release fetched beside the
+  checkout as `../entaxis/dist`, checked by its sha256; `task` fetched the same way), holds
+  `site/` to the build, and publishes `site/` to GitHub Pages from `main`.
+- Every commit and push is the bot's (the owner, 2026-12-07: "commits and push must all be
+  bot-token from ../workspace"): `POLICY=~/.config/entaxis/gates-policy.json sh
+  ../workspace/bot/commit.sh . tutorial <message file>`; `gh` only with `GH_TOKEN` from the
+  bot's token file and a `GH_CONFIG_DIR` without an account.
+- Commits only on the owner's word, each with a body. No push without `task check` green on
+  the tree pushed. The org's file rules hold: no script file (.sh, .py, ...), no home path, no
+  personal name, no credential.

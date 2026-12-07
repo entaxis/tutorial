@@ -1,0 +1,535 @@
+/// The pages of the tutorial as components: the document, the bar on top, the start page, a chapter
+/// with its contents and pager, the footer, and the blocks and runs a markdown text reads into,
+/// then the runner, the state graph and the list of releases. A component holds no prose: every
+/// word on a page comes from the content or from the labels of the outline. The renderer escapes
+/// every value, so no page holds markup it was not built with. A page holds no script text and asks
+/// no other host for anything; the one script, the runner's, is a file of the site.
+///
+/// Every component of the site is here: a JSX component cannot stand in a file `fmt` formats. The
+/// data each special block is drawn from is made where its kind lives: runner.spec, charts.spec,
+/// releases.spec.
+package tutorial-pages;
+use html, tutorial-markdown, tutorial-design;
+
+// Which component draws which (`refs` does not follow JSX):
+//
+//   Doc: a whole page
+//     TopBar: Mark, TopLink
+//     HomeBody: Mark, Runs, Code, Blocks, PartCards > Card
+//     ChapterBody: Contents > ContentsPart > ContentsItem; Blocks; Pager; Toc
+//     Foot
+//   Icon: the icon file, mark.svg
+//   Blocks > Block, by the block's kind:
+//     Heading, Para, ListBlock, Quote, Table: Runs > Run
+//     Code > Token
+//     Runner: RunnerScenario, RunnerControl > RunnerField, RunnerPart > RunnerValue
+//     StateGraph: GraphVerdict
+//     Releases > Release: ReleaseStat, ReleasePackage > ReleaseDecl > ReleaseNote, ReleaseChip
+
+// excerpt doc
+/// A whole page: its head (title, description, icon, the one style sheet), then the bar, the page's
+/// body and the footer.
+component Doc(page: Any, nav: Any) {
+    <doctype/>
+    {"\n"}
+    <html lang={nav.site.lang}>
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <meta name="color-scheme" content="light dark"/>
+            <meta name="description" content={page.description}/>
+            <title>{page.head_title}</title>
+            <link rel="icon" href="mark.svg" type="image/svg+xml"/>
+            <link rel="stylesheet" href="style.css"/>
+            <If test={page.runners > 0}><script src="runner/runner.js" defer="true"></script></If>
+        </head>
+        <body>
+            <a class="skip" href="#content">{nav.labels.skip}</a>
+            <TopBar page={page} nav={nav}/>
+            <If test={page.kind == "home"}><HomeBody page={page} nav={nav}/><Else><ChapterBody page={page} nav={nav}/></Else></If>
+            <Foot page={page} nav={nav}/>
+        </body>
+    </html>
+}
+// end doc
+
+/// The mark as the icon file of the site, on a tile of the brand's ink so it reads on light and dark
+/// tabs alike: the brackets and the dot in the dark scheme's ink and accent.
+component Icon(theme: Any) {
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill={css_hex(theme.light.ink)}/>
+        <path d="M23 12 H14 V52 H23" fill="none" stroke={css_hex(theme.dark.ink)} stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M41 12 H50 V52 H41" fill="none" stroke={css_hex(theme.dark.ink)} stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="7.5" fill={css_hex(theme.dark.accent)}/>
+    </svg>
+}
+
+/// The bar on top: the mark and the name, then the parts.
+component TopBar(page: Any, nav: Any) {
+    <header class="top">
+        <div class="top-in">
+            <a class="brand" href="index.html">
+                <Mark size="28"/>
+                <span class="brand-word">{nav.site.wordmark}</span>
+                <span class="brand-sub">{nav.site.label}</span>
+            </a>
+            <nav class="top-nav" aria-label={nav.labels.parts}>
+                <Each of={nav.parts} as="p"><TopLink p={p} page={page}/></Each>
+            </nav>
+        </div>
+    </header>
+}
+
+/// The mark: two brackets, the specification, around a dot, a running system (the brand of the
+/// catalog). Coloured by the page's tokens.
+component Mark(size: Int) {
+    <svg class="mark" viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+        <path d="M23 12 H14 V52 H23" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M41 12 H50 V52 H41" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="mark-dot" cx="32" cy="32" r="7.5"/>
+    </svg>
+}
+
+/// A link of the bar on top: a part, marked when the page is in it.
+component TopLink(p: Any, page: Any) {
+    let here = if page.part == p.number { "true" } else { null };
+    <a href={p.href} aria-current={let.here}>{p.title}</a>
+}
+
+/// The start page: the title and its line beside the first example, the rest of the start text,
+/// then every chapter as a card, part by part.
+component HomeBody(page: Any, nav: Any) {
+    <main id="content" class="home">
+        <section class="hero">
+            <div class="hero-text">
+                <div class="hero-mark"><Mark size="56"/></div>
+                <h1>{page.title}</h1>
+                <p class="tagline"><Runs rs={page.lead}/></p>
+                <div class="cta">
+                    <a class="btn btn-primary" href={nav.first.href}>{nav.labels.start}</a>
+                    <a class="btn" href="#chapters">{nav.labels.chapters}</a>
+                </div>
+            </div>
+            <If test={page.showcase != null}><div class="hero-code"><Code b={page.showcase}/></div></If>
+        </section>
+        <section class="home-prose prose"><Blocks bs={page.blocks} labels={nav.labels}/></section>
+        <section id="chapters" class="parts">
+            <h2 class="parts-title">{nav.labels.chapters}</h2>
+            <Each of={nav.parts} as="p"><PartCards p={p}/></Each>
+        </section>
+    </main>
+}
+
+/// A part as cards of the start page.
+component PartCards(p: Any) {
+    <div class="part-cards">
+        <p class="part-title"><span class="part-no">{p.number}</span><span>{p.title}</span></p>
+        <ol class="cards"><Each of={p.chapters} as="c"><Card c={c}/></Each></ol>
+    </div>
+}
+
+// excerpt card
+/// A chapter as a card of the start page.
+component Card(c: Any) {
+    <li>
+        <a class="card" href={c.href}>
+            <span class="card-no">{c.number}</span>
+            <span class="card-title">{c.title}</span>
+            <span class="card-lead">{c.lead}</span>
+            <span class="card-meta">{c.minutes}</span>
+        </a>
+    </li>
+}
+// end card
+
+/// A chapter: the list of chapters, the text with its head, the pager, the headings to jump to.
+component ChapterBody(page: Any, nav: Any) {
+    <div class="shell">
+        <aside class="side"><Contents nav={nav} page={page}/></aside>
+        <main id="content" class="main">
+            <details class="mobile-contents"><summary>{nav.labels.contents}</summary><Contents nav={nav} page={page}/></details>
+            <article class="prose">
+                <header class="chapter-head">
+                    <p class="kicker">{page.kicker}</p>
+                    <h1>{page.title}</h1>
+                    <p class="meta"><span>{page.minutes}</span><span>{page.words}</span></p>
+                </header>
+                <Blocks bs={page.blocks} labels={nav.labels}/>
+            </article>
+            <Pager page={page} nav={nav}/>
+        </main>
+        <aside class="toc"><Toc page={page} nav={nav}/></aside>
+    </div>
+}
+
+/// The list of chapters, part by part.
+component Contents(nav: Any, page: Any) {
+    <nav class="contents" aria-label={nav.labels.contents}>
+        <Each of={nav.parts} as="p"><ContentsPart p={p} current={page.id}/></Each>
+    </nav>
+}
+
+/// A part in the list of chapters.
+component ContentsPart(p: Any, current: String) {
+    <div class="part">
+        <p class="part-title"><span class="part-no">{p.number}</span><span>{p.title}</span></p>
+        <ol><Each of={p.chapters} as="c"><ContentsItem c={c} current={current}/></Each></ol>
+    </div>
+}
+
+/// A chapter in the list of chapters, marked when it is the page.
+component ContentsItem(c: Any, current: String) {
+    let here = if c.id == current { "page" } else { null };
+    <li><a href={c.href} aria-current={let.here}><span class="no">{c.number}</span><span>{c.title}</span></a></li>
+}
+
+/// The chapters before and after this one.
+component Pager(page: Any, nav: Any) {
+    <nav class="pager" aria-label={nav.labels.pager}>
+        <If test={page.prev != null}>
+            <a class="pager-prev" href={page.prev.href}><span class="pager-dir">{nav.labels.previous}</span><span class="pager-title">{page.prev.title}</span></a>
+        </If>
+        <If test={page.next != null}>
+            <a class="pager-next" href={page.next.href}><span class="pager-dir">{nav.labels.next}</span><span class="pager-title">{page.next.title}</span></a>
+        </If>
+    </nav>
+}
+
+/// The headings of a chapter, to jump to.
+component Toc(page: Any, nav: Any) {
+    <If test={len(page.toc) > 0}>
+        <nav aria-label={nav.labels.on_this_page}>
+            <p class="toc-title">{nav.labels.on_this_page}</p>
+            <ol><Each of={page.toc} as="t"><li class={`toc-l${t.level}`}><a href={`#${t.id}`}>{t.text}</a></li></Each></ol>
+        </nav>
+    </If>
+}
+
+/// The footer: where the page was written and what produced it.
+component Foot(page: Any, nav: Any) {
+    <footer class="foot">
+        <div class="foot-in">
+            <p><span>{nav.labels.written_in}</span><code>{page.source}</code><span>sha256</span><code>{page.digest}</code></p>
+            <p><span>{nav.labels.produced_by}</span><code>{nav.site.producer}</code><a href={nav.making.href}>{nav.making.title}</a></p>
+        </div>
+    </footer>
+}
+
+/// Blocks one after another.
+component Blocks(bs: List<Any>, labels: Any) {
+    <Each of={bs} as="b"><Block b={b} labels={labels}/></Each>
+}
+
+/// A block by its kind.
+component Block(b: Any, labels: Any) {
+    <If test={b.kind == "heading"}><Heading b={b}/></If>
+    <If test={b.kind == "para"}><Para rs={b.runs}/></If>
+    <If test={b.kind == "code"}><Code b={b}/></If>
+    <If test={b.kind == "list"}><ListBlock b={b}/></If>
+    <If test={b.kind == "quote"}><Quote b={b} labels={labels}/></If>
+    <If test={b.kind == "table"}><Table b={b}/></If>
+    <If test={b.kind == "break"}><hr/></If>
+    <If test={b.kind == "runner"}><Runner b={b}/></If>
+    <If test={b.kind == "graph"}><StateGraph b={b}/></If>
+    <If test={b.kind == "releases"}><Releases b={b}/></If>
+}
+
+/// A heading of a chapter, its anchor beside it.
+component Heading(b: Any) {
+    <If test={b.level <= 2}><h2 id={b.id}><a class="anchor" href={`#${b.id}`} aria-hidden="true">#</a><Runs rs={b.runs}/></h2></If>
+    <If test={b.level == 3}><h3 id={b.id}><a class="anchor" href={`#${b.id}`} aria-hidden="true">#</a><Runs rs={b.runs}/></h3></If>
+    <If test={b.level >= 4}><h4 id={b.id}><Runs rs={b.runs}/></h4></If>
+}
+
+/// A paragraph.
+component Para(rs: List<Any>) {
+    <p><Runs rs={rs}/></p>
+}
+
+/// A code block: a bar with its language, then its text, highlighted for the language.
+component Code(b: Any) {
+    let runs = highlight(b.lang, b.text);
+    <figure class="code">
+        <figcaption class="code-bar"><span>{b.lang}</span></figcaption>
+        <pre><code><Each of={let.runs} as="r"><Token r={r}/></Each></code></pre>
+    </figure>
+}
+
+/// One token of a code block, classed by its kind.
+component Token(r: Any) {
+    <span class={`t-${r.kind}`}>{r.text}</span>
+}
+
+/// A list, numbered or not.
+component ListBlock(b: Any) {
+    <If test={b.ordered}>
+        <ol><Each of={b.items} as="i"><li><Runs rs={i}/></li></Each></ol>
+        <Else><ul><Each of={b.items} as="i"><li><Runs rs={i}/></li></Each></ul></Else>
+    </If>
+}
+
+/// A quote; an alert carries its label (note, tip, important, warning, caution).
+component Quote(b: Any, labels: Any) {
+    let tone = if b.tone == "" { "quote" } else { b.tone };
+    <aside class={`callout callout-${let.tone}`}>
+        <If test={b.tone != ""}><p class="callout-label">{labels[b.tone]}</p></If>
+        <Each of={b.paras} as="p"><p><Runs rs={p}/></p></Each>
+    </aside>
+}
+
+/// A table with its header row.
+component Table(b: Any) {
+    <div class="table-wrap">
+        <table>
+            <thead><tr><Each of={b.head} as="c"><th scope="col"><Runs rs={c}/></th></Each></tr></thead>
+            <tbody><Each of={b.rows} as="row"><tr><Each of={row} as="c"><td><Runs rs={c}/></td></Each></tr></Each></tbody>
+        </table>
+    </div>
+}
+
+/// Runs one after another.
+component Runs(rs: List<Any>) {
+    <Each of={rs} as="r"><Run r={r}/></Each>
+}
+
+/// One run of inline text, by its kind.
+component Run(r: Any) {
+    <If test={r.kind == "text"}>{r.text}</If>
+    <If test={r.kind == "code"}><code>{r.text}</code></If>
+    <If test={r.kind == "strong"}><strong>{r.text}</strong></If>
+    <If test={r.kind == "em"}><em>{r.text}</em></If>
+    <If test={r.kind == "link"}><a href={r.href}>{r.text}</a></If>
+    <If test={r.kind == "img"}><img src={r.href} alt={r.text}/></If>
+}
+
+// excerpt runner
+/// A scenario runner: a browser unit of the world run in the page by the interpreter built as
+/// WebAssembly. Without a script it shows what the command line computed; runner.js runs the
+/// scenarios again in the page and confirms each row, and lets the reader take steps. Its data:
+/// runner_block (runner.spec).
+component Runner(b: Any) {
+    <section class="runner" data-system={b.system} data-labels={b.labels_json}>
+        <header class="runner-head">
+            <p class="runner-badges"><span class="runner-live-badge">{b.labels.live}</span><span>{b.labels.note}</span></p>
+            <p class="runner-title"><code>{b.system}</code></p>
+        </header>
+        <div class="runner-grid">
+            <div class="runner-pane">
+                <p class="runner-pane-title">{b.labels.scenarios}</p>
+                <ol class="runner-scenarios"><Each of={b.scenarios} as="s"><RunnerScenario s={s}/></Each></ol>
+                <p class="runner-actions"><button class="btn btn-primary runner-run" type="button">{b.labels.run}</button></p>
+                <p class="runner-status" aria-live="polite">{b.labels.idle}</p>
+            </div>
+            <div class="runner-pane">
+                <p class="runner-pane-title">{b.labels.try}</p>
+                <div class="runner-controls">
+                    <Each of={b.controls} as="c"><RunnerControl c={c}/></Each>
+                    <button class="btn runner-reset" type="button">{b.labels.reset}</button>
+                </div>
+                <div class="runner-state"><Each of={b.parts} as="p"><RunnerPart p={p}/></Each></div>
+                <ol class="runner-log" aria-live="polite"></ol>
+            </div>
+        </div>
+    </section>
+}
+// end runner
+
+/// A scenario of a runner: its name, what the command line gave, and room for the live result
+/// and the steps.
+component RunnerScenario(s: Any) {
+    <li class="runner-row" data-scenario={s.name} data-state="expected">
+        <button class="runner-name" type="button">{s.name}</button>
+        <span class="runner-expected">{s.expected}</span>
+        <span class="runner-live"></span>
+        <ol class="runner-steps"></ol>
+    </li>
+}
+
+/// A control of a runner: the step it takes and the fields of its input.
+component RunnerControl(c: Any) {
+    <div class="runner-control" data-control={c.name}>
+        <button class="btn runner-do" type="button" title={c.summary}>{c.name}</button>
+        <Each of={c.fields} as="f"><RunnerField f={f}/></Each>
+    </div>
+}
+
+/// A field a reader fills in before a control's step.
+component RunnerField(f: Any) {
+    <label class="runner-field"><span>{f.name}</span><input type="text" value={f.value} data-field={f.name} data-kind={f.kind}/></label>
+}
+
+/// A part of the placed system with its state, or the measures.
+component RunnerPart(p: Any) {
+    <div class="runner-part" data-part={p.name}>
+        <p class="runner-part-name">{p.title}</p>
+        <dl><Each of={p.fields} as="f"><RunnerValue f={f}/></Each></dl>
+    </div>
+}
+
+/// A value of the state a runner shows.
+component RunnerValue(f: Any) {
+    <div class="runner-kv" data-field={f.name}><dt>{f.name}</dt><dd>{f.value}</dd></div>
+}
+
+// excerpt state-graph
+/// A state graph drawn: the states as circles at their cells, the moves between them as arcs in the
+/// colour of their action, the steps of a counterexample lit one after another; under it the key
+/// and the verdict of each property. Its data: graph_block (charts.spec).
+component StateGraph(b: Any) {
+    <figure class="sg" data-graph={b.name}>
+        <figcaption class="sg-head">
+            <span class="sg-title">{b.labels.figure}</span>
+            <code>{b.system}</code>
+            <If test={b.params != ""}><span class="sg-params">{b.labels.params} <code>{b.params}</code></span></If>
+            <span class="sg-counts">{b.counts}</span>
+        </figcaption>
+        <div class="sg-canvas">
+            <svg class="sg-svg" viewBox={b.view} width={b.width} height={b.height} role="img" aria-label={`${b.system}: ${b.counts}`}>
+                <defs>
+                    <Each of={b.markers} as="m"><marker id={m.id} class={m.cls} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z"/></marker></Each>
+                </defs>
+                <g class="sg-ticks"><Each of={b.ticks} as="t"><text x={t.x} y={t.y} text-anchor="middle">{t.text}</text></Each></g>
+                <g class="sg-edges"><Each of={b.edges} as="e"><path class={e.cls} d={e.d} marker-end={e.marker} style={e.style}/></Each></g>
+                <g class="sg-nodes"><Each of={b.nodes} as="n"><circle class={n.cls} cx={n.x} cy={n.y} r="21"/><text class="sg-label" x={n.x} y={n.ty} text-anchor="middle">{n.label}</text></Each></g>
+            </svg>
+        </div>
+        <div class="sg-foot">
+            <p class="sg-axes">{b.axes}</p>
+            <ul class="sg-key">
+                <Each of={b.legend} as="k"><li class={k.cls}>{k.name}</li></Each>
+                <li class="sg-key-node sg-key-init">{b.labels.start}</li>
+                <If test={b.broken}><li class="sg-key-node sg-key-bad">{b.labels.broken}</li></If>
+                <If test={b.walked}><li class="sg-key-path">{b.labels.path}</li></If>
+            </ul>
+            <ul class="sg-verdicts"><Each of={b.verdicts} as="v"><GraphVerdict v={v}/></Each></ul>
+        </div>
+    </figure>
+}
+// end state-graph
+
+/// A property of a state graph and its verdict, with the steps of its counterexample.
+component GraphVerdict(v: Any) {
+    <li class={v.cls}>
+        <code class="sg-property">{v.property}</code>
+        <code class="sg-formula">{v.formula}</code>
+        <span class="sg-says"><strong class={v.vcls}>{v.verdict}</strong> {v.note}</span>
+        <If test={v.steps != ""}><span class="sg-steps">{v.steps}</span></If>
+    </li>
+}
+
+/// Every release, newest first. Its data: releases_block (releases.spec).
+component Releases(b: Any) {
+    <div class="rel-list"><Each of={b.releases} as="r"><Release r={r} labels={b.labels}/></Each></div>
+}
+
+// excerpt release
+/// A release: its version, date and bump; its packages added, changed, removed and the same; its
+/// declarations and differences counted; every changed package with its declarations; the packages
+/// added and removed; the binary that computed it and the tag it was released under.
+component Release(r: Any, labels: Any) {
+    <section class="rel" id={r.anchor}>
+        <header class="rel-head">
+            <h3 class="rel-version">{r.version}</h3>
+            <span class={`rel-bump rel-bump-${r.bump}`}>{r.bump}</span>
+            <p class="rel-meta">
+                <If test={r.date != ""}><span>{labels.released + " " + r.date}</span></If>
+                <If test={!r.first}><span>{labels.after + " " + r.previous}</span></If>
+            </p>
+        </header>
+        <If test={r.first}><p class="rel-first">{labels.first}</p></If>
+        <dl class="rel-stats">
+            <ReleaseStat n={r.packages} label={labels.packages}/>
+            <ReleaseStat n={r.added} label={labels.added}/>
+            <ReleaseStat n={r.changed} label={labels.changed}/>
+            <ReleaseStat n={r.removed} label={labels.removed}/>
+            <ReleaseStat n={r.same} label={labels.same}/>
+        </dl>
+        <dl class="rel-stats rel-stats-quiet">
+            <ReleaseStat n={r.declarations} label={labels.declarations}/>
+            <ReleaseStat n={r.interface} label={labels.interface}/>
+            <ReleaseStat n={r.structure} label={labels.structure}/>
+            <ReleaseStat n={r.behaviour} label={labels.behaviour}/>
+        </dl>
+        <If test={len(r.changed_packages) > 0}>
+            <h4>{labels.changed_packages}</h4>
+            <ul class="rel-packages"><Each of={r.changed_packages} as="p"><ReleasePackage p={p} labels={labels}/></Each></ul>
+        </If>
+        <If test={len(r.added_packages) > 0}>
+            <h4>{labels.new_packages}</h4>
+            <ul class="rel-chips"><Each of={r.added_packages} as="p"><ReleaseChip p={p}/></Each></ul>
+        </If>
+        <If test={len(r.removed_packages) > 0}>
+            <h4>{labels.removed_packages}</h4>
+            <ul class="rel-chips"><Each of={r.removed_packages} as="p"><ReleaseChip p={p}/></Each></ul>
+        </If>
+        <p class="rel-tool"><span>{labels.computed}</span><code>{r.tool}</code><span>{labels.tag}</span><code>{r.tag}</code></p>
+    </section>
+}
+// end release
+
+/// A figure of a release.
+component ReleaseStat(n: Any, label: String) {
+    <div class="rel-stat"><dt>{label}</dt><dd>{n}</dd></div>
+}
+
+/// A changed package, folded: its name, root, bump and counts; open, its declarations.
+component ReleasePackage(p: Any, labels: Any) {
+    <li>
+        <details class="rel-pkg">
+            <summary>
+                <code class="rel-name">{p.name}</code>
+                <span class="rel-root">{p.root}</span>
+                <span class={`rel-bump rel-bump-${p.bump}`}>{p.bump}</span>
+                <span class="rel-counts">{str(p.interface) + " " + labels.interface + " · " + str(p.structure) + " " + labels.structure + " · " + str(p.behaviour) + " " + labels.behaviour}</span>
+            </summary>
+            <ul class="rel-decls"><Each of={p.declarations} as="d"><ReleaseDecl d={d} labels={labels}/></Each></ul>
+        </details>
+    </li>
+}
+
+/// A declaration that differs, with its lines.
+component ReleaseDecl(d: Any, labels: Any) {
+    <li class="rel-decl">
+        <p class="rel-decl-head">
+            <code>{d.name}</code>
+            <span class="rel-section">{d.section}</span>
+            <span class={`rel-status rel-${d.status}`}>{labels[d.status]}</span>
+            <span class={`rel-bump rel-bump-${d.bump}`}>{d.bump}</span>
+        </p>
+        <If test={len(d.notes) > 0}><ul class="rel-notes"><Each of={d.notes} as="n"><ReleaseNote n={n}/></Each></ul></If>
+        <If test={d.values > 0}><p class="rel-values">{str(d.values) + " " + labels.values}</p></If>
+    </li>
+}
+
+/// One line of a difference: its kind, what changed, before and after for a verdict, what it
+/// means for a user.
+component ReleaseNote(n: Any) {
+    <li class={`rel-note rel-${n.axis}`}>
+        <span class="rel-axis">{n.axis}</span>
+        <span class="rel-what">{n.what}</span>
+        <If test={n.change != ""}><code class="rel-change">{n.change}</code></If>
+        <If test={n.meaning != ""}><em class="rel-meaning">{n.meaning}</em></If>
+    </li>
+}
+
+/// A package added or removed: its name and how many declarations it holds.
+component ReleaseChip(p: Any) {
+    <li><code>{p.name}</code><span>{p.declarations}</span></li>
+}
+
+/// Text set as it is written: code. The vocabulary of std html has no such element.
+element pre {
+    extends: "global";
+}
+
+/// A break between two parts of a text.
+element hr {
+    extends: "global";
+    close: "void";
+}
+
+/// A script the page loads from a file of the site; the vocabulary of std html has none. A page
+/// holds no script text of its own.
+element script {
+    attributes: {src: "url", defer: "bool"};
+}

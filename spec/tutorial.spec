@@ -1,0 +1,375 @@
+/// The production of the tutorial: from its book (the outline with the text of every file it names)
+/// to the files of the site, in six stages run in order: gather, parse, compose, render, inspect,
+/// publish. Each stage records what breaks a rule as a finding; publish is refused while one is
+/// open, by the rule's name, so a missing page, a broken link, an unchecked example or an
+/// unreadable colour is never written. The scenario `publish` is the tutorial itself; the other
+/// scenarios hold each rule to a small book that breaks it.
+///
+/// This file holds the stages, the contract, the system and its rules (the refusals of publish).
+/// The functions each stage calls are in the parts beside it, in tutorial/: gather.spec, parse.spec
+/// and excerpts.spec, compose.spec, render.spec, inspect.spec; findings.spec holds what every stage
+/// shares, fixtures.spec the small books of the scenarios.
+package tutorial;
+use design-science, html, tutorial-markdown, tutorial-design, tutorial-pages, tutorial-outline,
+    tutorial-runner, tutorial-charts, tutorial-releases;
+
+source wcag21 = "Web Content Accessibility Guidelines 2.1, W3C Recommendation 2018-06-05, \
+    https://www.w3.org/TR/WCAG21/: success criterion 1.4.3 Contrast (Minimum), level AA, 4.5:1 \
+    for text; success criterion 1.4.11 Non-text Contrast, level AA, 3:1 for a graphic and for \
+    what shows the state of a control.";
+
+/// Producing a static site from markdown, as a process of stages.
+domain tutorial-production within design-science::design-process;
+
+/// The stages of a production, in the order they run.
+enum Stage { planned, gathered, parsed, composed, rendered, inspected, published }
+
+/// What a reader can count on from a published site: its files were written by a production with no
+/// finding open.
+#[domain(tutorial-production), operations(["publish"])]
+contract publishable {
+    guarantee len(keys(state.files)) == 0 || len(state.findings) == 0;
+}
+
+/// One production of the site. Its stages run in order, each refused out of order; each records the
+/// findings of its rules; publish is refused while a finding is open, by the rule's name, and only
+/// then are there files.
+#[domain(tutorial-production)]
+system Production {
+    params {
+        /// Words a reader reads in a minute, for the minutes a chapter takes.
+        #[source(tuned)]
+        wpm: Int = 200;
+        /// The least contrast of text and its ground.
+        #[source(wcag21)]
+        least_contrast: Number = 4.5;
+        /// The least contrast of a mark that is no text (a focus ring, the start of a state graph)
+        /// and its ground.
+        #[source(wcag21)]
+        least_contrast_mark: Number = 3;
+    }
+
+    state {
+        stage: Stage = "planned";
+        book: Any = {};
+        home: Any = {};
+        chapters: List<Any> = [];
+        nav: Any = {};
+        pages: List<Any> = [];
+        drafts: Any = {};
+        findings: List<Any> = [];
+        files: Any = {};
+    }
+
+    invariant len(keys(state.files)) == 0 || state.stage == "published";
+    invariant all(state.findings, |f| contains(pluck(rules(), "rule"), f.rule));
+    invariant all(state.findings, |f| found_in_time(f, state.stage));
+
+    #[aggregate(last)]
+    measure pages = len(state.pages);
+
+    #[aggregate(last)]
+    measure words = sum(map(state.chapters, |c| c.words));
+
+    #[aggregate(last)]
+    measure findings = len(state.findings);
+
+    #[aggregate(last)]
+    measure files = len(keys(state.files));
+
+    port site: offers publishable;
+
+    // excerpt stages
+    /// Take the book: the outline with the text of every file it names.
+    operation gather(book: Any) {
+        require state.stage == "planned" else out-of-order;
+        update {
+            book: book,
+            findings: gather_findings(book),
+            stage: "gathered",
+        }
+    }
+
+    /// Read every text into blocks.
+    operation parse() {
+        let home = parse_page(state.book.home, state.book);
+        let chapters = map(book_chapters(state.book), |c| parse_page(c, state.book));
+        require state.stage == "gathered" else out-of-order;
+        update {
+            chapters: chapters,
+            findings: state.findings + home.findings + flatten(pluck(chapters, "findings")),
+            home: home,
+            stage: "parsed",
+        }
+    }
+
+    /// Put the pages in order: the start page, then the chapters, each with its part, its
+    /// neighbours and the list of chapters.
+    operation compose() {
+        require state.stage == "parsed" else out-of-order;
+        update {
+            nav: navigation(state.book, state.chapters, params.wpm),
+            pages: [home_page(state.book, state.home)]
+                + map(
+                    range(len(state.chapters)),
+                    |i| chapter_page(state.book, state.home, state.chapters, i, params.wpm),
+                ),
+            stage: "composed",
+        }
+    }
+
+    /// Draw every page and the style sheet, as drafts.
+    operation render() {
+        require state.stage == "composed" else out-of-order;
+        update {
+            drafts: site_files(state.pages, state.nav, state.book.theme, state.book.runtime),
+            stage: "rendered",
+        }
+    }
+
+    /// Hold the drafts to the rules of a page, and the theme to its contrast.
+    operation inspect() {
+        require state.stage == "rendered" else out-of-order;
+        update {
+            findings: state.findings + inspect_findings(
+                state.drafts,
+                state.book.theme,
+                params.least_contrast,
+                params.least_contrast_mark,
+            ),
+            stage: "inspected",
+        }
+    }
+
+    // excerpt refusals
+    /// Make the drafts the site; refused while a finding is open, by its rule.
+    operation publish() {
+        require state.stage == "inspected" else out-of-order;
+        /// gather: every file the outline names holds text
+        require no_finding(state.findings, "missing-source") else missing-source;
+        /// gather: every markdown file is read by a page
+        require no_finding(state.findings, "orphan-source") else orphan-source;
+        /// gather: no two pages share a name
+        require no_finding(state.findings, "duplicate-page") else duplicate-page;
+        /// parse: a text starts with its title, a level-one heading
+        require no_finding(state.findings, "untitled") else untitled;
+        /// parse: a text has one title
+        require no_finding(state.findings, "second-title") else second-title;
+        /// parse: a heading is one level below the one before, at most
+        require no_finding(state.findings, "skipped-level") else skipped-level;
+        /// parse: no two headings of a page share an anchor
+        require no_finding(state.findings, "duplicate-anchor") else duplicate-anchor;
+        /// parse: every code fence is closed
+        require no_finding(state.findings, "open-fence") else open-fence;
+        /// parse: every spec example is cut from a package of the world
+        require no_finding(state.findings, "unchecked-spec") else unchecked-spec;
+        /// parse: every excerpt names a package and a region it has
+        require no_finding(state.findings, "unknown-excerpt") else unknown-excerpt;
+        /// parse: every runner names a browser unit the runtime holds
+        require no_finding(state.findings, "unknown-runner") else unknown-runner;
+        /// gather: every browser unit was computed by the build its interpreter module is of
+        require no_finding(state.findings, "runner-version") else runner-version;
+        /// parse: every file a block shows is a text of the book
+        require no_finding(state.findings, "unknown-file") else unknown-file;
+        /// gather: every recorded session is of the package text the world holds now
+        require no_finding(state.findings, "stale-record") else stale-record;
+        /// parse: every graph names a state graph of the records, and params it was built with
+        require no_finding(state.findings, "unknown-graph") else unknown-graph;
+        // excerpt release-rules
+        /// gather: every release follows the one before it in the list, and names it
+        require no_finding(state.findings, "release-order") else release-order;
+        /// gather: every release's differences were computed by its own binary
+        require no_finding(state.findings, "release-tool") else release-tool;
+        /// gather: the interpreter of the pages is of the newest release listed
+        require no_finding(state.findings, "release-pin") else release-pin;
+        // end release-rules
+        /// inspect: every link reaches a page and an anchor that exist
+        require no_finding(state.findings, "broken-link") else broken-link;
+        /// inspect: no page links to another host
+        require no_finding(state.findings, "external-link") else external-link;
+        /// inspect: no page or style sheet loads from another host
+        require no_finding(state.findings, "external-request") else external-request;
+        /// inspect: a page holds no script text; every script it loads is a file of the site
+        require no_finding(state.findings, "script") else script;
+        /// inspect: every page has one h1
+        require no_finding(state.findings, "one-title") else one-title;
+        /// inspect: text stands out from its ground by 4.5:1, other marks by 3:1, in both schemes
+        require no_finding(state.findings, "low-contrast") else low-contrast;
+        update {
+            files: state.drafts,
+            stage: "published",
+        }
+    }
+
+    // end refusals
+    // end stages
+    // excerpt publish
+    /// The tutorial itself: its book gathered from content/, no stage with a finding, every page
+    /// written.
+    scenario publish {
+        step gather(book: tutorial_book());
+        step parse();
+        step compose();
+        step render();
+        step inspect();
+        step publish();
+        expect {
+            state.findings == [];
+            keys(state.files)
+                == ["index.html"] + map(state.chapters, |c| c.id + ".html")
+                    + ["style.css", "mark.svg"]
+                    + ["runner/runner.js", "runner/units.js", "runner/module.js"];
+        }
+    }
+
+    // end publish
+    /// The small book breaks no rule and is published.
+    #[given_with({book: small_book({}, {})})]
+    scenario a-good-book-is-published {
+        step gather(book: state.book);
+        step parse();
+        step compose();
+        step render();
+        step inspect() expect { state.findings == []; };
+        step publish();
+        expect {
+            keys(state.files) == ["index.html", "a.html", "b.html", "style.css", "mark.svg"];
+            contains(state.files["a.html"], "<h2 id=\"one\">");
+            state.nav.first.href == "a.html";
+        }
+    }
+
+    // excerpt rule-cases
+    /// A small book that breaks a rule is refused at publish by the rule's name, and the stage that
+    /// finds the break records where. A case names its book when a rule has two (`book`).
+    #[cases([
+        {rule: "missing-source", found: ["missing-source a.md", "untitled a.md"]},
+        {rule: "orphan-source", found: ["orphan-source c.md"]},
+        {rule: "duplicate-page", found: ["duplicate-page a.md"]},
+        {rule: "untitled", found: ["untitled b.md"]},
+        {rule: "second-title", found: ["second-title b.md"]},
+        {rule: "skipped-level", found: ["skipped-level b.md"]},
+        {rule: "duplicate-anchor", found: ["duplicate-anchor b.md"]},
+        {rule: "open-fence", found: ["open-fence b.md"]},
+        {rule: "unchecked-spec", found: ["unchecked-spec b.md"]},
+        {rule: "unknown-excerpt", found: ["unknown-excerpt b.md"]},
+        {rule: "unknown-runner", found: ["unknown-runner b.md"]},
+        {
+            rule: "runner-version",
+            found: ["runner-version library/LibraryInBrowser", "release-pin 0.3.0"],
+        },
+        {rule: "unknown-file", found: ["unknown-file b.md"]},
+        {rule: "stale-record", found: ["stale-record records/s.txt"]},
+        {rule: "unknown-graph", found: ["unknown-graph b.md"]},
+        {
+            rule: "release-order",
+            found: ["release-order 0.3.0", "release-order 0.2.0", "release-pin 0.2.0"],
+        },
+        {rule: "release-tool", found: ["release-tool 0.3.0"]},
+        {rule: "release-pin", found: ["release-pin 0.2.0"]},
+        {rule: "broken-link", found: ["broken-link a.html"]},
+        {rule: "external-link", found: ["external-link a.html"]},
+        {rule: "external-request", found: ["external-request a.html"]},
+        {
+            rule: "low-contrast",
+            found: [
+                "low-contrast theme light",
+                "low-contrast theme light",
+                "low-contrast theme light",
+            ],
+        },
+        {
+            rule: "low-contrast",
+            book: "pale-accent",
+            found: [
+                "low-contrast theme light",
+                "low-contrast theme light",
+                "low-contrast theme light",
+            ],
+        },
+    ])]
+    scenario a-broken-rule-is-refused {
+        step gather(book: breaking_book(default(case.book, case.rule)));
+        step parse();
+        step compose();
+        step render();
+        step inspect() expect { map(state.findings, |f| f.rule + " " + f.at) == case.found; };
+        step publish() refused expect { result.refused == case.rule; };
+        expect {
+            state.files == {};
+        }
+    }
+
+    // end rule-cases
+    /// Every stage is refused before the one ahead of it has run.
+    scenario stages-run-in-order {
+        step parse() refused(out-of-order);
+        step publish() refused(out-of-order);
+        step gather(book: small_book({}, {}));
+        step gather(book: small_book({}, {})) refused(out-of-order);
+        step compose() refused(out-of-order);
+        step render() refused(out-of-order);
+        step inspect() refused(out-of-order);
+        expect {
+            state.stage == "gathered" && state.book.files == ["index.md", "a.md", "b.md"];
+        }
+    }
+
+    /// A page with a runner of a unit the runtime holds is published with the runner's files, and
+    /// only that page loads its script.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({
+        book: small_book(
+            {"b.md": "# B\n\n## Two\n\n```runner system=library/LibraryInBrowser\n```\n"},
+            {},
+        )
+    })]
+    scenario a-runner-is-published {
+        expect {
+            has(state.files, "runner/runner.js") && has(state.files, "runner/units.js")
+                && has(state.files, "runner/module.js");
+            contains(state.files["b.html"], "<script src=\"runner/runner.js\"");
+            !contains(state.files["a.html"], "<script");
+        }
+    }
+
+    /// A graph block is drawn from its record: every state, the one that breaks the invariant
+    /// marked, the steps of the counterexample marked.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({
+        book: small_book({"b.md": "# B\n\n## Two\n\n```graph name=branch keep=0\n```\n"}, {})
+    })]
+    scenario a-state-graph-is-drawn {
+        expect {
+            contains(state.files["b.html"], "<svg");
+            len(regex_find_all(state.files["b.html"], "<circle class=\"sg-node")) == 12;
+            contains(state.files["b.html"], "sg-node sg-bad sg-on");
+        }
+    }
+
+    /// A releases block lists every release, newest first.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({book: small_book({"b.md": "# B\n\n## Two\n\n```releases\n```\n"}, {})})]
+    scenario the-releases-are-listed {
+        expect {
+            index_of(state.files["b.html"], "id=\"release-0-3-0\"")
+                < index_of(state.files["b.html"], "id=\"release-0-2-0\"");
+        }
+    }
+
+    /// A block naming a file of the book shows that file, without the line that names what it was
+    /// recorded with.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({
+        book: small_book(
+            {"b.md": "# B\n\n## Two\n\n```text file=records/deploy/shelf-session.txt\n```\n"},
+            {},
+        )
+    })]
+    scenario a-file-is-shown {
+        expect {
+            contains(state.files["b.html"], "docker restart shelf");
+            !contains(state.files["b.html"], "library sha256:");
+        }
+    }
+}

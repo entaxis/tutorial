@@ -1,0 +1,146 @@
+part tutorial;
+
+/// The chapters of a book in reading order, each with its page name (its file without `.md`), the
+/// index of its part and its number from 1.
+fn book_chapters(book: Any) -> List<Any> {
+    let flat = flatten(
+        map(
+            range(len(book.parts)),
+            |i| map(book.parts[i].chapters, |c| {file: c.file, text: c.text, part: i}),
+        ),
+    );
+    map(
+        range(len(flat)),
+        |n| merge(flat[n], {id: replace(flat[n].file, ".md", ""), number: n + 1}),
+    )
+}
+
+// excerpt gather
+/// What gathering a book finds: a file the outline names that is missing or empty, a markdown file
+/// no page reads, two pages of one name, a browser unit of another build than the interpreter, and
+/// what the releases and the recorded texts break.
+fn gather_findings(book: Any) -> List<Any> {
+    let chapters = book_chapters(book);
+    let ids = pluck(chapters, "id");
+    let read = [book.home.file] + pluck(chapters, "file");
+    map(
+        filter([book.home] + chapters, |c| trim(default(c.text, "")) == ""),
+        |c| finding("missing-source", c.file, "named by the outline, missing or empty"),
+    )
+        + map(
+            filter(book.files, |f| !contains(read, f)),
+            |f| finding("orphan-source", f, "no page reads it"),
+        )
+        + map(
+            filter(range(len(ids)), |i| index_of(ids, ids[i]) != i),
+            |i| finding("duplicate-page", chapters[i].file, "a second page named " + ids[i]),
+        )
+        + map(
+            filter(
+                entries(book.runtime.units),
+                |e| e.value.expected.by.commit != book.runtime.commit,
+            ),
+            |e| finding(
+                "runner-version",
+                e.key,
+                "computed by " + e.value.expected.by.commit + ", the module is of "
+                    + book.runtime.commit,
+            ),
+        )
+        + release_findings(book.releases, book.runtime)
+        + record_findings(book.texts, book.specs)
+}
+
+// end gather
+/// The packages and digests a recorded text names on its first line (`<package> sha256:<hex>`, one
+/// pair or more): the package texts it was recorded with. Empty for a text that names none.
+fn provenance(t: String) -> List<Any> {
+    let first = split(t, "\n")[0];
+    if matches_regex(first, "[a-z0-9-]+ sha256:[0-9a-f]{64}(?: [a-z0-9-]+ sha256:[0-9a-f]{64})*") {
+        map(
+            regex_find_all(first, "([a-z0-9-]+) (sha256:[0-9a-f]{64})"),
+            |m| {package: m[1], digest: m[2]},
+        )
+    } else {
+        []
+    }
+}
+
+examples provenance {
+    case(
+        "library sha256:2dce3c81dc7ec577325e681e98dad70ed82bdb5a9fac51c09e526f0ace59d3b2\n$ ls\n",
+    ) => [
+             {
+                 package: "library",
+                 digest: "sha256:2dce3c81dc7ec577325e681e98dad70ed82bdb5a9fac51c09e526f0ace59d3b2",
+             },
+         ];
+    case("FROM scratch\n") => [];
+}
+
+// excerpt record
+/// What the recorded texts break: a session recorded with a package text other than the one the
+/// world holds now. Its answers might no longer be the package's.
+fn record_findings(texts: Any, specs: Any) -> List<Any> {
+    flatten(
+        map(
+            entries(texts),
+            |e| map(
+                filter(
+                    provenance(e.value),
+                    |p| has(specs, p.package) && sha256(specs[p.package]) != p.digest,
+                ),
+                |p| finding(
+                    "stale-record",
+                    e.key,
+                    "recorded with " + p.package + " " + slice(p.digest, 7, 19)
+                        + ", the world holds "
+                        + slice(sha256(specs[p.package]), 7, 19),
+                ),
+            ),
+        ),
+    )
+}
+
+// end record
+/// What the list of releases breaks: a release that does not follow the one listed before it (or
+/// names another as its previous), a difference computed by a binary of another version, and an
+/// interpreter in the pages that is not of the newest release.
+fn release_findings(rs: List<Any>, runtime: Any) -> List<Any> {
+    map(
+        filter(
+            range(len(rs)),
+            |i| if i == 0 {
+                rs[i].previous != null
+            } else {
+                rs[i].previous != rs[i - 1].version
+                    || version_cmp(rs[i].version, rs[i - 1].version) <= 0
+            },
+        ),
+        |i| finding(
+            "release-order",
+            rs[i].version,
+            "names " + default(rs[i].previous, "no release") + " before it, the list "
+                + (if i == 0 { "none" } else { rs[i - 1].version }),
+        ),
+    )
+        + map(
+            filter(
+                rs,
+                |r| !startswith(r.tool, "entaxis-systems " + r.version + " ")
+                    || r.release.version != r.version,
+            ),
+            |r| finding("release-tool", r.version, "computed by " + r.tool),
+        )
+        + (if len(rs) > 0 && last(rs).release.core != runtime.commit {
+            [
+                finding(
+                    "release-pin",
+                    last(rs).version,
+                    "of core " + last(rs).release.core + ", the module of " + runtime.commit,
+                ),
+            ]
+        } else {
+            []
+        })
+}

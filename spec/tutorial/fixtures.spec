@@ -1,0 +1,111 @@
+part tutorial;
+
+/// A small book for the scenarios: a start page and two chapters in one part, the good texts with
+/// those of `texts` laid over them, then the fields of `over` laid over the book. It reads no
+/// package text (`specs` is empty), so `mutants` runs the scenarios that use it.
+fn small_book(texts: Any, over: Any) -> Any {
+    let t = merge(
+        {
+            "index.md": "# Home\n\nThe line under the title.\n",
+            "a.md": "# A\n\nOn to [the second part of B](b.html#two).\n\n## One\n\nText.\n",
+            "b.md": "# B\n\n## Two\n\nBack to [A](a.html).\n",
+        },
+        texts,
+    );
+    merge(
+        {
+            site: tutorial_site(),
+            home: {file: "index.md", text: t["index.md"]},
+            parts: [
+                {
+                    title: "One",
+                    chapters: [{file: "a.md", text: t["a.md"]}, {file: "b.md", text: t["b.md"]}],
+                },
+            ],
+            files: ["index.md", "a.md", "b.md"],
+            theme: theme(),
+            specs: {},
+            runtime: merge(tutorial_runtime(), {module: "AGFzbQEAAAA="}),
+            graphs: tutorial_graphs(),
+            releases: tutorial_releases(),
+            texts: tutorial_texts(),
+        },
+        over,
+    )
+}
+
+/// The texts a small book breaks a rule with, laid over its good texts, by the rule's name; none
+/// for a rule a book breaks by another field.
+fn breaking_texts(rule: String) -> Any {
+    default(
+        {
+            "missing-source": {"a.md": ""},
+            untitled: {"b.md": "Text first.\n\n## Two\n"},
+            "second-title": {"b.md": "# B\n\n## Two\n\n# Again\n"},
+            "skipped-level": {"b.md": "# B\n\n## Two\n\n#### Deep\n"},
+            "duplicate-anchor": {"b.md": "# B\n\n## Two\n\n## Two\n"},
+            "open-fence": {"b.md": "# B\n\n## Two\n\n```sh\nls\n"},
+            "unchecked-spec": {"b.md": "# B\n\n## Two\n\n```spec\nsystem S {}\n```\n"},
+            "unknown-excerpt": {"b.md": "# B\n\n## Two\n\n```spec excerpt=library#nowhere\n```\n"},
+            "unknown-runner": {"b.md": "# B\n\n## Two\n\n```runner system=library/Nowhere\n```\n"},
+            "unknown-file": {"b.md": "# B\n\n## Two\n\n```text file=deploy/nowhere.txt\n```\n"},
+            "unknown-graph": {"b.md": "# B\n\n## Two\n\n```graph name=branch keep=7\n```\n"},
+            "broken-link": {"a.md": "# A\n\nTo [nowhere](b.html#three).\n"},
+            "external-link": {"a.md": "# A\n\nSee [the source](https://example.org/a.html).\n"},
+            "external-request": {"a.md": "# A\n\n![A mark](https://example.org/a.png)\n"},
+        }[rule],
+        {},
+    )
+}
+
+/// The fields other than texts a small book breaks a rule with, laid over the book: its files, its
+/// runtime, its records, its releases or its theme. By the rule's name, or by the book's own name
+/// when a rule has two (`pale-accent`: an accent no one sees on the page, a rule low-contrast).
+fn breaking_fields(name: String) -> Any {
+    if name == "orphan-source" {
+        {files: ["index.md", "a.md", "b.md", "c.md"]}
+    } else if name == "duplicate-page" {
+        {
+            parts: [
+                {
+                    title: "One",
+                    chapters: [{file: "a.md", text: "# A\n"}, {file: "a.md", text: "# A\n"}],
+                },
+            ],
+            files: ["index.md", "a.md"],
+        }
+    } else if name == "runner-version" {
+        {runtime: merge(tutorial_runtime(), {module: "AGFzbQEAAAA=", commit: "0000000"})}
+    } else if name == "stale-record" {
+        {
+            specs: {library: "package library;\n"},
+            texts: {
+                "records/s.txt": "library \
+                    sha256:0000000000000000000000000000000000000000000000000000000000000000\n$ \
+                    ls\n",
+            },
+        }
+    } else if name == "release-order" {
+        {releases: reverse(tutorial_releases())}
+    } else if name == "release-tool" {
+        {
+            releases: [
+                tutorial_releases()[0],
+                put(tutorial_releases()[1], "tool", "entaxis-systems 0.2.0 (commit a2732e34)"),
+            ],
+        }
+    } else if name == "release-pin" {
+        {releases: [tutorial_releases()[0]]}
+    } else if name == "low-contrast" {
+        {theme: put(theme(), "light", put(theme().light, "muted", [170, 178, 184]))}
+    } else if name == "pale-accent" {
+        {theme: put(theme(), "light", put(theme().light, "accent", [205, 232, 226]))}
+    } else {
+        {}
+    }
+}
+
+/// A small book that breaks a rule, by the rule's name (or the book's own, breaking_fields).
+fn breaking_book(name: String) -> Any {
+    small_book(breaking_texts(name), breaking_fields(name))
+}

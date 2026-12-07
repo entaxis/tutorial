@@ -1,0 +1,172 @@
+version: "3"
+
+vars:
+  ENTAXIS: '{{.ENTAXIS | default "../entaxis/dist/entaxis-0.3.0-x86_64-unknown-linux-gnu"}}'
+  ES: '{{.ENTAXIS}}/bin/entaxis-systems'
+  ER: '{{.ENTAXIS}}/bin/entaxis-realize'
+  DOMAIN_FILES: agentic/agentic.spec boundary-http.spec consensus.spec construction.spec database.spec distributed.spec governance.spec http.spec industry.spec market.spec messaging.spec networks.spec organization.spec patterns.spec software-delivery.spec software-engineering.spec topology.spec traffic.spec web-formats.spec
+  DOMAINS: '{{range $i, $f := splitList " " .DOMAIN_FILES}}{{if $i}} {{end}}-w {{$.ENTAXIS}}/systems/specs/domains/{{$f}}{{end}}'
+  WORLD: -w spec -w content -w runtime -w records -w deploy -w {{.ENTAXIS}}/systems/specs/pillars -w {{.ENTAXIS}}/systems/specs/std {{.DOMAINS}}
+  REALIZE: '{{.ER}} {{.WORLD}} simulate --system tutorial/Production --scenario publish --field files --as tree'
+  SCRIPT: '{{.ER}} {{.WORLD}} simulate --system tutorial-eval/Script --scenario write --field pages --as json --out records/eval/script.json'
+  REPORT: '{{.ER}} {{.WORLD}} simulate --system tutorial-eval/Report --scenario write --field markdown --as text --out records/eval/walkthrough.md'
+  CANONICAL: spec/tutorial-outline.spec spec/tutorial-outline/*.spec spec/markdown.spec spec/design.spec spec/tutorial.spec spec/tutorial/*.spec spec/runner.spec spec/charts.spec spec/releases.spec spec/eval.spec spec/tools.spec spec/vendors/claude-code.spec spec/vendors/entaxis-cli.spec spec/vendors/docker.spec spec/examples/library.spec
+  UNIT: '{{.ES}} {{.WORLD}} synthesize library/LibraryInBrowser --target browser'
+  RUN: '{{.ES}} run --run-home build/run --logs build/run/.entaxis-run'
+  IMAGE: entaxis-tutorial/shelf:0.3.0
+  LIBRARY_IMAGE: entaxis-tutorial/library:0.3.0
+  LABEL: '{{.LABEL | default ""}}'
+  JOBS: '{{.JOBS | default "1"}}'
+  CORE_COMMIT: f02aa549db809671950878e455ccab2b8e1bf60a
+  CORE_TREE: '{{.CORE_TREE | default "$HOME/.local/state/worktree/trees/entaxis/core/tutorial-wasm-030"}}'
+  WASM_OPT: -O3 --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals --enable-multivalue --enable-reference-types
+
+env:
+  ENTAXIS_RUN_HOME: '{{.TASKFILE_DIR}}/build/run'
+
+tasks:
+  default:
+    cmds:
+      - task: build
+
+  check:
+    desc: The world loads clean, every scenario and example passes (the production of the real book among them), the code packages are canonical, the browser unit in runtime/ and the state graphs in records/graphs/ are what synthesize and check-model write now, and the reading script, its report and site/ are what a fresh realization writes (the realizations of entaxis.world.yaml).
+    cmds:
+      - '{{.ES}} check'
+      - '{{.ES}} test'
+      - '{{.ES}} fmt --check {{.CANONICAL}}'
+      - rm -rf build/unit-check
+      - '{{.UNIT}} --out build/unit-check'
+      - cmp build/unit-check/unit.json runtime/library-in-browser.unit.json
+      - rm -rf build/graphs-check
+      - '{{.RUN}} --system tutorial-tools/Graphs --scenario write -p out=build/graphs-check -p bin={{.ENTAXIS}}/bin --execute'
+      - diff -r records/graphs build/graphs-check
+      - '{{.ER}} {{.WORLD}} batch --check'
+
+  build:
+    desc: Realize the site into build/site.next with the scenario publish of tutorial/Production, then swap it in as site/.
+    cmds:
+      - rm -rf build/site.next
+      - mkdir -p build
+      - '{{.REALIZE}} --out build/site.next --print stage,findings'
+      - rm -rf build/site.prev
+      - if [ -d site ]; then mv site build/site.prev; fi; mv build/site.next site
+
+  unit:
+    desc: The browser unit of library/LibraryInBrowser, the request the runner sends the interpreter with the results the command line computed, into runtime/. Run after a change to spec/examples/library.spec.
+    cmds:
+      - rm -rf build/unit
+      - '{{.UNIT}} --out build/unit'
+      - cp build/unit/unit.json runtime/library-in-browser.unit.json
+
+  graphs:
+    desc: The state graphs the pages draw, written by check-model into records/graphs/ (tutorial-tools/Graphs). Run after a change to spec/examples/library.spec.
+    cmds:
+      - '{{.RUN}} --system tutorial-tools/Graphs --scenario write -p bin={{.ENTAXIS}}/bin --execute'
+
+  release:
+    desc: 'Record what changed in a release of entaxis into records/releases/<version>.json (tutorial-tools/ReleaseRecord): the semantic difference of each package of its pillars and std from the release before it. task release DIST=<unpacked release> PREV=<unpacked release before it>, PREV empty for the first release; JOBS differences at once (default 1), REPO the repository of the release commit (default two levels above DIST). Then add the record to tutorial_releases in spec/tutorial-outline/sources.spec.'
+    requires:
+      vars: [DIST]
+    vars:
+      PREV: '{{.PREV | default ""}}'
+      REPO: '{{.REPO | default ""}}'
+    env:
+      TUTORIAL_RELEASE: '{{.DIST}}'
+      TUTORIAL_RELEASE_BEFORE: '{{.PREV}}'
+    cmds:
+      - rm -rf build/release-record
+      - '{{.RUN}} --system tutorial-tools/ReleaseRecord --scenario record -p dist={{.DIST}} -p prev={{.PREV}} -p repo={{.REPO}} -p at_once={{.JOBS}} --execute'
+
+  image-context:
+    internal: true
+    cmds:
+      - rm -rf build/shelf-image
+      - mkdir -p build/shelf-image/world build/shelf-image/data
+      - cp {{.ER}} build/shelf-image/entaxis-realize
+      - cp -r {{.ENTAXIS}}/systems/specs/pillars {{.ENTAXIS}}/systems/specs/std spec/examples/library.spec build/shelf-image/world/
+
+  image:
+    desc: The container image of library/ShelfService (deploy/shelf/Dockerfile.txt), tagged IMAGE (tutorial-tools/ShelfDeploy, scenario image). Needs docker.
+    cmds:
+      - task: image-context
+      - '{{.RUN}} --system tutorial-tools/ShelfDeploy --scenario image -p image={{.IMAGE}} --execute'
+
+  session:
+    desc: Run the image, call the service, restart the container, call it again, and record the session into records/deploy/shelf-session.txt (tutorial-tools/ShelfDeploy, scenario session). LABEL=key=value labels the container. Run after a change to library/ShelfService or the Dockerfile; the production refuses a session of another package text (stale-record).
+    cmds:
+      - task: image
+      - '{{.RUN}} --system tutorial-tools/ShelfDeploy --scenario session -p image={{.IMAGE}} -p label={{.LABEL}} --execute'
+
+  image-check:
+    desc: Build the image, run the session again into build/, and hold the record to it.
+    cmds:
+      - task: image
+      - '{{.RUN}} --system tutorial-tools/ShelfDeploy --scenario session -p image={{.IMAGE}} -p label={{.LABEL}} -p out=build/shelf-session.txt --execute'
+      - diff records/deploy/shelf-session.txt build/shelf-session.txt
+
+  library-image-context:
+    internal: true
+    cmds:
+      - rm -rf build/library-image
+      - mkdir -p build/library-image/world/domains build/library-image/data
+      - cp {{.ER}} build/library-image/entaxis-realize
+      - cp -r {{.ENTAXIS}}/systems/specs/pillars {{.ENTAXIS}}/systems/specs/std spec/examples/library.spec spec/examples/library-web.spec build/library-image/world/
+      - cd {{.ENTAXIS}}/systems/specs/domains && cp --parents {{.DOMAIN_FILES}} {{.TASKFILE_DIR}}/build/library-image/world/domains/
+
+  library-image:
+    desc: The image both containers of the library run (deploy/library/Dockerfile.txt), tagged LIBRARY_IMAGE (tutorial-tools/LibraryDeploy, scenario image). Needs docker.
+    cmds:
+      - task: library-image-context
+      - '{{.RUN}} --system tutorial-tools/LibraryDeploy --scenario image -p image={{.LIBRARY_IMAGE}} --execute'
+
+  library-session:
+    desc: Start the library's two containers (deploy/library/compose.yaml.txt), use the page, restart them, stop the back for one check-out, and record the session into records/deploy/library-session.txt (tutorial-tools/LibraryDeploy, scenario session). LABEL=key=value labels both containers. Run after a change to library or library-web; the production refuses a session of other package texts (stale-record).
+    cmds:
+      - task: library-image
+      - '{{.RUN}} --system tutorial-tools/LibraryDeploy --scenario session -p image={{.LIBRARY_IMAGE}} -p label={{.LABEL}} --execute'
+
+  library-image-check:
+    desc: Build the image, run the session again into build/, and hold the record to it.
+    cmds:
+      - task: library-image
+      - '{{.RUN}} --system tutorial-tools/LibraryDeploy --scenario session -p image={{.LIBRARY_IMAGE}} -p label={{.LABEL}} -p out=build/library-session.txt --execute'
+      - diff records/deploy/library-session.txt build/library-session.txt
+
+  walk-script:
+    desc: The reading script of the walkthrough, the pages of the tutorial in reading order as the reader gets them, into records/eval/script.json (tutorial-eval/Script).
+    cmds:
+      - mkdir -p records/eval
+      - '{{.SCRIPT}}'
+
+  walkthrough:
+    desc: The walkthrough (tutorial-eval/Walkthrough) - a model reads the tutorial as a newcomer, one page per turn of one Claude Code session (claude -p), and says after each what it learned, what stopped it, its questions and the words it did not know. Writes records/eval/walkthrough.json, then the report from it. One model call per page; needs claude logged in. ROUND names the round of changes measured, FLOW the pages read (a name of ev_flows, default book), READER who reads them (a name of ev_readers, default app-developer); the measures of every walk go into records/eval/kpis.json. Run walks one after another, never at once - each reads and writes kpis.json.
+    vars:
+      ROUND: '{{.ROUND | default "r0"}}'
+      FLOW: '{{.FLOW | default "book"}}'
+      READER: '{{.READER | default "app-developer"}}'
+    cmds:
+      - task: walk-script
+      - '{{.RUN}} --system tutorial-eval/Walkthrough --scenario walk --execute -p round={{.ROUND}} -p flow={{.FLOW}} -p reader={{.READER}}'
+      - task: walk-report
+
+  walk-report:
+    desc: The report of the last walkthrough as markdown, records/eval/walkthrough.md, written from records/eval/walkthrough.json (tutorial-eval/Report); no model call.
+    cmds:
+      - '{{.REPORT}}'
+
+  module:
+    desc: The interpreter as WebAssembly, as base64 text in runtime/, built in CORE_TREE (a checkout of the release's core commit) by core's recipe (profile browser, wasm-opt), home paths remapped. Then pin the printed digest of the text in spec/tutorial-outline/sources.spec. Run as slot --here task module.
+    cmds:
+      - test "$(git -C {{.CORE_TREE}} rev-parse HEAD)" = "{{.CORE_COMMIT}}"
+      - cd {{.CORE_TREE}} && RUSTFLAGS="--remap-path-prefix=$HOME=/build" cargo build --profile browser --lib --target wasm32-unknown-unknown
+      - mkdir -p build
+      - wasm-opt {{.WASM_OPT}} {{.CORE_TREE}}/target/wasm32-unknown-unknown/browser/entaxis_systems.wasm -o build/entaxis_systems.wasm
+      - '! strings -n 6 build/entaxis_systems.wasm | grep -q "$HOME"'
+      - '{ base64 -w0 build/entaxis_systems.wasm; echo; } > runtime/entaxis_systems.wasm.b64.txt'
+      - sha256sum build/entaxis_systems.wasm runtime/entaxis_systems.wasm.b64.txt
+
+  fmt:
+    desc: Rewrite the code packages in their canonical form. pages.spec and spec/examples/library-web.spec are left as written (the printer of 0.3.0 turns a JSX component into a yaml! block); the CSS and the JavaScript are files of their own.
+    cmds:
+      - '{{.ES}} fmt {{.CANONICAL}}'

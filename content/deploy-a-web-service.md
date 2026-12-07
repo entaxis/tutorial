@@ -1,0 +1,60 @@
+# Deploy the shelf as a web service
+
+The shelf from [A first system](a-first-system.html) can answer HTTP requests. Bind each operation to a request, serve the system with `entaxis-realize serve`, and pack it into a container image with Docker. The service keeps the shelf's rules, refusals and scenarios, and its state survives a restart.
+
+## Bind the operations to HTTP
+
+`ShelfService` extends `Shelf` and binds each operation to a request. It adds one query that reads the shelf:
+
+```spec excerpt=library#shelf-service
+```
+
+- `#[http({...})]` gives the method, the path and a status for each outcome: `ok`, and each refusal by its reason. A reason with no status answers 409.
+- A `query` reads the state and changes nothing. Here it answers `GET /shelf`.
+- `#[extends(Shelf)]` takes the shelf's params, state and invariant, and its scenarios. `test` runs the shelf's three scenarios on the service too: `ok library/ShelfService / lend-them-all`.
+
+## Serve it on your machine
+
+```sh
+entaxis-realize -w spec -w <release>/systems/specs/pillars -w <release>/systems/specs/std \
+  serve --system library/ShelfService --port 8080
+```
+
+It prints `serving library/ShelfService on http://127.0.0.1:8080` and runs one instance of the system until stopped. A request goes to the operation whose method and path it fits. An accepted operation answers its `ok` status. A refused one answers the status of its reason with a body such as `{"reason":"none-left"}`. A path no operation binds answers 404 `{"reason":"no-route"}`. Requests run one at a time, in the order they arrive.
+
+With `--store dir:<directory>` the service writes every command it takes to that directory and replays them when it starts again. Without it, the state lives in memory and is gone when the service stops.
+
+## Into a container
+
+The binaries of release 0.3.0 are linked against the GNU C library, version 2.34 or later. So the image starts from a small base that has it: `distroless/cc` of Debian 12, which runs as the user 65532 and holds no shell. On top of that the image holds `entaxis-realize`, the package `library`, the release's `pillars` and `std`, and a volume `/data` for the store:
+
+```dockerfile file=deploy/shelf/Dockerfile.txt
+```
+
+The entry point loads the world from `/world` with `-w` paths, as the command line does. `--closure library` keeps only the package `library` and the packages it uses, so the pillars and std that nothing uses are not read at start.
+
+`task image`, a recipe of this site's `Taskfile.yml` (`task` is the runner that reads it), puts those files into a build directory and builds the image `entaxis-tutorial/shelf:0.3.0`, 52.7 MB. Then run it:
+
+```sh
+task image
+docker run -d --name shelf -p 8080:8080 -v shelf-data:/data entaxis-tutorial/shelf:0.3.0
+curl -s -X POST http://localhost:8080/loans
+```
+
+## A session with the container
+
+`task session` runs the image, calls the service, restarts the container and calls it again. This is its record. `$URL` is the container's address: `http://localhost:8080` with the `docker run` above.
+
+```text file=records/deploy/shelf-session.txt
+```
+
+The fourth loan is refused with the shelf's own reason, `none-left`, and status 409. After the restart the shelf still has two copies out: the service read the 5 commands kept in `/data`, the refused one included, and ran them again.
+
+The record names the digest of `library.spec` it ran with. When the package changes, the production refuses to publish this page (rule `stale-record`) until `task session` records a new session:
+
+```spec excerpt=tutorial#record
+```
+
+## Next steps
+
+`entaxis-realize client --system library/ShelfService --lang ts` writes a typed client of the service for TypeScript, or Go with `--lang go`. Next to it, it writes a test program that runs the shelf's scenarios through the client against a running service. To run the service in Kubernetes, place it as a deployed unit; `entaxis-systems synthesize --target model` then writes the placement model that the Helm chart of std `synthesis` renders.
