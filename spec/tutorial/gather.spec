@@ -17,8 +17,9 @@ fn book_chapters(book: Any) -> List<Any> {
 
 // excerpt gather
 /// What gathering a book finds: a file the outline names that is missing or empty, a markdown file
-/// no page reads, two pages of one name, a browser unit of another build than the interpreter, and
-/// what the releases and the recorded texts break.
+/// no page reads, two pages of one name, a browser unit of another build than the interpreter, a
+/// record of a release the list of releases leaves out, and what the releases and the recorded
+/// texts break.
 fn gather_findings(book: Any) -> List<Any> {
     let chapters = book_chapters(book);
     let ids = pluck(chapters, "id");
@@ -30,6 +31,17 @@ fn gather_findings(book: Any) -> List<Any> {
         + map(
             filter(book.files, |f| !contains(read, f)),
             |f| finding("orphan-source", f, "no page reads it"),
+        )
+        + map(
+            filter(
+                default(book.release_files, []),
+                |f| !contains(map(book.releases, |r| r.version + ".json"), f),
+            ),
+            |f| finding(
+                "unlisted-release",
+                f,
+                "a record of a release the list of releases leaves out",
+            ),
         )
         + map(
             filter(range(len(ids)), |i| index_of(ids, ids[i]) != i),

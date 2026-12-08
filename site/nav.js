@@ -31,6 +31,11 @@
       } else if (back) button.focus();
     };
     button.addEventListener('click', () => show(!isOpen(), false));
+    // a link followed from the menu closes it, a section of this page too: the page moves to the
+    // section and the menu no longer covers it (R-06, F1 of the report reviewer)
+    menu.addEventListener('click', (e) => {
+      if (isOpen() && e.target.closest('a[href]')) show(false, false);
+    });
     bar.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen() && !outside(e.target, menu, button)) {
         e.preventDefault();
@@ -46,6 +51,41 @@
     const wide = window.matchMedia('(min-width: 64rem)');
     const onWide = () => { if (wide.matches && isOpen()) show(false, false); };
     if (wide.addEventListener) wide.addEventListener('change', onWide);
+  }
+
+  // the section in view (UXF-026, UXF-047): the last heading whose top has passed a fifth of the
+  // window, marked aria-current="location" in "On this page" and its disclosure; in the list of
+  // chapters, which holds the sections of level two, the one of level two it is in
+  const heads = [...document.querySelectorAll('.prose h2[id], .prose h3[id]')];
+  const marks = [...document.querySelectorAll('.toc a[href^="#"], .page-toc a[href^="#"], .contents-sections a[href^="#"]')];
+  if (heads.length && marks.length) {
+    let shown = '';
+    const mark = () => {
+      const line = window.innerHeight / 5;
+      let at = null;
+      let two = null;
+      for (const h of heads) {
+        if (h.getBoundingClientRect().top > line) break;
+        at = h;
+        if (h.localName === 'h2') two = h;
+      }
+      const key = (at ? at.id : '') + ' ' + (two ? two.id : '');
+      if (key === shown) return;
+      shown = key;
+      for (const a of marks) {
+        const h = a.closest('.contents-sections') ? two : at;
+        if (h && a.getAttribute('href') === '#' + h.id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; mark(); });
+    }, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
   }
 
   // the search: every section of every page, found by the words of its heading, its text and its
@@ -134,17 +174,29 @@
     return e;
   };
 
+  // the words asked: the common words the index script carries are left out unless the query holds
+  // nothing else, so a question asks its subject (UXF-043)
   const show = (q) => {
-    const asked = (q.toLowerCase().match(/[a-z0-9_./'’-]+/g) || []).filter((w) => w.length > 1);
+    const all = (q.toLowerCase().match(/[a-z0-9_./'’-]+/g) || []).filter((w) => w.length > 1);
+    const common = new Set(self.TUTORIAL_SEARCH_COMMON || []);
+    const meant = all.filter((w) => !common.has(w));
+    const asked = meant.length ? meant : all;
     panel.replaceChildren();
     if (!asked.length) {
       close();
       say('');
       return;
     }
-    const found = sections.map((s, i) => ({ s, i, n: score(s, asked) })).filter((f) => f.n > 0)
-      .sort((a, b) => b.n - a.n || a.i - b.i);
+    const strict = sections.map((s, i) => ({ s, i, n: score(s, asked) })).filter((f) => f.n > 0);
+    // no section holds every word: the sections that hold the most of them (UXF-059), as
+    // search_part_score of the production ranks them
+    const some = strict.length || asked.length < 2 ? [] : sections.map((s, i) => {
+      const ns = asked.map((w) => score(Object.assign({}, s, { top: false, defines: [] }), [w]));
+      return { s, i, n: 100 * ns.filter((x) => x > 0).length + ns.reduce((a, x) => a + x, 0) };
+    }).filter((f) => f.n > 0);
+    const found = (strict.length ? strict : some).sort((a, b) => b.n - a.n || a.i - b.i);
     let said = found.length === 0 ? words.none
+      : some.length ? words.some
       : found.length + ' ' + (found.length === 1 ? words.one : words.many);
     if (found.length > most) said += ', ' + words.first + ' ' + most;
     panel.append(el('p', 'search-count', said));

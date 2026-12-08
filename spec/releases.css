@@ -14,9 +14,22 @@
 .rel-pages li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; font-size: .9rem; }
 .rel-page-title { color: var(--ink); }
 .rel-packages { display: grid; gap: .35rem; }
-.rel-pkg { border: 1px solid var(--border); border-radius: 10px; }
+.rel-pkg { border: 1px solid var(--edge); border-radius: 10px; }
 .rel-pkg[open] { background: var(--bg); }
 .rel-pkg summary { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; padding: .5rem .8rem; cursor: pointer; }
+/* UXF-060: a package box shows that it opens, as "On this page" does */
+.rel-pkg summary::-webkit-details-marker { display: none; }
+.rel-pkg summary::after {
+  content: "";
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  margin: -.25rem .25rem 0 .2rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+.rel-pkg[open] summary::after { margin-top: .3rem; transform: rotate(-135deg); }
 .rel-name { font-weight: 700; }
 .rel-file, .rel-counts { color: var(--muted); font-size: .875rem; }
 .rel-counts { margin-left: auto; font-family: var(--font-mono); }

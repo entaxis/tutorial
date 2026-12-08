@@ -1,3 +1,7 @@
+/* UXF-047: from 76rem the column "On this page" lists the sections; the list of chapters does not */
+@media (min-width: 76.01rem) {
+  .side .contents-sections { display: none; }
+}
 @media (max-width: 76rem) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shell { grid-template-columns: var(--side) minmax(0, 1fr); }
@@ -107,4 +111,81 @@
 @media (max-width: 30rem) {
   td code.chip-words { white-space: normal; }
   td .chip-words > span { white-space: nowrap; }
+}
+/* UXF-052: while a control of the bar on top has the focus the page keeps its place; the bar sits
+   in the scroll padding, so each typed character, or the Menu button's focus, scrolled the page */
+html:has(.top :focus) { scroll-padding-top: 0; }
+/* UXF-051, UXF-061: below 64rem the chapter line stands on the page's ground; the open menu shows a
+   shadow at its top and its foot where it scrolls on, drawn over its own ground (a fade into the
+   page let the page's text show through it); the chapter's sections in it are set as in the side
+   column */
+@media (max-width: 63.99rem) {
+  .top-here { background: linear-gradient(180deg, var(--accent-soft), var(--bg)); }
+  .menu:not([hidden]) {
+    background:
+      linear-gradient(var(--bg) 40%, transparent) top / 100% 2.5rem no-repeat,
+      linear-gradient(transparent, var(--bg) 60%) bottom / 100% 2.5rem no-repeat,
+      linear-gradient(color-mix(in srgb, var(--ink) 22%, transparent), transparent) top / 100% .9rem no-repeat,
+      linear-gradient(transparent, color-mix(in srgb, var(--ink) 22%, transparent)) bottom / 100% .9rem no-repeat,
+      var(--bg);
+    background-attachment: local, local, scroll, scroll, scroll;
+  }
+  .menu .contents .contents-sections a { padding: .45rem .85rem; font-size: .875rem; }
+}
+/* UXF-035, UXF-051: on a phone the Menu button shows its mark alone (its word stays its name), so the
+   search field gets the room; the chapter line wraps a long title */
+@media (max-width: 30rem) {
+  .menu-button { width: 2.75rem; padding: 0; justify-content: center; }
+  .menu-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .top-here { white-space: normal; }
+  .top-here-title { overflow: visible; text-overflow: clip; }
+}
+/* UXF-056: between 64rem and 76rem the list of chapters holds the chapter's sections too; it is set
+   closer, so the chapters stay in its view */
+@media (min-width: 64rem) and (max-width: 76rem) {
+  .side { padding: 1.2rem 0 1.5rem; }
+  .side .contents .part { margin-bottom: .7rem; }
+  .side .part-title { margin-bottom: .4rem; }
+  .side .contents a { padding-top: .17rem; padding-bottom: .17rem; font-size: .875rem; line-height: 1.3; }
+  .side .contents .contents-sections a { padding-top: .12rem; padding-bottom: .12rem; }
+}
+/* UXF-032: on a phone every button, field and disclosure is 44 px tall */
+@media (max-width: 30rem) {
+  .code-copy { min-height: 2.75rem; }
+  .search-field { height: 2.75rem; }
+  .btn, .runner-name, .runner-field input, .rel-pkg summary { min-height: 2.75rem; }
+}
+/* UXF-018: on a phone a table row stands as its cells, each under the name of its column, so no
+   column is squeezed and none runs past the box */
+@media (max-width: 30rem) {
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; }
+  .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-wrap tr { padding: .45rem 0; border-bottom: 1px solid var(--border); }
+  .table-wrap tr:last-child { border-bottom: 0; }
+  .table-wrap td { padding: .3rem 1rem; border-bottom: 0; }
+  .table-wrap td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 700;
+  }
 }

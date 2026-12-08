@@ -73,6 +73,7 @@ fn page_findings(p: String, drafts: Any) -> List<Any> {
         )
         + copy_findings(p, html)
         + home_findings(p, html, if has(drafts, "style.css") { drafts["style.css"] } else { "" })
+        + table_label_findings(p, html)
 }
 
 examples page_findings {
@@ -107,6 +108,35 @@ examples page_findings {
     ) => [{rule: "code-focus", at: "p.html", what: "<pre>"}];
 }
 
+/// What a page's tables lack to stand on a phone (rule table-labels, UXF-018): a cell of a table
+/// without a `data-label` that names its column, which the style sheet shows above the cell when
+/// the row stands as its cells (layout guard table-stack).
+fn table_label_findings(p: String, html: String) -> List<Any> {
+    map(
+        filter(
+            regex_find_all(html, "<td(\\s[^>]*)?>"),
+            |c| regex_find(default(c[1], ""), "data-label=\"[^\"]*[^\"\\s][^\"]*\"") == null,
+        ),
+        |c| finding("table-labels", p, c[0]),
+    )
+}
+
+examples table_label_findings {
+    case(
+        "p.html",
+        "<table><thead><tr><th>A</th></tr></thead><tbody><tr><td>x</td><td \
+            data-label=\"\">y</td></tr></tbody></table>",
+    ) => [
+             {rule: "table-labels", at: "p.html", what: "<td>"},
+             {rule: "table-labels", at: "p.html", what: "<td data-label=\"\">"},
+         ];
+    case(
+        "p.html",
+        "<table><thead><tr><th>A</th></tr></thead><tbody><tr><td \
+            data-label=\"A\">x</td></tr></tbody></table>",
+    ) => [];
+}
+
 // excerpt inspect
 /// What inspecting the drafts finds: what each page breaks, a style sheet that loads from another
 /// host, every pair of the theme below its least contrast: `text` for text, `mark` for any other
@@ -132,6 +162,26 @@ fn inspect_findings(drafts: Any, theme: Any, text: Number, mark: Number,
         )
         + nav_findings(drafts)
         + flatten(map(filter(keys(drafts), |p| p == "style.css"), |p| motion_findings(drafts[p])))
+        + flatten(
+            map(
+                filter(keys(drafts), |p| p == "style.css"),
+                |p| focus_findings(
+                    drafts[p],
+                    join_with(
+                        map(filter(keys(drafts), |q| endswith(q, ".html")), |q| drafts[q]),
+                        "",
+                    ),
+                )
+                    + ring_findings(
+                        drafts[p],
+                        join_with(
+                            map(filter(keys(drafts), |q| endswith(q, ".html")), |q| drafts[q]),
+                            "",
+                        ),
+                    )
+                    + edge_findings(drafts[p], theme, mark),
+            ),
+        )
         + flatten(
             map(
                 filter(keys(drafts), |p| endswith(p, ".html")),
@@ -292,6 +342,83 @@ fn layout_guards() -> List<Any> {
             pattern: "\\.table-wrap \\{[^}]*linear-gradient\\(to left, \
                 var\\(--muted\\)[^}]*background-attachment: local",
         },
+        {
+            guard: "control-edge",
+            keeps: "the Menu button's edge stands out from the bar by 3:1 (the edge token)",
+            pattern: "\\.menu-button \\{[^}]*border: 1px solid var\\(--edge\\)",
+        },
+        {
+            guard: "control-edge",
+            keeps: "a button's edge stands out from its ground by 3:1 (the edge token)",
+            pattern: "\\.btn \\{[^}]*border: 1px solid var\\(--edge\\)",
+        },
+        {
+            guard: "control-edge",
+            keeps: "the Copy button's edge stands out from the code by 3:1 (code-muted)",
+            pattern: "\\.code-copy \\{[^}]*border: 1px solid var\\(--code-muted\\)",
+        },
+        {
+            guard: "control-edge",
+            keeps: "a runner's field stands out from its ground by 3:1 (the edge token)",
+            pattern: "\\.runner-field input \\{[^}]*border: 1px solid var\\(--edge\\)",
+        },
+        {
+            guard: "code-edge",
+            keeps: "a code block's edge stands out from the page by 3:1 in both schemes",
+            pattern: "\\.code \\{[^}]*border: 1px solid var\\(--code-edge\\)",
+        },
+        {
+            guard: "control-font",
+            keeps: "a button sets its words in the page's face, not the browser's",
+            pattern: "\\.btn \\{[^}]*font-family: inherit",
+        },
+        {
+            guard: "bar-keeps-place",
+            keeps: "typing in the bar on top, or its Menu button's focus, does not scroll the \
+                page",
+            pattern: "html:has\\(\\.top :focus\\) \\{[^}]*scroll-padding-top: 0",
+        },
+        {
+            guard: "menu-cue",
+            keeps: "the open menu shows shadows where it scrolls on, over its own ground",
+            pattern: "\\.menu:not\\(\\[hidden\\]\\) \\{[^}]*background-attachment: local",
+        },
+        {
+            guard: "bar-room",
+            keeps: "on a phone the Menu button shows its mark alone, so the search field has room",
+            pattern: "\\.menu-button span \\{[^}]*clip-path: inset\\(50%\\)",
+        },
+        {
+            guard: "side-fit",
+            keeps: "between 64rem and 76rem the list of chapters is set closer, so its chapters \
+                stay in view",
+            pattern: "\\.side \\.contents a \\{[^}]*line-height: 1\\.3",
+        },
+        {
+            guard: "disclosure-edge",
+            keeps: "the box of On this page stands out from the page by 3:1 (the edge token)",
+            pattern: "\\.page-toc \\{[^}]*border: 1px solid var\\(--edge\\)",
+        },
+        {
+            guard: "disclosure-edge",
+            keeps: "a package box of a release stands out from its ground by 3:1 (the edge token)",
+            pattern: "\\.rel-pkg \\{[^}]*border: 1px solid var\\(--edge\\)",
+        },
+        {
+            guard: "disclosure-mark",
+            keeps: "a package box of a release shows that it opens",
+            pattern: "\\.rel-pkg summary::after \\{",
+        },
+        {
+            guard: "tap-size",
+            keeps: "on a phone a Copy button is 44 px tall",
+            pattern: "\\.code-copy \\{[^}]*min-height: 2\\.75rem",
+        },
+        {
+            guard: "table-stack",
+            keeps: "on a phone a table row stands as its cells, each under the name of its column",
+            pattern: "td::before \\{[^}]*content: attr\\(data-label\\)",
+        },
     ]
 }
 
@@ -340,6 +467,94 @@ examples layout_findings {
                  what: "table-scroll-cue: a table that scrolls shows shadows where it goes on, \
                      in the colour of its muted text",
              },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-edge: the Menu button's edge stands out from the bar by 3:1 (the \
+                     edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-edge: a button's edge stands out from its ground by 3:1 (the \
+                     edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-edge: the Copy button's edge stands out from the code by 3:1 \
+                     (code-muted)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-edge: a runner's field stands out from its ground by 3:1 (the \
+                     edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "code-edge: a code block's edge stands out from the page by 3:1 in both \
+                     schemes",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-font: a button sets its words in the page's face, not the \
+                     browser's",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "bar-keeps-place: typing in the bar on top, or its Menu button's focus, \
+                     does not scroll the page",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "menu-cue: the open menu shows shadows where it scrolls on, over its own \
+                     ground",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "bar-room: on a phone the Menu button shows its mark alone, so the search \
+                     field has room",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "side-fit: between 64rem and 76rem the list of chapters is set closer, so \
+                     its chapters stay in view",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "disclosure-edge: the box of On this page stands out from the page by 3:1 \
+                     (the edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "disclosure-edge: a package box of a release stands out from its ground \
+                     by 3:1 (the edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "disclosure-mark: a package box of a release shows that it opens",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "tap-size: on a phone a Copy button is 44 px tall",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "table-stack: on a phone a table row stands as its cells, each under the \
+                     name of its column",
+             },
          ];
     case(
         "html { overflow-x: clip; }\n.code pre { background-attachment: local; }\n.side, .toc { \
@@ -362,6 +577,94 @@ examples layout_findings {
                  at: "style.css",
                  what: "table-scroll-cue: a table that scrolls shows shadows where it goes on, \
                      in the colour of its muted text",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-edge: the Menu button's edge stands out from the bar by 3:1 (the \
+                     edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-edge: a button's edge stands out from its ground by 3:1 (the \
+                     edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-edge: the Copy button's edge stands out from the code by 3:1 \
+                     (code-muted)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-edge: a runner's field stands out from its ground by 3:1 (the \
+                     edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "code-edge: a code block's edge stands out from the page by 3:1 in both \
+                     schemes",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "control-font: a button sets its words in the page's face, not the \
+                     browser's",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "bar-keeps-place: typing in the bar on top, or its Menu button's focus, \
+                     does not scroll the page",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "menu-cue: the open menu shows shadows where it scrolls on, over its own \
+                     ground",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "bar-room: on a phone the Menu button shows its mark alone, so the search \
+                     field has room",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "side-fit: between 64rem and 76rem the list of chapters is set closer, so \
+                     its chapters stay in view",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "disclosure-edge: the box of On this page stands out from the page by 3:1 \
+                     (the edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "disclosure-edge: a package box of a release stands out from its ground \
+                     by 3:1 (the edge token)",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "disclosure-mark: a package box of a release shows that it opens",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "tap-size: on a phone a Copy button is 44 px tall",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "table-stack: on a phone a table row stands as its cells, each under the \
+                     name of its column",
              },
          ];
 }
@@ -597,6 +900,7 @@ fn section_findings(p: String, html: String) -> List<Any> {
                 filter(ids, |i| !contains(box, "href=\"#" + i + "\"")),
                 |i| finding("section-list", p, "the disclosure of the sections lacks #" + i),
             )
+            + listed_findings(p, html)
     }
 }
 
@@ -629,6 +933,59 @@ examples section_findings {
                  what: "a disclosure of the sections without a name",
              },
              {rule: "section-list", at: "p.html", what: "the disclosure of the sections lacks #y"},
+         ];
+}
+
+/// What the list of chapters beside a chapter lacks of its sections (rule section-list, UXF-047):
+/// under the current chapter's item, a list of class contents-sections with a link to every section
+/// of level two, so the sections are one click away wherever the reader is (the side column, and
+/// the menu on a narrow screen). A page without the side column needs none.
+fn listed_findings(p: String, html: String) -> List<Any> {
+    let sides = split(html, "<aside class=\"side\"");
+    let side = if len(sides) > 1 { split(sides[1], "</aside>")[0] } else { "" };
+    let here = split(side, "aria-current=\"page\"");
+    let item = if len(here) > 1 { split(here[1], "</ol>")[0] } else { "" };
+    let ids = map(regex_find_all(html, "<h2 id=\"([^\"]+)\""), |m| m[1]);
+    if side == "" {
+        []
+    } else if !contains(item, "<ol class=\"contents-sections\">") {
+        [finding("section-list", p, "the list of chapters lists no section under the chapter")]
+    } else {
+        map(
+            filter(ids, |i| !contains(item, "href=\"#" + i + "\"")),
+            |i| finding(
+                "section-list",
+                p,
+                "the list of chapters lacks #" + i + " under the chapter",
+            ),
+        )
+    }
+}
+
+examples listed_findings {
+    case("p.html", "<h1>A</h1><h2 id=\"x\">X</h2>") => [];
+    case(
+        "p.html",
+        "<aside class=\"side\"><ol><li><a href=\"p.html\" \
+            aria-current=\"page\">A</a></li></ol></aside><h2 id=\"x\">X</h2>",
+    ) => [
+             {
+                 rule: "section-list",
+                 at: "p.html",
+                 what: "the list of chapters lists no section under the chapter",
+             },
+         ];
+    case(
+        "p.html",
+        "<aside class=\"side\"><ol><li><a href=\"p.html\" aria-current=\"page\">A</a><ol \
+            class=\"contents-sections\"><li><a href=\"#x\">X</a></li></ol></li></ol></aside><h2 \
+            id=\"x\">X</h2><h2 id=\"y\">Y</h2><h3 id=\"z\">Z</h3>",
+    ) => [
+             {
+                 rule: "section-list",
+                 at: "p.html",
+                 what: "the list of chapters lacks #y under the chapter",
+             },
          ];
 }
 
@@ -822,6 +1179,234 @@ examples motion_findings {
         "@media (x) {\n  .d { animation-iteration-count: infinite; }\n}\n.e:has(input:checked) \
             .f { animation: m 1s linear infinite; }",
     ) => [{rule: "endless-motion", at: "style.css", what: ".d"}];
+}
+
+/// The classes a rule of the style sheet draws at opacity 0: the last class of each selector of a
+/// rule whose declarations set `opacity: 0`.
+fn faded_classes(css: String) -> List<String> {
+    set(
+        flatten(
+            map(
+                filter(
+                    css_rules(css),
+                    |r| regex_find(r.body, "(?:^|;)\\s*opacity\\s*:\\s*0\\s*(?:;|$)") != null,
+                ),
+                |r| flatten(
+                    map(
+                        split(r.selector, ","),
+                        |s| map(regex_find_all(trim(s), "\\.([A-Za-z0-9_-]+)$"), |m| m[1]),
+                    ),
+                ),
+            ),
+        ),
+    )
+}
+
+/// Whether a rule of the style sheet draws class `c` again at opacity 1 when it, or a box around
+/// it, has the keyboard's focus (`.c:focus`, `.c:focus-visible`, `:focus-within .c`).
+fn shown_on_focus(css: String, c: String) -> Bool {
+    any(
+        css_rules(css),
+        |r| regex_find(r.body, "(?:^|;)\\s*opacity\\s*:\\s*1\\s*(?:;|$)") != null
+            && any(
+                split(r.selector, ","),
+                |s| contains(s, "." + c + ":focus")
+                    || regex_find(s, ":focus-within\\s[^,]*\\." + c + "(?:$|[^A-Za-z0-9_-])")
+                        != null,
+            ),
+    )
+}
+
+/// What the style sheet hides of the keyboard's focus (rule focus-visible, UXF-045): a class the
+/// pages `html` put on a link or a button that a rule draws at opacity 0, with no rule that draws
+/// it again under focus. Its focus ring would be drawn at opacity 0: WCAG 2.4.7.
+fn focus_findings(css: String, html: String) -> List<Any> {
+    map(
+        filter(
+            faded_classes(css),
+            |c| regex_find(
+                html,
+                "<(?:a|button)\\s[^>]*class=\"(?:[^\"]*\\s)?" + c + "(?:\\s[^\"]*)?\"",
+            )
+                != null
+                && !shown_on_focus(css, c),
+        ),
+        |c| finding(
+            "focus-visible",
+            "style.css",
+            "." + c + ": a link or button drawn at opacity 0, and at opacity 0 under focus",
+        ),
+    )
+}
+
+examples focus_findings {
+    case(
+        ".anchor { opacity: 0; }\n.h:hover .anchor { opacity: 1; }",
+        "<h2><a class=\"anchor\" href=\"#x\">#</a>X</h2>",
+    ) => [
+             {
+                 rule: "focus-visible",
+                 at: "style.css",
+                 what: ".anchor: a link or button drawn at opacity 0, and at opacity 0 under \
+                     focus",
+             },
+         ];
+    case(
+        ".anchor { opacity: 0; }\n.anchor:focus-visible { opacity: 1; }",
+        "<h2><a class=\"anchor\" href=\"#x\">#</a>X</h2>",
+    ) => [];
+    case(
+        ".anchor { opacity: 0; }\n.h:focus-within .anchor { opacity: 1; }",
+        "<h2><a class=\"anchor\" href=\"#x\">#</a>X</h2>",
+    ) => [];
+    case(".fade { opacity: 0; }", "<p class=\"fade\">x</p>") => [];
+}
+
+/// What the style sheet leaves to the browser of the keyboard's focus (rule focus-visible,
+/// UXF-055): for each of a button and a field (`input`) the pages hold, no rule of the style sheet
+/// for `button:focus-visible` or `input:focus-visible` that draws a solid outline. The browser's
+/// own ring is 1 px at no offset and can vanish into a button's fill.
+fn ring_findings(css: String, html: String) -> List<Any> {
+    map(
+        filter(
+            ["button", "input"],
+            |t| contains(html, "<" + t + " ")
+                && !any(
+                    css_rules(css),
+                    |r| any(split(r.selector, ","), |s| trim(s) == t + ":focus-visible")
+                        && regex_find(r.body, "(?:^|;)\\s*outline\\s*:[^;]*solid") != null,
+                ),
+        ),
+        |t| finding(
+            "focus-visible",
+            "style.css",
+            t + ": no ring of the site under focus, so the browser's own shows",
+        ),
+    )
+}
+
+examples ring_findings {
+    case(
+        "a:focus-visible { outline: 2px solid red; }",
+        "<button type=\"button\">Run</button>",
+    ) => [
+             {
+                 rule: "focus-visible",
+                 at: "style.css",
+                 what: "button: no ring of the site under focus, so the browser's own shows",
+             },
+         ];
+    case(
+        "a:focus-visible, button:focus-visible { outline: 2px solid red; }",
+        "<button type=\"button\">Run</button><input type=\"text\" value=\"c-1\">",
+    ) => [
+             {
+                 rule: "focus-visible",
+                 at: "style.css",
+                 what: "input: no ring of the site under focus, so the browser's own shows",
+             },
+         ];
+    case(
+        "button:focus-visible, input:focus-visible { outline: 2px solid red; }",
+        "<button type=\"button\">Run</button><input type=\"text\" value=\"c-1\">",
+    ) => [];
+    case("a:focus-visible { outline: 2px solid red; }", "<a href=\"x.html\">X</a>") => [];
+}
+
+/// A colour laid over its ground at opacity `a`, channel by channel.
+fn laid_over(top: List<Number>, ground: List<Number>, a: Number) -> List<Number> {
+    map(range(3), |i| round(top[i] * a + ground[i] * (1 - a)))
+}
+
+/// The opacity the style sheet draws a state graph's edges at (`.sg-edge`), 1 when it sets none.
+fn edge_opacity(css: String) -> Number {
+    let o = css_values(css, [".sg-edge"], "opacity");
+    if len(o) == 0 {
+        1
+    } else {
+        default(parse_number(if startswith(o[0], ".") { "0" + o[0] } else { o[0] }), 1)
+    }
+}
+
+/// What a state graph's edges break of the contrast of a mark (rule low-contrast, UXF-046): each
+/// colour of a move (act_1 to act_4), laid over the graph's ground (surface) at the opacity the
+/// style sheet draws edges at, against that ground, below `mark`, in both schemes.
+fn edge_findings(css: String, theme: Any, mark: Number) -> List<Any> {
+    let a = edge_opacity(css);
+    flatten(
+        map(
+            ["light", "dark"],
+            |s| map(
+                filter(
+                    ["act_1", "act_2", "act_3", "act_4"],
+                    |t| contrast(laid_over(theme[s][t], theme[s].surface, a), theme[s].surface)
+                        < mark,
+                ),
+                |t| finding(
+                    "low-contrast",
+                    "style.css",
+                    ".sg-edge " + t + " at opacity " + str(a) + " on surface, " + s + ": "
+                        + str(
+                            contrast(
+                                laid_over(theme[s][t], theme[s].surface, a),
+                                theme[s].surface,
+                            ),
+                        )
+                        + " < "
+                        + str(mark),
+                ),
+            ),
+        ),
+    )
+}
+
+examples edge_findings {
+    case(
+        ".sg-edge { stroke-width: 1.7; }",
+        {
+            light: {
+                surface: [255, 255, 255],
+                act_1: [15, 157, 134],
+                act_2: [124, 58, 237],
+                act_3: [180, 83, 9],
+                act_4: [37, 99, 235],
+            },
+            dark: {
+                surface: [11, 26, 35],
+                act_1: [45, 212, 191],
+                act_2: [167, 139, 250],
+                act_3: [251, 191, 36],
+                act_4: [96, 165, 250],
+            },
+        },
+        3,
+    ) => [];
+    case(
+        ".sg-edge { fill: none; opacity: .8; }",
+        {
+            light: {
+                surface: [255, 255, 255],
+                act_1: [15, 157, 134],
+                act_2: [124, 58, 237],
+                act_3: [180, 83, 9],
+                act_4: [37, 99, 235],
+            },
+            dark: {
+                surface: [11, 26, 35],
+                act_1: [45, 212, 191],
+                act_2: [167, 139, 250],
+                act_3: [251, 191, 36],
+                act_4: [96, 165, 250],
+            },
+        },
+        3,
+    ) => [
+             {
+                 rule: "low-contrast",
+                 at: "style.css",
+                 what: ".sg-edge act_1 at opacity 0.8 on surface, light: 2.63 < 3",
+             },
+         ];
 }
 
 /// The width in CSS pixels that a state graph's canvas gives its drawing at 390 px, the narrowest

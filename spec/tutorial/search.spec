@@ -1,15 +1,16 @@
 part tutorial;
 
-/// The words the search index leaves out: the common words of English, found in nearly every
-/// section.
+/// The words the search index leaves out, and a query asked as a question drops (UXF-043): the
+/// common words of English, found in nearly every section.
 fn search_stopwords() -> List<String> {
     split(
-        "about after again also and any are because been before being both but can could did \
-            does each else even every few for from had has have her here his how into its it's \
-            just like many may more most much must not now off once one only other our out over \
-            own same she should since some such than that the their them then there these they \
-            this those through too under until very was way well were what when where which \
-            while who why will with would yet you your",
+        "an as at be by do if in is it me my no of on or so to up we about after again also and \
+            any are because been before being both but can could did does each else even every \
+            few for from had has have her here his how into its it's just like many may more \
+            most much must not now off once one only other our out over own same she should \
+            since some such than that the their them then there these they this those through \
+            too under until very was way well were what when where which while who why will with \
+            would yet you your",
         " ",
     )
 }
@@ -240,6 +241,8 @@ fn search_index_js(pages: List<Any>) -> String {
     "self.TUTORIAL_SEARCH = " + to_json(
         search_index(pages, tutorial_search_words(), tutorial_glossary()),
     )
+        + ";\nself.TUTORIAL_SEARCH_COMMON = "
+        + to_json(search_stopwords())
         + ";\n"
 }
 
@@ -276,22 +279,7 @@ fn search_sections(index: List<Any>) -> List<Any> {
 /// word of its text (2), in its page's title (1); 0 when one word is in none. The section that
 /// defines the term asked, by the glossary, goes ahead of every other (32).
 fn search_score(s: Any, asked: List<String>) -> Int {
-    let ns = map(
-        asked,
-        |w| if contains(s.name, w) {
-            8
-        } else if contains(s.subjects, " " + w + " ") {
-            6
-        } else if contains(s.text, " " + w + " ") {
-            4
-        } else if contains(s.text, w) {
-            2
-        } else if contains(s.within, w) {
-            1
-        } else {
-            0
-        },
-    );
+    let ns = map(asked, |w| search_word_score(s, w));
     let phrase = join_with(asked, " ");
     if len(asked) == 0 || any(ns, |n| n == 0) {
         0
@@ -301,20 +289,57 @@ fn search_score(s: Any, asked: List<String>) -> Int {
     }
 }
 
+/// A word's part of a section's score (search_score): in its heading or the words the outline gives
+/// it 8, an opening code term 6, a word of its text 4, inside a word of its text 2, in its page's
+/// title 1, else 0.
+fn search_word_score(s: Any, w: String) -> Int {
+    if contains(s.name, w) {
+        8
+    } else if contains(s.subjects, " " + w + " ") {
+        6
+    } else if contains(s.text, " " + w + " ") {
+        4
+    } else if contains(s.text, w) {
+        2
+    } else if contains(s.within, w) {
+        1
+    } else {
+        0
+    }
+}
+
+/// A section's score when no section holds every word asked (UXF-059): 100 for each word it holds,
+/// then the words' parts of the score; 0 when it holds none. A question with one word the tutorial
+/// never uses ("how does the model checker work") still finds the sections that hold the others.
+fn search_part_score(s: Any, asked: List<String>) -> Int {
+    let ns = map(asked, |w| search_word_score(s, w));
+    100 * len(filter(ns, |n| n > 0)) + sum(ns)
+}
+
 /// The hits of a search: the sections found, best first, equal scores in the order of the index.
 /// The words asked are the runs of letters, digits and `_./'’-` of the query in lower case, of
-/// two characters or more. The bar's script (nav.js) answers the same way.
+/// two characters or more, the common words left out unless the query holds nothing else (a
+/// question: "what is a scenario" asks "scenario", UXF-043). When no section holds every word, the
+/// sections that hold the most of them, by search_part_score (UXF-059). The bar's script (nav.js)
+/// answers the same way, with the common words the index script carries.
 fn search_find(index: List<Any>, q: String) -> List<String> {
-    let asked = filter(
-        map(regex_find_all(lower(q), "[a-z0-9_./'’-]+"), |m| m[0]),
-        |w| len(w) > 1,
-    );
+    let all = filter(map(regex_find_all(lower(q), "[a-z0-9_./'’-]+"), |m| m[0]), |w| len(w) > 1);
+    let meant = filter(all, |w| !contains(search_stopwords(), w));
+    let asked = if len(meant) > 0 { meant } else { all };
     let ss = search_sections(index);
     let found = filter(
         map(range(len(ss)), |i| {i: i, href: ss[i].href, n: search_score(ss[i], asked)}),
         |f| f.n > 0,
     );
-    pluck(sort_by(found, |f| f.i - f.n * 100000), "href")
+    let some = if len(found) > 0 || len(asked) < 2 {
+        []
+    } else {
+        filter(
+            map(range(len(ss)), |i| {i: i, href: ss[i].href, n: search_part_score(ss[i], asked)}),
+            |f| f.n > 0,
+        )
+    };
+    pluck(sort_by(found + some, |f| f.i - f.n * 100000), "href")
 }
 
 /// The first hit of each search of the pages, "" where nothing is found, with the words of the
@@ -562,8 +587,20 @@ examples search_firsts {
                 blocks: [],
             },
         ],
-        ["scenario", "world"],
-    ) => ["scenarios-and-tests.html", "what-is-entaxis.html#a-world-checked-before-it-runs"];
+        [
+            "scenario",
+            "world",
+            "what is a scenario",
+            "how is a world checked",
+            "how fast is a world checked",
+        ],
+    ) => [
+             "scenarios-and-tests.html",
+             "what-is-entaxis.html#a-world-checked-before-it-runs",
+             "scenarios-and-tests.html",
+             "what-is-entaxis.html#a-world-checked-before-it-runs",
+             "what-is-entaxis.html#a-world-checked-before-it-runs",
+         ];
 }
 
 /// The script of the bar on top of every page (nav.js): the search and the menu.

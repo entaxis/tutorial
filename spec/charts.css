@@ -25,7 +25,7 @@
 .sg-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sg-svg { display: block; max-width: none; height: auto; margin: 0 auto; font-family: var(--font-mono); }
 .sg-ticks text { fill: var(--muted); font-size: 14px; }
-.sg-edge { fill: none; stroke-width: 1.7; opacity: .8; }
+.sg-edge { fill: none; stroke-width: 1.7; }
 .sg-edge.sg-a0 { stroke: var(--act-1); }
 .sg-edge.sg-a1 { stroke: var(--act-2); }
 .sg-edge.sg-a2 { stroke: var(--act-3); }

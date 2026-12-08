@@ -121,7 +121,9 @@ markdown documents. content + structure must be seperated".
   `tutorial_releases` and a `data-input` (`spec/tutorial-outline/sources.spec`); a ```` ```releases
   ```` block lists them. Rules: `release-order` (each release follows the one listed before it and
   names it), `release-tool` (each record's `tool` is `entaxis-systems` at commit
-  `tutorial_runtime().commit`, clean: the entaxis release the tutorial is built on). After moving
+  `tutorial_runtime().commit`, clean: the entaxis release the tutorial is built on),
+  `unlisted-release` (every file of `records/releases/`, read by the tree input `release_files`, is
+  in `tutorial_releases`: v0.3.0 and v0.4.0 were recorded and left out until v0.5.0, UXF-040). After moving
   to a newer entaxis release, write every record again from its tag (`REV`, `PREV`). The old
   rule `release-pin` is gone: the runner's pin is held by `runner-version`.
 - `site/`: the generated site. Never hand-edit. Opens from the file system; no server needed

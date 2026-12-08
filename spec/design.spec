@@ -56,6 +56,7 @@ fn light_tokens() -> Any {
         ink: b.ink,
         muted: [70, 86, 98],
         border: [222, 228, 230],
+        edge: [118, 131, 141],
         accent: b.teal,
         accent_text: [8, 108, 92],
         accent_soft: [226, 244, 239],
@@ -66,6 +67,7 @@ fn light_tokens() -> Any {
         warn_bar: [217, 119, 6],
         warn_text: [140, 60, 10],
         code_bg: b.ink,
+        code_edge: b.ink,
         code_ink: c.code_ink,
         code_muted: c.code_muted,
         t_keyword: c.t_keyword,
@@ -97,6 +99,7 @@ fn dark_tokens() -> Any {
         ink: b.ink_dark,
         muted: [156, 173, 186],
         border: [33, 52, 64],
+        edge: [100, 118, 130],
         accent: b.teal_dark,
         accent_text: [56, 220, 200],
         accent_soft: [12, 46, 48],
@@ -107,6 +110,7 @@ fn dark_tokens() -> Any {
         warn_bar: [245, 158, 11],
         warn_text: amber,
         code_bg: [3, 11, 17],
+        code_edge: [100, 118, 130],
         code_ink: c.code_ink,
         code_muted: c.code_muted,
         t_keyword: c.t_keyword,
@@ -193,9 +197,25 @@ fn text_pairs() -> List<List<String>> {
 
 /// Every pair of a mark that is no text and its ground, [mark, ground] by token: the accent of the
 /// focus ring, of the current part and chapter and of a state graph's start, on every ground it
-/// stands on. A mark needs the least contrast of a graphic (wcag21, 1.4.11).
+/// stands on; the edge of a control (a button, a field, the menu button) on every ground (UXF-049,
+/// UXF-037, UXF-033); the edge of a code block on the page (UXF-019); the colour of each move of a
+/// state graph and of its broken state on the graph's ground (UXF-046). A mark needs the least
+/// contrast of a graphic (wcag21, 1.4.11).
 fn mark_pairs() -> List<List<String>> {
-    [["accent", "bg"], ["accent", "surface"], ["accent", "raised"]]
+    [
+        ["accent", "bg"],
+        ["accent", "surface"],
+        ["accent", "raised"],
+        ["edge", "bg"],
+        ["edge", "surface"],
+        ["edge", "raised"],
+        ["code_edge", "bg"],
+        ["act_1", "surface"],
+        ["act_2", "surface"],
+        ["act_3", "surface"],
+        ["act_4", "surface"],
+        ["bad", "surface"],
+    ]
 }
 
 /// The pairs of one scheme's tokens below the least contrast `least`, each a finding of the rule

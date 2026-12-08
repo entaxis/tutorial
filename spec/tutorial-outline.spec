@@ -72,6 +72,7 @@ fn tutorial_book() -> Any {
         runtime: tutorial_runtime(),
         graphs: tutorial_graphs(),
         releases: tutorial_releases(),
+        release_files: map(release_files(), |r| r.path),
         texts: tutorial_texts(),
     }
 }

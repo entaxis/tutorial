@@ -1,0 +1,49 @@
+ok   install 1280x800 light pointer: actions 1 of 2, looks 4; what-is-entaxis.html > index.html
+ok   install 1280x800 light keyboard: actions 3 of 6, looks 4; what-is-entaxis.html > index.html
+ok   install 1280x800 dark pointer: actions 1 of 2, looks 4; what-is-entaxis.html > index.html
+ok   install 1280x800 dark keyboard: actions 3 of 6, looks 4; what-is-entaxis.html > index.html
+ok   install 390x844 light pointer: actions 1 of 2, looks 8; what-is-entaxis.html > index.html
+ok   install 390x844 light keyboard: actions 3 of 6, looks 8; what-is-entaxis.html > index.html
+ok   install 390x844 dark pointer: actions 1 of 2, looks 8; what-is-entaxis.html > index.html
+ok   install 390x844 dark keyboard: actions 3 of 6, looks 8; what-is-entaxis.html > index.html
+ok   last-and-back 1280x800 light pointer: actions 2 of 4, looks 3; index.html > what-changed.html > index.html
+ok   last-and-back 1280x800 light keyboard: actions 28 of 50, looks 0; index.html > what-changed.html > index.html
+ok   last-and-back 1280x800 dark pointer: actions 2 of 4, looks 3; index.html > what-changed.html > index.html
+ok   last-and-back 1280x800 dark keyboard: actions 28 of 50, looks 0; index.html > what-changed.html > index.html
+ok   last-and-back 390x844 light pointer: actions 3 of 4, looks 1; index.html > what-changed.html > index.html
+ok   last-and-back 390x844 light keyboard: actions 26 of 50, looks 0; index.html > what-changed.html > index.html
+ok   last-and-back 390x844 dark pointer: actions 3 of 4, looks 1; index.html > what-changed.html > index.html
+ok   last-and-back 390x844 dark keyboard: actions 26 of 50, looks 0; index.html > what-changed.html > index.html
+ok   next-chapter 1280x800 light pointer: actions 1 of 1, looks 8; a-first-system.html > contracts-and-parts.html
+ok   next-chapter 1280x800 light keyboard: actions 49 of 60, looks 0; a-first-system.html > contracts-and-parts.html
+ok   next-chapter 1280x800 dark pointer: actions 1 of 1, looks 8; a-first-system.html > contracts-and-parts.html
+ok   next-chapter 1280x800 dark keyboard: actions 49 of 60, looks 0; a-first-system.html > contracts-and-parts.html
+ok   next-chapter 390x844 light pointer: actions 1 of 1, looks 11; a-first-system.html > contracts-and-parts.html
+ok   next-chapter 390x844 light keyboard: actions 28 of 60, looks 0; a-first-system.html > contracts-and-parts.html
+ok   next-chapter 390x844 dark pointer: actions 1 of 1, looks 11; a-first-system.html > contracts-and-parts.html
+ok   next-chapter 390x844 dark keyboard: actions 28 of 60, looks 0; a-first-system.html > contracts-and-parts.html
+ok   scenario 1280x800 light pointer: actions 1 of 3, looks 0; index.html > scenarios-and-tests.html
+ok   scenario 1280x800 light keyboard: actions 6 of 40, looks 0; index.html > scenarios-and-tests.html
+ok   scenario 1280x800 dark pointer: actions 1 of 3, looks 0; index.html > scenarios-and-tests.html
+ok   scenario 1280x800 dark keyboard: actions 6 of 40, looks 0; index.html > scenarios-and-tests.html
+ok   scenario 390x844 light pointer: actions 2 of 3, looks 0; index.html > scenarios-and-tests.html
+ok   scenario 390x844 light keyboard: actions 15 of 40, looks 0; index.html > scenarios-and-tests.html
+ok   scenario 390x844 dark pointer: actions 2 of 3, looks 0; index.html > scenarios-and-tests.html
+ok   scenario 390x844 dark keyboard: actions 15 of 40, looks 0; index.html > scenarios-and-tests.html
+ok   search 1280x800 light pointer: actions 14 of 14, looks 0; a-first-system.html > scenarios-and-tests.html
+ok   search 1280x800 light keyboard: actions 21 of 30, looks 0; a-first-system.html > scenarios-and-tests.html
+ok   search 1280x800 dark pointer: actions 14 of 14, looks 0; a-first-system.html > scenarios-and-tests.html
+ok   search 1280x800 dark keyboard: actions 21 of 30, looks 0; a-first-system.html > scenarios-and-tests.html
+ok   search 390x844 light pointer: actions 14 of 14, looks 0; a-first-system.html > scenarios-and-tests.html
+ok   search 390x844 light keyboard: actions 17 of 30, looks 0; a-first-system.html > scenarios-and-tests.html
+ok   search 390x844 dark pointer: actions 14 of 14, looks 0; a-first-system.html > scenarios-and-tests.html
+ok   search 390x844 dark keyboard: actions 17 of 30, looks 0; a-first-system.html > scenarios-and-tests.html
+ok   state-space 1280x800 light pointer: actions 2 of 3, looks 0; index.html > scenarios-and-tests.html > the-state-space.html
+ok   state-space 1280x800 light keyboard: actions 21 of 40, looks 0; index.html > scenarios-and-tests.html > the-state-space.html
+ok   state-space 1280x800 dark pointer: actions 2 of 3, looks 0; index.html > scenarios-and-tests.html > the-state-space.html
+ok   state-space 1280x800 dark keyboard: actions 21 of 40, looks 0; index.html > scenarios-and-tests.html > the-state-space.html
+ok   state-space 390x844 light pointer: actions 2 of 3, looks 0; index.html > the-state-space.html
+ok   state-space 390x844 light keyboard: actions 16 of 40, looks 0; index.html > the-state-space.html
+ok   state-space 390x844 dark pointer: actions 2 of 3, looks 0; index.html > the-state-space.html
+ok   state-space 390x844 dark keyboard: actions 16 of 40, looks 0; index.html > the-state-space.html
+{"tasks":6,"runs":48,"completed":48,"not_completed":0,"actions_max":49,"looks_max":11,"hidden_focus":0}

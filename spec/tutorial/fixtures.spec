@@ -112,6 +112,8 @@ fn breaking_fields(name: String) -> Any {
                 ),
             ],
         }
+    } else if name == "unlisted-release" {
+        {release_files: map(tutorial_releases(), |r| r.version + ".json") + ["v9.9.9.json"]}
     } else if name == "low-contrast" {
         {theme: put(theme(), "light", put(theme().light, "muted", [170, 178, 184]))}
     } else if name == "pale-accent" {

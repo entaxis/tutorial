@@ -226,25 +226,28 @@ component PageToc(page: Any, nav: Any) {
     </If>
 }
 
-/// The list of chapters, part by part.
+/// The list of chapters, part by part; under the chapter the reader is in, its sections (UXF-047).
 component Contents(nav: Any, page: Any) {
     <nav class="contents" aria-label={nav.labels.contents}>
-        <Each of={nav.parts} as="p"><ContentsPart p={p} current={page.id}/></Each>
+        <Each of={nav.parts} as="p"><ContentsPart p={p} current={page.id} toc={default(page.toc, [])}/></Each>
     </nav>
 }
 
 /// A part in the list of chapters.
-component ContentsPart(p: Any, current: String) {
+component ContentsPart(p: Any, current: String, toc: List<Any>) {
     <div class="part">
         <p class="part-title"><span class="part-no">{p.number}</span><span>{p.title}</span></p>
-        <ol><Each of={p.chapters} as="c"><ContentsItem c={c} current={current}/></Each></ol>
+        <ol><Each of={p.chapters} as="c"><ContentsItem c={c} current={current} toc={toc}/></Each></ol>
     </div>
 }
 
-/// A chapter in the list of chapters, marked when it is the page.
-component ContentsItem(c: Any, current: String) {
+/// A chapter in the list of chapters, marked when it is the page; the page's sections of level two
+/// under it, so they are one click away from anywhere in the chapter (UXF-047). nav.js marks the
+/// one in view (UXF-026).
+component ContentsItem(c: Any, current: String, toc: List<Any>) {
     let here = if c.id == current { "page" } else { null };
-    <li><a href={c.href} aria-current={let.here}><span class="no">{c.number}</span><span>{c.title}</span></a></li>
+    let sections = if c.id == current { filter(toc, |t| t.level <= 2) } else { [] };
+    <li><a href={c.href} aria-current={let.here}><span class="no">{c.number}</span><span>{c.title}</span></a><If test={len(let.sections) > 0}><ol class="contents-sections"><Each of={let.sections} as="t"><li><a href={`#${t.id}`}>{t.text}</a></li></Each></ol></If></li>
 }
 
 /// The chapters before and after this one.
@@ -345,12 +348,14 @@ component Quote(b: Any, labels: Any) {
     </aside>
 }
 
-/// A table with its header row.
+/// A table with its header row; each cell carries the name of its column, which the style sheet
+/// shows above the cell on a phone, where a row stands as its cells (UXF-018).
 component Table(b: Any) {
+    let rows = map(b.rows, |row| map(range(len(row)), |i| {runs: row[i], label: if i < len(b.head) { plain_text(b.head[i]) } else { "" }}));
     <div class="table-wrap" tabindex="0">
         <table>
             <thead><tr><Each of={b.head} as="c"><th scope="col"><Runs rs={c}/></th></Each></tr></thead>
-            <tbody><Each of={b.rows} as="row"><tr><Each of={row} as="c"><td><Runs rs={c}/></td></Each></tr></Each></tbody>
+            <tbody><Each of={let.rows} as="row"><tr><Each of={row} as="c"><td data-label={c.label}><Runs rs={c.runs}/></td></Each></tr></Each></tbody>
         </table>
     </div>
 }

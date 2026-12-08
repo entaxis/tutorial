@@ -27,6 +27,9 @@ a:focus-visible, summary:focus-visible {
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* UXF-055: every button and field draws the site's ring, never the browser's 1 px one, which
+   vanishes into a filled button */
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .skip { position: absolute; left: -999rem; top: .75rem; z-index: 30; }
 .skip:focus {
   left: 1rem;
@@ -141,6 +144,15 @@ a:focus-visible, summary:focus-visible {
   background: linear-gradient(90deg, var(--accent-soft), transparent 85%);
 }
 .contents .no { min-width: 1.3em; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; }
+/* UXF-047: the sections of the chapter the reader is in, under it in the list of chapters; nav.js
+   marks the one in view here, in "On this page" and in its disclosure (UXF-026) */
+.contents .contents-sections { margin: .1rem 0 .45rem 2.05rem; }
+.contents .contents-sections a { display: block; padding: .22rem .75rem; font-size: .875rem; line-height: 1.4; }
+.contents .contents-sections a[aria-current], .toc a[aria-current], .page-toc a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
 
 .toc-title {
   margin: 0 0 .8rem;
@@ -202,7 +214,7 @@ a:focus-visible, summary:focus-visible {
   transition: opacity .15s;
 }
 .prose h2 .anchor { top: 1.6rem; }
-.prose h2:hover .anchor, .prose h3:hover .anchor, .prose h4:hover .anchor { opacity: 1; }
+.prose h2:hover .anchor, .prose h3:hover .anchor, .prose h4:hover .anchor, .anchor:focus-visible { opacity: 1; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.2rem; }
 .prose ul, .prose ol { padding-left: 1.35rem; }
 .prose li { margin: .38rem 0; padding-left: .2rem; }
@@ -213,7 +225,7 @@ a:focus-visible, summary:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
-  text-decoration-color: color-mix(in srgb, var(--accent-text) 38%, transparent);
+  text-decoration-color: var(--accent);
   transition: text-decoration-color .15s;
 }
 .prose a:hover { text-decoration-color: currentColor; }
@@ -238,8 +250,8 @@ code.chip, .chip-words > span { display: inline-block; max-width: 100%; overflow
   border-radius: var(--radius);
   background: var(--code-bg);
   color: var(--code-ink);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--code-ink) 8%, transparent) inset,
-    0 22px 40px -28px rgb(0 0 0 / .55);
+  border: 1px solid var(--code-edge);
+  box-shadow: 0 22px 40px -28px rgb(0 0 0 / .55);
 }
 .code-bar {
   display: flex;
@@ -401,7 +413,8 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
   display: inline-flex;
   align-items: center;
   padding: .8rem 1.35rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--edge);
+  font-family: inherit;
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
@@ -518,7 +531,7 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
   min-height: 1.75rem;
   margin: .25rem .5rem .25rem 0;
   padding: 0 .85rem;
-  border: 1px solid color-mix(in srgb, var(--code-ink) 30%, transparent);
+  border: 1px solid var(--code-muted);
   border-radius: 999px;
   background: transparent;
   color: var(--code-ink);
@@ -601,7 +614,7 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
   gap: .45rem;
   height: 2.75rem;
   padding: 0 1rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--edge);
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
@@ -616,7 +629,7 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
 .page-toc {
   display: none;
   margin: 0 0 2.4rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--edge);
   border-radius: 12px;
   background: var(--surface);
 }

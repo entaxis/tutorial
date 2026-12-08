@@ -105,6 +105,7 @@ fn tutorial_labels() -> Any {
             one: "section matches",
             many: "sections match",
             first: "showing the first",
+            some: "No section holds every word; these hold the most of them",
         },
     }
 }

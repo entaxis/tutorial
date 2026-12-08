@@ -1,0 +1,1921 @@
+affected: 3 package(s) ran, 54 kept their rows (0 of them from another build); load 5971 ms, tests 21208 ms
+coverage: ok   agentic/Agent / goal-met-within-budget
+369 system(s) with behaviour to cover, mean share 0.842917 (operations called, refusals met, mode values held; format § 13.2)
+ok   agentic/Agent / budget-exhausted-refused
+ok   agentic/Agent / unknown-tool-refused
+ok   agentic/Agent / step-limit-refused
+ok   agentic/Agent / assignment-needs-goal-and-budget
+ok   agentic/Benchmark / hundred-tasks
+ok   agentic/Benchmark / baseline
+ok   agentic/Benchmark / medium-meets-floor
+ok   agentic/Benchmark / small-is-cheap-and-fails
+ok   agentic/Benchmark / large-passes-and-costs
+ok   agentic/ComputeTool / malformed-call-refused
+ok   agentic/Evaluation / suite-above-floor
+ok   agentic/Evaluation / grading-guards
+ok   agentic/Evaluation / stream-of-tasks
+ok   agentic/LookupTool / oversized-result-refused
+ok   agentic/Model / completion-is-charged
+ok   agentic/Model / over-context-refused
+ok   agentic/Model / small-model-is-cheap-and-weak
+ok   agentic/Model / large-model-is-strong-and-dear
+ok   agentic/Supervisor / delegates-and-aggregates
+ok   agentic/Supervisor / failed-worker-escalates
+ok   agentic/Supervisor / delegation-guards
+ok   agentic/Supervisor / shared-model-reaches-workers
+ok   agentic/Supervisor / worker-charged-at-model-price
+ok   agentic/TaskQueue / accumulates
+ok   agentic/TaskQueue / drains
+ok   agentic/Tool / call-is-counted
+ok   agentic/WorkPool / pool-size-bounds-delegation
+ok   agentic/WorkPool / drain-backlog
+ok   agentic/WorkPool / mid-sized-pair
+ok   agentic/WorkPool / cheap-author-sharp-reviewer
+ok   agentic/WorkPool / cheap-pair-misses-floor
+ok   agentic/WorkPool / too-few-workers-miss-deadline
+ok   agentic/WorkPool / cheapest-pool-found
+ok   api/AsyncApiDocument / render
+ok   api/AsyncApiDocument / order-events-3-0
+ok   api/AsyncApiDocument / order-events-2-6
+ok   api/AsyncApiDocument / a-channel-receives-its-commands
+ok   api/AsyncApiDocument / no-messages
+ok   api/JsonSchemaDocument / render
+ok   api/JsonSchemaDocument / order-2020-12
+ok   api/JsonSchemaDocument / order-draft-07
+ok   api/JsonSchemaDocument / refused-before-render
+ok   api/OpenApiDocument / render
+ok   api/OpenApiDocument / order-3-1
+ok   api/OpenApiDocument / secured
+ok   api/OpenApiDocument / key-in-query
+ok   api/OpenApiDocument / order-3-0
+ok   api/OpenApiDocument / nothing-to-describe
+ok   api/SchemaRegistry / types-state-inputs-events
+ok   api/SchemaRegistry / nested-containers-and-nullable-style
+ok   bidi/CommandCall / called-and-answered
+ok   bidi/CommandCallOverHttp / called-and-answered
+ok   bidi/CommandCallOverHttp / broken-call-fails
+ok   bidi/CommandCallOverWebSocket / called-and-answered
+ok   bidi/RequestReply / asked-and-answered
+ok   bidi/RequestReplyOverHttp / asked-and-answered
+ok   bidi/RequestReplyOverHttp / broken-exchange-fails
+ok   bidi/StreamingRequest / stream-then-final
+ok   bidi/StreamingRequest / no-event-after-final
+ok   bidi/StreamingRequest / cancel-confirmed
+ok   bidi/StreamingRequest / cancel-crosses-final
+ok   bidi/StreamingRequest / break-ends-both
+ok   bidi/StreamingRequest / two-sessions
+ok   bidi/StreamingRequestOverEventStream / stream-then-final
+ok   bidi/StreamingRequestOverEventStream / no-event-after-final
+ok   bidi/StreamingRequestOverEventStream / cancel-confirmed
+ok   bidi/StreamingRequestOverEventStream / cancel-crosses-final
+ok   bidi/StreamingRequestOverEventStream / break-ends-both
+ok   bidi/StreamingRequestOverEventStream / a-stream-per-session
+ok   bidi/StreamingRequestOverWebSocket / stream-then-final
+ok   bidi/StreamingRequestOverWebSocket / no-event-after-final
+ok   bidi/StreamingRequestOverWebSocket / cancel-confirmed
+ok   bidi/StreamingRequestOverWebSocket / cancel-crosses-final
+ok   bidi/StreamingRequestOverWebSocket / break-ends-both
+ok   bidi/StreamingRequestOverWebSocket / one-connection-one-order
+ok   boundary-http/Exchange / ends
+ok   boundary-http/Exchange / redirect-answered
+ok   boundary-http/Exchange / refused-connection
+ok   boundary-http/Exchange / status-out-of-range
+ok   boundary-http/ImagePush / ends
+ok   boundary-http/ImagePush / pushed-then-refused
+ok   boundary-http/ImageWrite / ends
+ok   boundary-http/ImageWrite / written-then-failed
+ok   boundary-http/Listener / ends
+ok   boundary-http/Listener / serves-one
+ok   boundary-http/Listener / undeclared-address
+ok   boundary-http/Listener / stopped
+ok   boundary-http/Listener / bytes-answered
+ok   boundary-http/MailOut / ends
+ok   boundary-http/MailOut / sent-then-refused
+ok   boundary-http/WebSocket / ends
+ok   boundary-http/WebSocket / echo
+ok   boundary-http/WebSocket / served-and-closed
+ok   boundary/ByteStream / ends
+ok   boundary/ByteStream / connect-send-receive-close
+ok   boundary/ByteStream / refused-and-reset
+ok   boundary/ByteStream / listen-and-accept
+ok   boundary/Clock / ends
+ok   boundary/Clock / after-2025
+ok   boundary/Datagrams / ends
+ok   boundary/Datagrams / send-and-receive
+ok   boundary/Entropy / ends
+ok   boundary/Entropy / two-octets
+ok   boundary/Files / ends
+ok   boundary/Files / read-after-write
+ok   boundary/Files / octets-read-after-write
+ok   boundary/Files / missing
+ok   boundary/Files / bytes-read
+ok   boundary/Files / stale-read-refused
+ok   boundary/Files / outside-refused
+ok   boundary/Files / list-stat-delete
+ok   boundary/Files / stale-list-refused
+ok   boundary/Files / watch-sees-a-write
+ok   boundary/Files / watch-change-misreported-refused
+ok   boundary/Files / search-by-content
+ok   boundary/Files / read-only-tree
+ok   boundary/Keychain / ends
+ok   boundary/Keychain / stored-read-deleted
+ok   boundary/Process / ends
+ok   boundary/Process / prints
+ok   boundary/Process / reads-stdin
+ok   boundary/Process / exit-status
+ok   boundary/Process / adds-env
+ok   boundary/Process / cannot-start
+ok   boundary/Process / no-argv
+ok   boundary/Process / undeclared-program
+ok   boundary/Process / runs-several
+ok   boundary/Process / several-with-an-undeclared-program
+ok   boundary/Process / unset
+ok   boundary/Process / set-and-stable
+ok   boundary/Process / changed-refused
+ok   boundary/Process / none
+ok   boundary/Process / input-read-once
+ok   boundary/Process / spawn-ready-kill
+ok   boundary/Process / spawn-exits-early
+ok   boundary/Process / spawn-undeclared
+ok   boundary/Process / built-for
+ok   boundary/Program / ends
+ok   boundary/Random / ends
+ok   boundary/Random / drawn
+ok   boundary/Streams / ends
+ok   boundary/Streams / writes
+ok   comms/MeshLayer / default-deny
+ok   computer-science/AccessGuard / fail-safe-default
+ok   computer-science/AdjacencyList / crossover-at-one-in-sixty-four
+ok   computer-science/AdjacencyList / star-neighbours
+ok   computer-science/AdjacencyList / sparse-is-small
+ok   computer-science/AdjacencyMatrix / dense-is-small
+ok   computer-science/ArrayList / costs-at-a-million
+ok   computer-science/BPlusTree / million-keys-order-100
+ok   computer-science/BPlusTree / range-of-a-thousand
+ok   computer-science/BTree / million-keys-order-100
+ok   computer-science/BalancedSearchTree / red-black-million
+ok   computer-science/BalancedSearchTree / avl-million
+ok   computer-science/BinaryHeap / descending-inserts
+ok   computer-science/BloomFilter / ten-bits-seven-hashes
+ok   computer-science/BloomFilter / members-test-positive
+ok   computer-science/BloomFilter / counters-delete-safely
+ok   computer-science/Cache / cyclic-scan-one-longer-never-hits
+ok   computer-science/Cache / evicts-on-full
+ok   computer-science/Cache / conflict-miss-with-room
+ok   computer-science/CommittedReader / in-order-once
+ok   computer-science/CommittedReader / crash-rereads-uncommitted
+ok   computer-science/DescriptionLength / regular-and-irregular
+ok   computer-science/Directory / answers-the-last-location
+ok   computer-science/DisjointSets / merges
+ok   computer-science/FifoQueue / accumulates
+ok   computer-science/FifoQueue / drains
+ok   computer-science/FiniteAutomaton / even-ones
+ok   computer-science/GraphRepresentation / crossover-at-one-in-sixty-four
+ok   computer-science/GraphRepresentation / star-neighbours
+ok   computer-science/HashTable / half-full
+ok   computer-science/LinkedList / costs-at-a-million
+ok   computer-science/Log / offsets-survive-retention
+ok   computer-science/LruCache / evicts-on-full
+ok   computer-science/LsmTree / million-entries
+ok   computer-science/Map / put-replace-delete
+ok   computer-science/MapChoice / point-mostly
+ok   computer-science/MapChoice / one-scan-in-a-million
+ok   computer-science/MapChoice / short-scans
+ok   computer-science/MapChoice / sweep-points
+ok   computer-science/MapChoice / sweep-scans
+ok   computer-science/MessageChannel / loses-and-reorders
+ok   computer-science/MessageChannel / dolev-yao
+ok   computer-science/NumberFormat / a-third-in-bfloat16
+ok   computer-science/NumberFormat / half-precision
+ok   computer-science/OrderedMap / in-key-order
+ok   computer-science/ParallelProcesses / handshake
+ok   computer-science/PartitionedLog / keys-stay-in-their-partition
+ok   computer-science/PartitionedLog / repartition-splits-a-key
+ok   computer-science/PetriNet / one-at-a-time
+ok   computer-science/PriorityQueue / least-first
+ok   computer-science/Recurrence / spring-forward
+ok   computer-science/Recurrence / fall-back
+ok   computer-science/Recurrence / missed-slots
+ok   computer-science/RingBuffer / wraps-around
+ok   computer-science/Roofline / memory-bound
+ok   computer-science/Roofline / compute-bound
+ok   computer-science/SatInstance / satisfiable
+ok   computer-science/SatInstance / unsatisfiable
+ok   computer-science/SearchTree / ascending-keys-make-a-path
+ok   computer-science/SearchTree / middle-first-is-complete
+ok   computer-science/Sequence / positions
+ok   computer-science/SkipList / sixty-four-thousand
+ok   computer-science/Stack / last-in-first-out
+ok   computer-science/TestSuite / one-failure-is-red
+ok   computer-science/TestSuite / all-skipped-is-not-green
+ok   computer-science/TransactionSchedule / a-write-waits-for-a-reader
+ok   computer-science/Trie / independent-of-n
+ok   computer-science/TuringMachine / two-state-busy-beaver
+ok   computer-science/TypedProgram / well-typed-or-refused
+ok   computer-science/UnionFindForest / rank-keeps-paths-short
+ok   computer-science/UnionFindForest / compression-flattens-a-chain
+ok   consensus/Client / one-command-at-a-time
+ok   consensus/Clock / ticks-are-counted
+ok   consensus/Cluster3 / quiet-cluster
+ok   consensus/Cluster3 / timeouts-by-the-clock
+ok   consensus/Cluster3 / election-then-replication
+ok   consensus/Cluster3 / contested-election-has-one-leader
+ok   consensus/Cluster3 / leader-with-two-entries-repairs-a-lagging-follower
+ok   consensus/Cluster3 / stale-suffix-of-an-old-leader-is-replaced
+ok   consensus/Cluster3 / crashed-leader-and-the-next-one-keep-what-was-committed
+ok   consensus/Cluster3 / leader-lost-and-replaced
+ok   consensus/Cluster3 / lost-and-reordered-messages-keep-the-logs-safe
+ok   consensus/Network / nothing-is-promised
+ok   consensus/Server / election-of-a-leader
+ok   consensus/Server / candidate-needs-every-vote-with-quorum-3
+ok   consensus/Server / candidate-times-out-into-next-term
+ok   consensus/Server / stale-term-refused
+ok   consensus/Server / stale-replies-refused-at-the-leader
+ok   consensus/Server / log-replication-and-commit
+ok   consensus/Server / lagging-follower-is-backed-off
+ok   consensus/Server / entry-of-an-older-term-is-not-committed-by-counting
+ok   consensus/Server / follower-appends-and-commits
+ok   consensus/Server / conflicting-suffix-is-deleted-then-entries-appended
+ok   consensus/Server / conflict-in-the-middle-of-the-new-entries
+ok   consensus/Server / repeated-entries-do-not-truncate-the-log
+ok   consensus/Server / vote-not-granted-twice-in-a-term
+ok   consensus/Server / vote-denied-to-a-candidate-with-a-shorter-log
+ok   consensus/Server / leader-steps-down-on-a-newer-term
+ok   consensus/Server / leader-steps-down-on-a-vote-request
+ok   consensus/Server / candidate-yields-to-a-leader-of-its-term
+ok   consensus/Server / heartbeat-keeps-a-follower-quiet
+ok   consensus/Server / restart-keeps-the-persistent-state
+ok   construction/Activity / waits-for-predecessors
+ok   construction/Beam / within-rating
+ok   construction/Beam / strength-governs-s235
+       outside the model: construction/Beam  at t=-0.0: let.stress <= params.capacity
+ok   construction/Beam / deflection-governs-long-span
+ok   construction/Beam / asce7-dead-dominates
+ok   construction/Beam / office-7m
+       outside the model: construction/Beam  at t=-0.0: let.stress <= params.capacity
+ok   construction/Beam / long-span-8m
+       outside the model: construction/Beam  at t=-0.0: let.stress <= params.capacity
+ok   construction/Column / within-rating
+ok   construction/Column / intermediate-johnson
+ok   construction/Column / meets-at-transition
+ok   construction/Column / mild-steel-transition
+ok   construction/ConcreteLot / conforming-lot
+ok   construction/ConcreteLot / low-average
+ok   construction/ConcreteLot / low-single-cleared-by-cores
+ok   construction/ConcreteLot / required-average-low-spread
+ok   construction/ConcreteLot / required-average-high-spread
+ok   construction/CostAccount / accumulates
+ok   construction/CostAccount / drains
+ok   construction/CostAccount / overrun-forecast
+ok   construction/CrewPool / accumulates
+ok   construction/CrewPool / drains
+ok   construction/CrewPool / crews-serialize-parallel-work
+ok   construction/DesignReview / margin-burn-down
+ok   construction/InspectionQueue / accumulates
+ok   construction/InspectionQueue / drains
+ok   construction/InspectionQueue / inspection-backlog
+ok   construction/Joist / office-7m
+       outside the model: construction/Joist  at t=-0.0: let.stress <= params.capacity
+ok   construction/Joist / long-span-8m
+       outside the model: construction/Joist  at t=-0.0: let.stress <= params.capacity
+ok   construction/Joist / timber-floor-joist
+ok   construction/Milestone / waits-for-predecessors
+ok   construction/Milestone / handover
+ok   construction/PlateGirder / l-shape
+ok   construction/PlateGirder / crossing-or-clockwise-refused
+ok   construction/PlateGirder / rectangle
+ok   construction/PlateGirder / rectangle-turned
+ok   construction/PlateGirder / i-section
+ok   construction/PlateGirder / closed-forms
+ok   construction/PlateGirder / welded-girder
+ok   construction/SimpleFrame / load-path
+ok   construction/TimeCostProject / normal-schedule
+ok   construction/TimeCostProject / crash-noncritical-buys-nothing
+ok   construction/TimeCostProject / least-slope-first
+ok   construction/TimeCostProject / with-damages
+ok   construction/TimeCostProject / as-planned
+ok   construction/Truss / warren-determinate
+ok   construction/Truss / braced-panel-redundant
+ok   construction/TrussBar / within-rating
+ok   construction/TrussBar / resistance-follows-the-section
+ok   construction/TrussJoint / kirchhoff
+ok   construction/TrussJoint / symmetric-apex
+ok   database/Application / names-its-constraint
+ok   database/Application / counter-names-its-constraint
+ok   database/BufferCache / hot-pages-hit
+ok   database/BufferCache / cyclic-scan-one-page-too-long-never-hits
+ok   database/BufferCache / lru-keeps-the-reused-page
+ok   database/BufferCache / fifo-evicts-the-oldest-even-if-reused
+ok   database/Database / load
+ok   database/Database / steady-load
+ok   database/Database / update-in-place-amplifies-small-writes
+ok   database/Database / tiered-writes-less-reads-more
+ok   database/Database / no-filter-reads-every-run
+ok   database/Database / group-commit-amortizes-the-force
+ok   database/Database / snapshot-aborts-less-than-serializable
+ok   database/Database / commit-reaches-the-log
+ok   database/Database / an-aborted-commit-writes-no-log-record
+ok   database/DurableStore / acknowledged-write-survives-a-crash
+ok   database/DurableStore / group-acknowledges-together
+ok   database/DurableStore / acknowledging-before-the-force-loses-the-write
+ok   database/DurableStore / eager-truncation-loses-the-write
+ok   database/DurableStore / unacknowledged-group-write-may-be-lost
+ok   database/DurableStore / log-is-cut-only-after-the-pages
+ok   database/DurableStore / a-write-while-down-is-refused
+ok   database/QueryEngine / hot-keys-stay-resident
+ok   database/QueryEngine / hot-keys-workload
+ok   database/QueryEngine / cold-cache-pays-the-disk
+ok   database/QueryEngine / planner-reads-the-table
+ok   database/QueryPlanner / point-lookup-uses-the-tree
+ok   database/QueryPlanner / wide-range-scans
+ok   database/QueryPlanner / narrow-range-uses-the-tree
+ok   database/QueryPlanner / hash-cannot-answer-a-range
+ok   database/QueryPlanner / no-index-no-choice
+ok   database/Table / tree-over-a-million-rows
+ok   database/Table / scan-reads-half-the-heap
+ok   database/Table / hash-is-constant
+ok   database/Table / larger-pages-flatten-the-tree
+ok   database/Table / lookups-grow-with-a-loading-table
+ok   database/Table / insert-keeps-the-index
+ok   database/Table / no-index-no-entries
+ok   database/Table / negative-key-is-refused
+ok   database/Transactions / read-committed-reads-the-latest
+ok   database/Transactions / read-committed-loses-an-update
+ok   database/Transactions / snapshot-reads-the-begin
+ok   database/Transactions / snapshot-refuses-the-lost-update
+ok   database/Transactions / snapshot-lets-disjoint-writers-both-validate
+ok   database/Transactions / snapshot-commits-the-write-skew
+ok   database/Transactions / serializable-refuses-the-write-skew
+ok   database/Transactions / one-after-the-other-commits-both
+ok   database/Transactions / a-transaction-cannot-skip-a-step
+ok   design-science/StagedProcess / gate-and-iterate
+ok   distributed/CapacityPool / held-share-expiry-priority
+ok   distributed/CapacityPool / open-ended-hold-busy-for-every-other-source
+ok   distributed/ClockedNodes / send-merges-history
+ok   distributed/CommitGroup / prepare-vote-commit
+ok   distributed/CommitParticipant / prepared-cannot-abort-alone
+ok   distributed/ConsistentHashRing / kirchhoff
+ok   distributed/ConsistentHashRing / starts-empty
+ok   distributed/FencedStorage / paused-holder-is-fenced
+ok   distributed/FixedPartitions / kirchhoff
+ok   distributed/GCounter / concurrent-increments
+ok   distributed/GenerationClock / older-generation-refused
+ok   distributed/GossipDissemination / accumulates
+ok   distributed/GossipDissemination / drains
+ok   distributed/GossipDissemination / push-1000
+ok   distributed/GossipDissemination / push-pull-1000
+ok   distributed/HashModPlacement / kirchhoff
+ok   distributed/HashModPlacement / starts-empty
+ok   distributed/HeartbeatDetector / crash-detected
+ok   distributed/HeartbeatDetector / late-heartbeat-false-suspicion
+ok   distributed/HighWaterFollower / in-order-once
+ok   distributed/HighWaterFollower / reads-up-to-the-mark
+ok   distributed/HybridClock / follows-the-fast-clock
+ok   distributed/IdempotentReceiver / retry-answered-from-saved
+ok   distributed/KeyPlacement / starts-empty
+ok   distributed/KeyedLease / reserve-release-lapse
+ok   distributed/LWWRegister / concurrent-writes-one-survives
+ok   distributed/LamportClock / send-merges-history
+ok   distributed/LamportClock / orders-concurrent-writes
+ok   distributed/LamportClock / message-orders
+ok   distributed/LeaderFollowers / read-survives-failover
+ok   distributed/LeaderFollowers / no-majority-no-failover
+ok   distributed/Lease / renew-then-expire
+ok   distributed/Lease / release-hands-over
+ok   distributed/LeasedWriter / grant-and-fence
+ok   distributed/ORSet / add-wins
+ok   distributed/ORSet / observed-remove
+ok   distributed/PNCounter / concurrent-increments
+ok   distributed/PNCounter / increment-and-decrement
+ok   distributed/PartialQuorumStore / stale-then-anti-entropy
+ok   distributed/PartialQuorumStore / read-repair
+ok   distributed/PartialQuorumStore / no-read-repair
+ok   distributed/PartialQuorumStore / sizing
+ok   distributed/PipelinedClient / retry-once
+ok   distributed/QuorumStore / anti-entropy-exchanges
+ok   distributed/QuorumStore / quorums-intersect
+ok   distributed/ReplicatedLogGroup / detect-then-failover
+ok   distributed/ReplicatedRegister / anti-entropy-exchanges
+ok   distributed/RequestPipeline / accumulates
+ok   distributed/RequestPipeline / drains
+ok   distributed/RequestPipeline / server-bound
+ok   distributed/SegmentedLog / clean-below-low-water
+ok   distributed/SingleSocketChannel / in-order
+ok   distributed/TwoPhaseCommit / blocked-after-yes
+ok   distributed/TwoPhaseCommit / one-no-aborts-all
+ok   distributed/VersionVector / finds-concurrent-writes
+ok   distributed/VersionVector / message-orders
+ok   distributed/VersionedStore / siblings
+ok   economics/Budget / no-overdraw
+ok   economics/DelayCost / wsjf-beats-arrival-order
+ok   economics/Labour / owed-for-time
+ok   economics/Market / clears-on-the-curve
+ok   economics/Valuation / level-stream
+ok   economics/Valuation / discrete-factors
+ok   geometry/EarthRoute / jfk-to-lhr
+ok   geometry/EarthRoute / quarter-meridian
+ok   geometry/GreatCircle / quarter-and-half
+ok   geometry/PlaneGraph / k4
+ok   geometry/PlaneGraph / k5-is-not-planar
+ok   geometry/PlaneGraph / two-components
+ok   geometry/Polygon / l-shape
+ok   geometry/Polygon / crossing-or-clockwise-refused
+ok   geometry/Section / l-shape
+ok   geometry/Section / crossing-or-clockwise-refused
+ok   geometry/Section / rectangle
+ok   geometry/Section / rectangle-turned
+ok   geometry/Section / i-section
+ok   geometry/Section / closed-forms
+ok   geometry/Transform / quarter-turns
+ok   geometry/Triangulation / k4
+ok   geometry/Triangulation / k5-is-not-planar
+ok   geometry/Triangulation / two-components
+ok   geometry/Triangulation / grow-a-mesh
+ok   geometry/Vector / two-three-six
+ok   governance/Change / refused-without-approval
+ok   governance/Change / refused-for-a-role-that-is-not-accountable
+ok   governance/Change / refused-without-rollback-plan
+ok   governance/Change / approved-and-rolled-back
+ok   governance/Change / public-only-when-it-names-public-systems
+ok   governance/Change / published-when-it-names-public-systems
+ok   governance/Incident / sev1-escalates-when-unacknowledged
+ok   governance/Incident / sev3-waits-longer
+ok   governance/Incident / no-escalation-once-acknowledged
+ok   governance/Incident / resolve-refused-without-evidence
+ok   governance/Incident / review-refused-without-timeline
+ok   governance/Incident / out-of-order-refused
+ok   governance/Incident / happy-path
+ok   governance/OnCallRotation / climbs-the-ladder
+ok   governance/OnCallRotation / an-alert-pages-the-first-rung
+ok   governance/Postmortem / claims-need-evidence
+ok   governance/Runbook / steps-need-preconditions-and-evidence
+ok   governance/Runbook / full-procedure
+ok   governance/ServiceOperations / unacknowledged-incident-reaches-the-manager
+ok   governance/ServiceOperations / first-responder-owns-a-fresh-incident
+ok   governance/ServiceOperations / approver-role-is-held-by-the-team
+ok   helm/Chart / render
+ok   helm/Chart / values-carry-the-system
+ok   helm/Release / upgrade-fails-then-rollback
+ok   helm/Release / install-once
+ok   http/Http1Receiver / framing-rules
+ok   http/HttpCache / fresh-then-validated
+ok   http/OriginServer / conditional-get
+ok   http/OriginServer / lost-update-prevented
+ok   http/OriginServer / ranges
+ok   http/OriginServer / negotiation
+ok   http/OriginServer / delete-then-gone
+ok   http/OriginServer / post-is-not-idempotent
+ok   http/RateLimitedApi / rfc6585-example
+ok   http/RedirectFollower / see-other-after-post
+ok   http/RedirectFollower / temporary-keeps-post
+ok   http/RedirectFollower / loop-refused
+ok   http/RetryingClient / put-retried
+ok   http/RetryingClient / post-not-retried
+ok   information/Sampler / half-step
+ok   k8s/ApiServer / apply-is-idempotent
+ok   k8s/Deployment / surge-one-unavailable-zero
+ok   k8s/Deployment / deadline-fails-then-rollback
+ok   k8s/Deployment / paused-rollout-waits
+ok   k8s/ManifestSet / render
+ok   k8s/ManifestSet / probes-config-and-names
+ok   k8s/ManifestSet / no-probe-without-liveness
+ok   k8s/ManifestSet / image-reference-with-tag
+ok   k8s/ManifestSet / routed
+ok   k8s/ReconcileLoop / converges
+ok   k8s/ReconcileLoop / scales-up
+ok   k8s/ReplicaController / integral-action
+ok   k8s/ReplicaController / saturated-no-windup
+ok   library-search/LibrarySearched / check-outs-lend-copies
+ok   library-search/LibrarySearched / a-fourth-check-out-is-refused
+ok   library-search/LibrarySearched / a-returned-copy-goes-out-again
+ok   library-search/TwoProcessesSearched / a-fourth-check-out-is-refused
+ok   library-web/DeskApart / a-card-is-needed
+ok   library-web/DeskApart / nothing-free
+ok   library-web/DeskApart / a-book-comes-back
+ok   library-web/DeskWeb / a-card-is-needed
+ok   library-web/DeskWeb / nothing-free
+ok   library-web/DeskWeb / a-book-comes-back
+ok   library-web/LibraryApart / a-fourth-check-out-is-refused
+ok   library-web/LibraryFront / the-back-refuses-the-fourth
+ok   library-web/LibraryFront / the-back-is-down
+ok   library-web/LibraryTwoProcesses / a-fourth-check-out-is-refused
+ok   library-web/LibraryWeb / check-outs-lend-copies
+ok   library-web/LibraryWeb / a-fourth-check-out-is-refused
+ok   library-web/LibraryWeb / a-returned-copy-goes-out-again
+ok   library/Branch / one-copy-stays
+ok   library/Branch / empty-shelves
+ok   library/Branch / north-runs-out
+ok   library/Branch / a-copy-comes-back-south
+ok   library/Desk / a-card-is-needed
+ok   library/Desk / nothing-free
+ok   library/Desk / a-book-comes-back
+ok   library/Library / check-outs-lend-copies
+ok   library/Library / a-fourth-check-out-is-refused
+ok   library/Library / a-returned-copy-goes-out-again
+ok   library/LibraryInBrowser / check-outs-lend-copies
+ok   library/LibraryInBrowser / a-fourth-check-out-is-refused
+ok   library/LibraryInBrowser / a-returned-copy-goes-out-again
+ok   library/Shelf / lend-them-all
+ok   library/Shelf / a-copy-comes-back
+ok   library/Shelf / nothing-to-give-back
+ok   library/ShelfService / lend-them-all
+ok   library/ShelfService / a-copy-comes-back
+ok   library/ShelfService / nothing-to-give-back
+ok   linguistics/Corpus / two-sentences
+ok   linguistics/Corpus / exponent-recovered
+ok   linguistics/Utterance / cats-sleep
+ok   market/CashAccount / every-change-is-a-transaction
+ok   market/CashAccount / overdraft-refused
+ok   market/CashAccount / trading-income-is-posted
+ok   market/Inventory / accumulates
+ok   market/Inventory / drains-without-supply
+ok   market/Inventory / balanced-flows-hold
+ok   market/PricingPolicy / scarcity-raises-price
+ok   market/PricingPolicy / surplus-lowers-price
+ok   market/Shop / steady-demand-is-met
+ok   market/Shop / spike-short-lead
+ok   market/Shop / spike-long-lead
+ok   market/Shop / spike-trading-month
+ok   market/Shop / spike-surge-refused-when-not-positive
+ok   market/Supplier / order-arrives-after-lead-time
+ok   market/Supplier / negative-order-refused
+ok   market/Supplier / rate-orders-reach-steady-supply
+ok   math/AndOrTree / grow-a-tree
+ok   math/AndOrTree / fault-tree
+ok   math/AndOrTree / goal-tree
+ok   math/Bisimulation / a-loop-and-its-unrolling
+ok   math/Bisimulation / same-traces-not-bisimilar
+ok   math/BoundedAdversary / the-ball-is-the-budget
+ok   math/Category / three-objects
+ok   math/Category / a-monoid-is-a-one-object-category
+ok   math/DAG / diamond-with-a-tail
+ok   math/DAG / triangle-with-a-spur
+ok   math/DirectedGraph / diamond-with-a-tail
+ok   math/DirectedGraph / triangle-with-a-spur
+ok   math/Functor / collapse-to-a-monoid
+ok   math/Lattice / subsets-under-union
+ok   math/Lattice / vector-clocks
+ok   math/Lattice / grows-by-chains
+ok   math/Network / star
+ok   math/Network / path-of-three
+ok   math/Network / random-graph
+ok   math/SierpinskiSpace / opens-and-closures
+ok   math/Tree / grow-a-tree
+ok   math/WeightedGraph / diamond-with-a-tail
+ok   math/WeightedGraph / triangle-with-a-spur
+ok   math/WeightedGraph / the-detour-is-cheaper
+ok   math/WeightedTransducer / diamond-with-a-tail
+ok   math/WeightedTransducer / triangle-with-a-spur
+ok   math/WeightedTransducer / the-detour-is-cheaper
+ok   math/WeightedTransducer / epsilons-counted-once
+ok   math/WeightedTransducer / determinize-keeps-the-least
+ok   math/WeightedTransducer / lattice-posteriors
+ok   math/WiringDiagram / nesting-is-associative
+ok   math/WiringDiagram / the-one-box-diagram-is-the-unit
+ok   math/WiringDiagram / an-offer-serves-two-requirers
+ok   messaging/AccountProjection / accumulates
+ok   messaging/AccountProjection / drains
+ok   messaging/AccountProjection / credits
+ok   messaging/BrokerNetwork / star-hub-fails
+ok   messaging/BrokerNetwork / ring-survives-one
+ok   messaging/BrokerNetwork / ring-splits-on-two
+ok   messaging/BrokerNetwork / mesh-links
+ok   messaging/BrokerNetwork / mesh-one-hop
+ok   messaging/BrokerNetwork / mesh-two-hops
+ok   messaging/BrokerNetwork / even-ring
+ok   messaging/BrokerNetwork / hub-and-spoke
+ok   messaging/CompetingConsumers / kirchhoff
+ok   messaging/CompetingConsumers / one-key-reordered
+ok   messaging/CompetingConsumers / three-consumers
+ok   messaging/ConsumerGroup / in-order-once
+ok   messaging/ConsumerGroup / crash-repeats-uncommitted-work
+ok   messaging/ConsumerGroup / graceful-rebalance-commits-on-revocation
+ok   messaging/ConsumerGroup / local-dedup-does-not-survive-a-handover
+ok   messaging/ConsumerGroup / shared-dedup-survives
+ok   messaging/ConsumerLag / accumulates
+ok   messaging/ConsumerLag / drains
+ok   messaging/DeadLetterQueue / accumulates
+ok   messaging/DeadLetterQueue / drains
+ok   messaging/DeadLetterQueue / poison-message
+ok   messaging/DemandCredit / accumulates
+ok   messaging/DemandCredit / drains
+ok   messaging/DemandCredit / rule-1-1
+ok   messaging/EffectivelyOnceGroup / crash-repeats-uncommitted-work
+ok   messaging/EffectivelyOnceGroup / local-dedup-does-not-survive-a-handover
+ok   messaging/EffectivelyOnceGroup / shared-dedup-survives
+ok   messaging/ExactlyOnceProjection / crash-does-not-double-count
+ok   messaging/FanIn / kirchhoff
+ok   messaging/FanIn / two-sources
+ok   messaging/KeyedStream / quota-log-credit
+ok   messaging/PartitionedLog / keys-stay-in-their-partition
+ok   messaging/PartitionedLog / repartition-splits-a-key
+ok   messaging/PartitionedLog / hot-key-ceiling
+ok   messaging/PartitionedLog / one-partition
+ok   messaging/PartitionedLog / plan
+ok   messaging/PoisonMessageFlow / poison-is-dead-lettered
+ok   messaging/ProducerQuota / accumulates
+ok   messaging/ProducerQuota / drains
+ok   messaging/ProducerQuota / burst-then-rate
+ok   messaging/Replier / answers-once
+ok   messaging/RequestReplyFlow / round-trip
+ok   messaging/Requestor / correlates
+ok   messaging/Resequencer / accumulates
+ok   messaging/Resequencer / drains
+ok   messaging/Resequencer / restores-order
+ok   messaging/Resequencer / full-of-later-messages
+ok   messaging/RetryingConsumer / poison-fails
+ok   messaging/SequencedProducer / accumulates
+ok   messaging/SequencedProducer / drains
+ok   messaging/Topic / late-subscriber
+ok   messaging/Topic / fan-out-three
+ok   messaging/TopicBus / fan-out-to-every-subscriber
+ok   messaging/WorkQueue / reordered-then-restored
+ok   networks/AimdSharing / aimd-converges
+ok   networks/AimdSharing / aiad-keeps-the-gap
+ok   networks/AimdSharing / mimd-keeps-the-ratio
+ok   networks/ApplicationLayer / encapsulates
+ok   networks/Bottleneck / no-buffer
+ok   networks/Bottleneck / rule-of-thumb
+ok   networks/Bottleneck / bufferbloat
+ok   networks/Bottleneck / sweep
+ok   networks/CongestedRoad / within-rating
+ok   networks/CongestedRoad / greenshields-capacity
+ok   networks/CongestedRoad / triangular
+ok   networks/CongestedRoad / past-capacity
+ok   networks/DistanceVector / count-to-infinity
+ok   networks/DistanceVector / poison-reverse-line
+ok   networks/DistanceVector / feasibility-holds
+ok   networks/DistanceVector / converges
+ok   networks/DropTailBuffer / accumulates
+ok   networks/DropTailBuffer / drains
+ok   networks/DropTailBuffer / buffer-rule
+ok   networks/ForwardingTable / kirchhoff
+ok   networks/ForwardingTable / longest-prefix
+ok   networks/ForwardingTable / no-route
+ok   networks/InternetModel / downward-only
+ok   networks/InternetModel / relaxed
+ok   networks/InternetModel / internet-stack
+ok   networks/Layer / encapsulates
+ok   networks/LinkLayer / frame-limit
+ok   networks/LinkStateRouting / diamond-with-a-tail
+ok   networks/LinkStateRouting / triangle-with-a-spur
+ok   networks/LinkStateRouting / the-detour-is-cheaper
+ok   networks/LinkStateRouting / converges-at-once
+ok   networks/LinkStateRouting / reroutes
+ok   networks/NameSpace / grow-a-tree
+ok   networks/NameSpace / three-referrals
+ok   networks/NetworkLayer / encapsulates
+ok   networks/NetworkLink / within-rating
+ok   networks/NetworkLink / stop-and-wait
+ok   networks/NetworkLink / fibre-and-loss
+ok   networks/NetworkTopology / star-hub-fails
+ok   networks/NetworkTopology / ring-survives-one
+ok   networks/NetworkTopology / ring-splits-on-two
+ok   networks/NetworkTopology / mesh-links
+ok   networks/NetworkTopology / star-diameter
+ok   networks/NetworkTopology / ring-stretches
+ok   networks/NetworkTopology / mesh-one-hop
+ok   networks/NetworkTopology / tree-loses-a-subtree
+ok   networks/ProtocolStack / down-and-up
+ok   networks/ReceiveWindow / accumulates
+ok   networks/ReceiveWindow / drains
+ok   networks/ReceiveWindow / rule-1-1
+ok   networks/ReceiveWindow / zero-window
+ok   networks/ReceiveWindow / scaled-window
+ok   networks/ReliableWindow / accumulates
+ok   networks/ReliableWindow / old-packet-accepted
+ok   networks/ReliableWindow / selective-repeat
+ok   networks/Router / uplink-fills
+ok   networks/RouterQueue / accumulates
+ok   networks/RouterQueue / drains
+ok   networks/SharedMedium / within-rating
+ok   networks/SharedMedium / slotted-peak
+ok   networks/SharedMedium / past-capacity
+ok   networks/SharedMedium / pure-aloha
+ok   networks/SlidingWindow / accumulates
+ok   networks/SlidingWindow / drains
+ok   networks/SlidingWindow / old-packet-accepted
+ok   networks/TransportLayer / encapsulates
+ok   patterns/ApiRateLimiter / accumulates
+ok   patterns/ApiRateLimiter / drains
+ok   patterns/ApiRateLimiter / flood
+ok   patterns/Bulkhead / accumulates
+ok   patterns/Bulkhead / drains
+ok   patterns/Bulkhead / shared-pool-cascades
+ok   patterns/CacheAside / racing-read-is-not-filled
+ok   patterns/Character / moves
+ok   patterns/CircuitBreaker / accumulates
+ok   patterns/CircuitBreaker / drains
+ok   patterns/CircuitBreaker / retry-storm
+ok   patterns/CircuitBreaker / recovers-at-half-capacity
+ok   patterns/CircuitBreaker / stuck-above-half-capacity
+ok   patterns/CircuitBreaker / one-glitch
+ok   patterns/CircuitBreaker / one-glitch-ten-steps
+ok   patterns/CircuitBreaker / forces-with-and-without
+ok   patterns/CircuitBreaker / breaker-stops-the-storm
+ok   patterns/CircuitBreaker / half-open-trial-fails
+ok   patterns/CqrsAccount / read-follows-write
+ok   patterns/CrashTolerantStore / acknowledged-write-survives-a-crash
+ok   patterns/CrashTolerantStore / group-acknowledges-together
+ok   patterns/CrashTolerantStore / unacknowledged-group-write-may-be-lost
+ok   patterns/CrashTolerantStore / log-is-cut-only-after-the-pages
+ok   patterns/CrashTolerantStore / a-write-while-down-is-refused
+ok   patterns/Dependency / within-rating
+ok   patterns/EventSourcedAccount / late-subscriber
+ok   patterns/EventSourcedAccount / rebuild-and-temporal-query
+ok   patterns/Fallback / kirchhoff
+ok   patterns/Fallback / degrades-to-fallback
+ok   patterns/Fallback / both-down-is-an-error
+ok   patterns/FaultTolerance / no-fault-no-stress
+ok   patterns/Filter / accumulates
+ok   patterns/Filter / drains
+ok   patterns/Glyph / holds-its-shape
+ok   patterns/GuardedCall / accumulates
+ok   patterns/GuardedCall / drains
+ok   patterns/GuardedCall / steady
+ok   patterns/GuardedCall / retry-storm
+ok   patterns/GuardedCall / recovers-at-half-capacity
+ok   patterns/GuardedCall / stuck-above-half-capacity
+ok   patterns/GuardedCall / one-glitch
+ok   patterns/Layers / downward-only
+ok   patterns/Layers / relaxed
+ok   patterns/PatternCatalogue / the-catalogue
+ok   patterns/Pipeline / jackson-tandem
+ok   patterns/Pipeline / bottleneck
+ok   patterns/PortsAndAdapters / downward-only
+ok   patterns/PortsAndAdapters / relaxed
+ok   patterns/PortsAndAdapters / driven-by-users-and-tests
+ok   patterns/QuorumReplication / three-servers
+ok   patterns/QuorumReplication / five-servers
+ok   patterns/ReadModel / in-order-once
+ok   patterns/RedundantPool / within-rating
+ok   patterns/RedundantPool / n-plus-one
+ok   patterns/RedundantTruss / warren-determinate
+ok   patterns/RedundantTruss / braced-panel-loses-two
+ok   patterns/ResilientClient / glitch-hang-and-slowdown
+ok   patterns/RetryWithBackoff / accumulates
+ok   patterns/RetryWithBackoff / drains
+ok   patterns/RetryWithBackoff / retry-storm
+ok   patterns/RetryWithBackoff / recovers-at-half-capacity
+ok   patterns/RetryWithBackoff / stuck-above-half-capacity
+ok   patterns/RetryWithBackoff / one-glitch
+ok   patterns/RetryWithBackoff / backoff-rides-out-one-glitch
+ok   patterns/RetryWithBackoff / two-glitches-start-the-storm
+ok   patterns/Saga / all-commit
+ok   patterns/Saga / third-step-fails
+ok   patterns/SingleRegistry / registers-once
+ok   patterns/TextLine / one-shape-three-columns
+ok   patterns/Timeout / within-rating
+ok   patterns/Timeout / slow-dependency
+ok   patterns/Timeout / no-timeout
+ok   patterns/TripBooking / all-commit
+ok   patterns/TripBooking / third-step-fails
+ok   philosophy/DutyBearer / public-first
+ok   physics/CircuitNode / kirchhoff
+ok   physics/CircuitNode / one-effort
+ok   physics/OpticalElement / real-and-virtual-images
+ok   physics/OpticalElement / real-image
+ok   physics/Reactor / consecutive-first-order
+ok   physics/Reactor / second-order-dimerization
+ok   physics/Resistor / within-rating
+ok   physics/SaturatedWater / steam-table-100c
+ok   physics/SaturatedWater / ten-megapascal
+ok   physics/SphericalMirror / six-inch-f8
+ok   registry/Registry / push-then-pull-by-digest
+ok   registry/Registry / a-tag-moves-a-digest-stays
+ok   registry/Registry / nothing-else-is-pulled
+ok   registry/Registry / malformed-pushes-are-refused
+ok   registry/Registry / a-remote-host-needs-credentials
+ok   registry/Registry / the-credential-store-is-enough
+ok   resilience/AdmissionGate / only-approved-pass
+ok   resilience/Backpressure / waits-for-credit
+ok   resilience/Bulkhead / fills-and-refuses
+ok   resilience/CircuitBreaker / opens-and-fails-fast
+ok   resilience/Fallback / answers-every-call
+ok   resilience/Hedge / the-faster-answer-wins
+ok   resilience/LoadShedder / sheds-the-surplus
+ok   resilience/RateLimit / accumulates
+ok   resilience/RateLimit / drains
+ok   resilience/Retry / retries-until-success
+ok   resilience/Retry / budget-stops-a-storm
+ok   resilience/ScaledService / day
+ok   resilience/ScaledService / saves-against-static
+ok   resilience/ScaledService / time-based
+ok   resilience/ScaledService / kpi-based
+ok   resilience/ScaledService / queue-based
+ok   resilience/ScaledService / predictive
+ok   resilience/ScaledService / step-tracking
+ok   resilience/ScaledService / composed-max
+ok   resilience/ScaledService / spike
+ok   resilience/ScaledService / ramp
+ok   resilience/ScaledService / week-with-holidays
+ok   resilience/ScaledService / no-drain-drops-work
+ok   resilience/Scaling / scales-out-then-in
+ok   resilience/Scaling / priority-takes-the-first-policy
+ok   resilience/Timeout / cuts-the-slow-call
+ok   runtime/LocalService / up-meets-its-slo
+ok   rust/Builder / native
+ok   rust/Builder / wasm32
+ok   rust/Compiler / error-blocks-artifact
+ok   rust/Core / core-items
+ok   rust/Core / copy-needs-clone
+ok   rust/Core / absent-is-optional
+ok   rust/Core / every-value-typed
+ok   rust/Core / enum-declares-default
+ok   rust/Core / libraries
+ok   rust/Std / libraries
+ok   rust/Toolchain / build
+ok   rust/VettedPackage / vetted
+ok   social-science/Approval / four-eyes
+ok   social-science/DecisionRight / only-a-holder-decides
+ok   social-science/HumanOperator / bits-and-practice
+ok   social-science/Lifecycle / retired-does-not-come-back
+ok   social-science/Policy / a-revision-does-not-rewrite-earlier-cases
+ok   social-science/Position / survives-a-change-of-holder
+ok   social-science/Questionnaire / sum-score
+ok   social-science/ReviewGate / released-on-evidence
+ok   software-delivery/AdversarialReview / pass-needs-probes-and-no-open-finding
+ok   software-delivery/AdversarialReview / reject-needs-a-finding
+ok   software-delivery/Backlog / delivery-bubbles-up
+ok   software-delivery/DeliveryFlow / littles-law-holds
+ok   software-delivery/DeliveryFlow / wip-limit-refuses-a-start
+ok   software-delivery/DeliveryFlow / a-lower-limit-shortens-the-lead-time
+ok   software-delivery/Epic / delivered-only-with-its-stories
+ok   software-delivery/Epic / too-large-for-an-epic
+ok   software-delivery/Finding / high-finding-reproduced-then-fixed
+ok   software-delivery/Finding / note-needs-no-reproducer
+ok   software-delivery/MergeQueue / accumulates
+ok   software-delivery/MergeQueue / drains
+ok   software-delivery/MergeQueue / first-in-first-out
+ok   software-delivery/MergeQueue / every-gate-is-needed
+ok   software-delivery/MergeQueue / reviews-and-ratchet-are-needed
+ok   software-delivery/MergeQueue / full-queue-refuses
+ok   software-delivery/Pipeline / no-tests-nothing-to-prove
+ok   software-delivery/Pipeline / failure-rate-is-counted
+ok   software-delivery/Ratchet / regression-is-refused
+ok   software-delivery/SecurityReview / boundaries-are-probed
+ok   software-delivery/SecurityReview / empty-probe-is-refused
+ok   software-delivery/Spike / measures-and-stays-in-scratch
+ok   software-delivery/Story / lifecycle-in-order
+ok   software-delivery/Story / too-large-is-split-first
+ok   software-delivery/Story / escaped-defect-is-counted
+ok   software-delivery/StoryGate / merged-through-every-gate
+ok   software-delivery/StoryGate / a-regression-stops-the-merge
+ok   software-delivery/StoryGate / a-failed-ci-run-blocks-the-merge
+ok   software-delivery/StoryGate / no-tests-no-pipeline
+ok   software-delivery/Task / a-task-fits-three-points
+ok   software-delivery/Wave / plan
+ok   software-delivery/Wave / measured-failure-rate-takes-over
+ok   software-delivery/Wave / one-reviewer-is-the-constraint
+ok   software-delivery/Wave / two-reviewers-absorb-the-same-plan
+ok   software-delivery/Wave / no-tests-no-ci
+ok   software-delivery/Wave / any-plan
+ok   software-delivery/WaveFlow / one-agent-is-the-constraint
+ok   software-delivery/WaveFlow / many-agents-pile-up-at-review
+ok   software-delivery/WaveFlow / matched-agents-keep-the-queue-short
+ok   software-delivery/WaveFlow / failing-ci-sends-stories-back
+ok   software-engineering/AppContainer / half-load
+ok   software-engineering/AppContainer / overload-is-shed
+ok   software-engineering/AppContainer / outage-lowers-availability
+ok   software-engineering/AppContainer / a-second-replica-keeps-serving
+ok   software-engineering/AppContainer / refusals-keep-the-characteristics
+ok   software-engineering/AppContainer / hazard-fails-safe
+ok   software-engineering/ArchitectureDescription / released-when-every-concern-is-framed-and-addressed
+ok   software-engineering/ArchitectureView / addresses-and-components
+ok   software-engineering/ArchitectureViewpoint / frames-each-concern-once
+ok   software-engineering/AtLeastOnceBus / fan-out-to-every-subscriber
+ok   software-engineering/AtLeastOnceBus / a-late-subscriber-gets-later-events-only
+ok   software-engineering/AtLeastOnceBus / every-queued-event-is-counted-once
+ok   software-engineering/AtLeastOnceBus / redelivery-duplicates
+ok   software-engineering/AtLeastOnceBus / redelivery-after-a-loss-reorders
+ok   software-engineering/AtMostOnceBus / fan-out-to-every-subscriber
+ok   software-engineering/AtMostOnceBus / a-lost-event-is-gone
+ok   software-engineering/ConformantStore / acknowledged-write-survives-a-crash
+ok   software-engineering/ConformantStore / group-acknowledges-together
+ok   software-engineering/ConformantStore / acknowledging-before-the-force-loses-the-write
+ok   software-engineering/ConformantStore / eager-truncation-loses-the-write
+ok   software-engineering/ConformantStore / unacknowledged-group-write-may-be-lost
+ok   software-engineering/ConformantStore / log-is-cut-only-after-the-pages
+ok   software-engineering/ConformantStore / a-write-while-down-is-refused
+ok   software-engineering/ConformantStore / a-missing-feature-is-refused
+ok   software-engineering/Container / half-load
+ok   software-engineering/Container / overload-is-shed
+ok   software-engineering/Container / outage-lowers-availability
+ok   software-engineering/Container / a-second-replica-keeps-serving
+ok   software-engineering/Container / refusals-keep-the-characteristics
+ok   software-engineering/Container / hazard-fails-safe
+ok   software-engineering/CoupledApp / half-load
+ok   software-engineering/CoupledApp / overload-is-shed
+ok   software-engineering/CoupledApp / outage-lowers-availability
+ok   software-engineering/CoupledApp / a-second-replica-keeps-serving
+ok   software-engineering/CoupledApp / refusals-keep-the-characteristics
+ok   software-engineering/CoupledApp / hazard-fails-safe
+ok   software-engineering/DescriptionChain / an-empty-chain-has-no-ratios
+ok   software-engineering/Emitter / emits-each-event-once
+ok   software-engineering/EventBus / fan-out-to-every-subscriber
+ok   software-engineering/EventBus / a-late-subscriber-gets-later-events-only
+ok   software-engineering/EventBus / every-queued-event-is-counted-once
+ok   software-engineering/EventFlow / only-subscribers-and-the-addressee-get-it
+ok   software-engineering/EventFlow / one-event-reaches-two-subscribers
+ok   software-engineering/EventFlow / an-acknowledged-event-is-not-pending
+ok   software-engineering/ExtendedStore / acknowledged-write-survives-a-crash
+ok   software-engineering/ExtendedStore / group-acknowledges-together
+ok   software-engineering/ExtendedStore / acknowledging-before-the-force-loses-the-write
+ok   software-engineering/ExtendedStore / eager-truncation-loses-the-write
+ok   software-engineering/ExtendedStore / unacknowledged-group-write-may-be-lost
+ok   software-engineering/ExtendedStore / log-is-cut-only-after-the-pages
+ok   software-engineering/ExtendedStore / a-write-while-down-is-refused
+ok   software-engineering/Notifier / every-handling-sends-a-notice
+ok   software-engineering/RelationalStore / acknowledged-write-survives-a-crash
+ok   software-engineering/RelationalStore / group-acknowledges-together
+ok   software-engineering/RelationalStore / acknowledging-before-the-force-loses-the-write
+ok   software-engineering/RelationalStore / eager-truncation-loses-the-write
+ok   software-engineering/RelationalStore / unacknowledged-group-write-may-be-lost
+ok   software-engineering/RelationalStore / log-is-cut-only-after-the-pages
+ok   software-engineering/RelationalStore / a-write-while-down-is-refused
+ok   software-engineering/RelationalStore / a-missing-feature-is-refused
+ok   software-engineering/RunningStore / acknowledged-write-survives-a-crash
+ok   software-engineering/RunningStore / group-acknowledges-together
+ok   software-engineering/RunningStore / acknowledging-before-the-force-loses-the-write
+ok   software-engineering/RunningStore / eager-truncation-loses-the-write
+ok   software-engineering/RunningStore / unacknowledged-group-write-may-be-lost
+ok   software-engineering/RunningStore / log-is-cut-only-after-the-pages
+ok   software-engineering/RunningStore / a-write-while-down-is-refused
+ok   software-engineering/RunningStore / a-missing-feature-is-refused
+ok   software-engineering/SoftwareSystem / the-app-writes-through-its-store
+ok   software-engineering/StoreProduct / acknowledged-write-survives-a-crash
+ok   software-engineering/StoreProduct / group-acknowledges-together
+ok   software-engineering/StoreProduct / acknowledging-before-the-force-loses-the-write
+ok   software-engineering/StoreProduct / eager-truncation-loses-the-write
+ok   software-engineering/StoreProduct / unacknowledged-group-write-may-be-lost
+ok   software-engineering/StoreProduct / log-is-cut-only-after-the-pages
+ok   software-engineering/StoreProduct / a-write-while-down-is-refused
+ok   software-engineering/StoreProduct / a-missing-feature-is-refused
+ok   software-engineering/Subscriber / handling-twice-keeps-one
+ok   synthesis/BrowserProgram / write
+ok   synthesis/BrowserProgram / render
+ok   synthesis/ComposeFile / write
+ok   synthesis/ComposeFile / render
+ok   synthesis/ComposeFile / external-endpoints
+ok   synthesis/ComposeFile / serve
+ok   synthesis/HelmTree / write
+ok   synthesis/HelmTree / render
+ok   synthesis/HelmTree / pinned-and-pulled
+ok   synthesis/HelmTree / unpinned-digest
+ok   synthesis/HelmTree / endpoints-and-scrape
+ok   synthesis/HelmTree / pull-by-digest
+ok   synthesis/HelmTree / scales
+ok   synthesis/HelmTree / network-policies
+ok   synthesis/HelmTree / budgets
+ok   synthesis/Notify / notified-and-acknowledged
+ok   synthesis/NotifyDatagram / acknowledged
+ok   synthesis/NotifyDatagram / lost-then-expired
+ok   synthesis/NotifyOverDatagram / acknowledged
+ok   synthesis/NotifyOverDatagram / lost-then-expired
+ok   synthesis/NotifyOverHttp / notified-and-acknowledged
+ok   synthesis/NotifyOverWebSocket / notified-and-acknowledged
+ok   synthesis/UnitImage / write
+ok   synthesis/UnitImage / render
+ok   synthesis/UnitImage / pushed
+ok   synthesis/UnitImage / rust-host
+ok   synthesis/UnitImage / rust-host-variants
+ok   synthesis/UnitImage / rust-host-dependency
+ok   synthesis/UnitImage / rust-host-unknown-variant
+ok   synthesis/UnitImage / unknown-host-language
+ok   systems-theory/Activity / starts-when-ready
+ok   systems-theory/AgedStock / constant-hazard
+ok   systems-theory/AgedStock / retention-rises-with-age
+ok   systems-theory/AgedStock / arrivals-form-cohorts
+ok   systems-theory/BalancedStock / accumulates
+ok   systems-theory/BalancedStock / drains
+ok   systems-theory/Broadcaster / late-subscriber
+ok   systems-theory/Buffer / accumulates
+ok   systems-theory/Buffer / drains
+ok   systems-theory/Controller / integral-action
+ok   systems-theory/Controller / saturated-no-windup
+ok   systems-theory/Converter / within-rating
+ok   systems-theory/Converter / converts-with-loss
+ok   systems-theory/Delay / shifts-by-the-delay
+ok   systems-theory/DelayStage / items-leave-after-their-residence
+ok   systems-theory/DelayStage / a-pulse-comes-out-unchanged
+ok   systems-theory/DoseAccumulator / accumulates
+ok   systems-theory/DoseAccumulator / drains
+ok   systems-theory/DoseAccumulator / rate-to-the-dose
+ok   systems-theory/DoseAccumulator / exposures-in-amounts
+ok   systems-theory/EffortJunction / kirchhoff
+ok   systems-theory/EffortJunction / one-effort
+ok   systems-theory/EffortSource / power-follows-flow
+ok   systems-theory/Exchanger / counterflow-ntu-two
+ok   systems-theory/Exchanger / nothing-uphill
+ok   systems-theory/FlowChannel / accumulates
+ok   systems-theory/FlowChannel / drains
+ok   systems-theory/FlowChannel / fills-then-steady
+ok   systems-theory/FlowJunction / efforts-sum
+ok   systems-theory/Follower / in-order-once
+ok   systems-theory/HysteresisSwitch / band-and-dwell
+ok   systems-theory/Iteration / stops-at-the-bound
+ok   systems-theory/Lag / drains
+ok   systems-theory/Lag / step-response
+ok   systems-theory/LearningLoop / changes-within-its-order
+ok   systems-theory/Limiter / clips
+ok   systems-theory/Link / within-rating
+ok   systems-theory/LoadBearer / within-rating
+ok   systems-theory/LtiSystem / first-order-lag
+ok   systems-theory/LtiSystem / second-order-step
+ok   systems-theory/LtiSystem / four-lags-in-a-chain
+ok   systems-theory/Merge / kirchhoff
+ok   systems-theory/Merge / merge-rule
+ok   systems-theory/Mobility / four-bar
+ok   systems-theory/Mobility / triple-point
+ok   systems-theory/ModulatedGate / modulated-transmission
+ok   systems-theory/OpenLoop / feedforward-only
+ok   systems-theory/Oscillator / free-undamped
+ok   systems-theory/Oscillator / driven-at-resonance
+ok   systems-theory/Pool / averaging
+ok   systems-theory/Pool / majority-vote
+ok   systems-theory/Queue / accumulates
+ok   systems-theory/Queue / drains
+ok   systems-theory/Queue / two-servers
+ok   systems-theory/RateGate / accumulates
+ok   systems-theory/RateGate / drains
+ok   systems-theory/Recipe / fill-hold-drain
+ok   systems-theory/RedundantStore / majority-quorums-meet
+ok   systems-theory/RedundantStore / one-of-three-reads-stale
+ok   systems-theory/SafetyInterlock / latched-trip
+ok   systems-theory/SafetyInterlock / self-resetting-trip
+ok   systems-theory/Selection / one-branch-taken
+ok   systems-theory/Sequence / in-order
+ok   systems-theory/SharedChannel / within-rating
+ok   systems-theory/SharedChannel / alone
+ok   systems-theory/SharedChannel / eleven-users
+ok   systems-theory/Splitter / kirchhoff
+ok   systems-theory/Stage / drains
+ok   systems-theory/Stage / steady
+ok   systems-theory/StockVector / one-turns-into-another
+ok   systems-theory/Topology / star-hub-fails
+ok   systems-theory/Topology / ring-survives-one
+ok   systems-theory/Topology / ring-splits-on-two
+ok   systems-theory/Topology / mesh-links
+ok   systems-theory/UnitOperation / splits-each-component
+ok   systems-theory/UnitOperation / reacts-within-the-feed
+ok   systems-theory/VectorController / integral-action
+ok   systems-theory/VectorController / coupled-gain
+ok   topology/Candidate / graduates-a-ready-repository
+ok   topology/Candidate / refuses-an-unready-repository
+ok   topology/Candidate / open-dependency-blocks-graduation
+ok   topology/Candidate / critical-violation-blocks-nomination
+ok   topology/Candidate / undeclared-or-cyclic-dependency-blocks-nomination
+ok   topology/Candidate / approval-only-from-the-role-holder
+ok   topology/Candidate / end-of-life
+ok   topology/Estate / observed-against-declared
+ok   topology/Estate / declared-and-acyclic
+ok   topology/Estate / public-names-private
+ok   topology/GraduationCase / ready-repository
+ok   topology/GraduationCase / unready-repository
+ok   topology/GraduationCase / observed-dependency-not-declared
+ok   topology/GraduationCase / approver-is-the-board
+ok   topology/ManagedProduct / up-takes-tenants
+ok   topology/ManagedProduct / no-address-no-tenants
+ok   topology/Product / offered-when-members-graduated
+ok   topology/Product / no-form-no-offer
+ok   topology/Product / more-graduations-than-members-refused
+ok   topology/Repository / well-kept
+ok   topology/Repository / bare
+ok   topology/Repository / negative-history-refused
+ok   topology/Repository / readings-are-shown-not-judged
+ok   topology/Repository / local-until-pushed-public-once-clean
+ok   topology/Repository / local-only-counts
+ok   traffic/CellBoundary / within-rating
+ok   traffic/Corridor / jfk-to-lhr
+ok   traffic/Corridor / quarter-meridian
+ok   traffic/Corridor / a-tenth-of-a-degree-north
+ok   traffic/Corridor / winding-road
+ok   traffic/Diverge / kirchhoff
+ok   traffic/Diverge / turning-movements
+ok   traffic/Diverge / first-in-first-out
+ok   traffic/Freeway / free-flow
+ok   traffic/Freeway / metered-at-capacity
+ok   traffic/Freeway / spillback
+ok   traffic/Freeway / feedback-metering
+ok   traffic/Merge / kirchhoff
+ok   traffic/Merge / merge-rule
+ok   traffic/MergeCell / accumulates
+ok   traffic/MergeCell / drains
+ok   traffic/MergeCell / free-cell
+ok   traffic/MergeCell / jammed-cell
+ok   traffic/OnRamp / accumulates
+ok   traffic/PointQueue / accumulates
+ok   traffic/PointQueue / drains
+ok   traffic/RampMeter / integral-action
+ok   traffic/RampMeter / saturated-no-windup
+ok   traffic/RoadCell / accumulates
+ok   traffic/RoadCell / drains
+ok   traffic/RoadCell / free-cell
+ok   traffic/RoadCell / jammed-cell
+ok   traffic/RoadGrid / k4
+ok   traffic/RoadGrid / k5-is-not-planar
+ok   traffic/RoadGrid / two-components
+ok   traffic/RoadGrid / two-by-two-blocks
+ok   traffic/RoadSection / within-rating
+ok   traffic/RoadSection / greenshields-capacity
+ok   traffic/RoadSection / triangular
+ok   tutorial-charts/GraphRecord / record
+ok   tutorial-eval/Report / write
+ok   tutorial-eval/Script / write
+ok   tutorial-eval/Walkthrough / walk
+ok   tutorial-eval/Walkthrough / a-small-book-is-read
+ok   tutorial-eval/Walkthrough / a-turn-without-an-answer-stops
+ok   tutorial-tools/Graphs / write
+ok   tutorial-tools/Graphs / a-failed-model-check-is-kept
+ok   tutorial-tools/Graphs / a-graph-is-recorded
+ok   tutorial-tools/LibraryDeploy / image
+ok   tutorial-tools/LibraryDeploy / session
+ok   tutorial-tools/LibraryDeploy / a-session-is-replayed
+ok   tutorial-tools/LibraryDeploy / the-services-are-labelled
+ok   tutorial-tools/ReleaseRecord / record
+ok   tutorial-tools/ReleaseRecord / a-release-is-recorded
+ok   tutorial-tools/ShelfDeploy / image
+ok   tutorial-tools/ShelfDeploy / session
+ok   tutorial-tools/ShelfDeploy / a-session-is-replayed
+ok   tutorial-tools/ShelfDeploy / a-failed-start-writes-nothing
+ok   tutorial-ux/Findings / check
+ok   tutorial-ux/Findings / a-closed-record-without-asset-is-refused
+FAIL tutorial/Production / publish
+       step 5 publish: refused focus-visible: no_finding(state.findings, 'focus-visible'), expected accepted
+       end: expected state.findings == [] (left [{"rule":"focus-visible","at":"style.css","what":"button: no ring of the site under focus, so the browser's own shows"}], right [])
+       end: expected keys(state.files) == ['index.html'] + map(state.chapters, c => c.id + '.html') + ['style.css', 'mark.svg'] + ['nav.js', 'search-index.js'] + ['runner/runner.js', 'runner/units.js', 'runner/module.js'] + ['copy.js'] (left [], right ["index.html","what-is-entaxis.html","entaxis-and-lean.html","a-first-system.html","contracts-and-parts.html","functions-and-unknowns.html","scenarios-and-tests.html","the-state-space.html","what-you-can-do.html","developer-tools.html","run-it-in-your-browser.html","deploy-a-web-service.html","a-page-and-two-containers.html","how-this-site-is-made.html","what-changed.html","style.css","mark.svg","nav.js","search-index.js","runner/runner.js","runner/units.js","runner/module.js","copy.js"])
+FAIL tutorial/Production / a-good-book-is-published
+       step 4: expected state.findings == []
+       step 5 publish: refused focus-visible: no_finding(state.findings, 'focus-visible'), expected accepted
+       end: expected keys(state.files) == ['index.html', 'a.html', 'b.html', 'style.css', 'mark.svg'] + ['nav.js', 'search-index.js'] (left [], right ["index.html","a.html","b.html","style.css","mark.svg","nav.js","search-index.js"])
+       end: expected contains(state.files['a.html'], '<h2 id="one">') (unknown: state.files["a.html"])
+       end: expected contains(state.files['search-index.js'], '["one","One","text"]') (unknown: state.files["search-index.js"])
+FAIL tutorial/Production / a-broken-rule-is-refused
+       case 0: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 1: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 2: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 3: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 4: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 5: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 6: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 7: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 8: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 9: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 10: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 11: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 12: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 13: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 14: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 15: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 16: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 17: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 18: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 19: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 20: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 21: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 22: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 23: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 24: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 25: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 26: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 27: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+       case 28: step 4: expected map(state.findings, f => f.rule + ' ' + f.at) == case.found
+ok   tutorial/Production / stages-run-in-order
+FAIL tutorial/Production / a-runner-is-published
+       step 4: expected state.findings == []
+       step 5 publish: refused focus-visible: no_finding(state.findings, 'focus-visible'), expected accepted
+       end: expected has(state.files, 'runner/runner.js') && has(state.files, 'runner/units.js') && has(state.files, 'runner/module.js')
+       end: expected contains(state.files['b.html'], '<script src="runner/runner.js"') (unknown: state.files["b.html"])
+       end: expected !contains(state.files['a.html'], 'runner/runner.js') (unknown: state.files["a.html"])
+FAIL tutorial/Production / a-state-graph-is-drawn
+       step 4: expected state.findings == []
+       step 5 publish: refused focus-visible: no_finding(state.findings, 'focus-visible'), expected accepted
+       end: expected contains(state.files['b.html'], '<svg') (unknown: state.files["b.html"])
+       end: expected len(regex_find_all(state.files['b.html'], '<circle class="sg-node')) == 12 (left unknown, right 12) (unknown: state.files["b.html"])
+       end: expected contains(state.files['b.html'], 'sg-node sg-bad sg-on') (unknown: state.files["b.html"])
+FAIL tutorial/Production / the-releases-are-listed
+       step 4: expected state.findings == []
+       step 5 publish: refused focus-visible: no_finding(state.findings, 'focus-visible'), expected accepted
+       end: expected index_of(state.files['b.html'], 'id="release-v9-0-0"') < index_of(state.files['b.html'], 'id="release-v0-1-0"') (left unknown, right unknown) (unknown: state.files["b.html"])
+       end: expected contains(state.files['b.html'], 'How this tutorial is made') (unknown: state.files["b.html"])
+FAIL tutorial/Production / a-file-is-shown
+       step 4: expected state.findings == []
+       step 5 publish: refused focus-visible: no_finding(state.findings, 'focus-visible'), expected accepted
+       end: expected contains(state.files['b.html'], 'docker restart shelf') (unknown: state.files["b.html"])
+       end: expected !contains(state.files['b.html'], 'library sha256:') (unknown: state.files["b.html"])
+FAIL tutorial/Production / a-code-span-keeps-its-words
+       step 4: expected state.findings == []
+       step 5 publish: refused focus-visible: no_finding(state.findings, 'focus-visible'), expected accepted
+       end: expected contains(state.files['b.html'], '<code class="chip">none-left</code>') (unknown: state.files["b.html"])
+       end: expected contains(state.files['b.html'], '<code class="chip-words"><span>entaxis-systems</span> <span>check-model</span></code>') (unknown: state.files["b.html"])
+ok   web-formats/JsonDocument / rfc8259-object-example
+ok   web-formats/JsonDocument / big-number-refused
+ok   web-formats/LinkPager / three-pages
+ok   web-formats/LinkPager / cycle-refused
+ok   api/api_auth_kind / example 1
+ok   api/api_auth_kind / example 2
+ok   api/api_guard / example 1 (two bounds; a guard on state is no keyword)
+ok   api/api_guard / example 2 (an exclusive bound in the OpenAPI 3.0 style)
+ok   api/api_guard / example 3 (a length is minItems and maxItems on a list)
+ok   claude-code/cc_argv / example 1
+ok   claude-code/cc_argv / example 2
+ok   claude-code/cc_reply / example 1
+ok   claude-code/cc_reply / example 2
+ok   comms/comms_admits / example 1
+ok   comms/comms_admits / example 2 (outside the scope)
+ok   comms/comms_admits / example 3 (L4 sees the pair only)
+ok   comms/comms_admits / example 4 (no link: default deny)
+ok   comms/comms_directed / example 1
+ok   comms/comms_directed / example 2 (the target does not open)
+ok   comms/comms_directed / example 3
+ok   comms/comms_level / example 1
+ok   comms/comms_level / example 2
+ok   comms/comms_level / example 3 (a link that says l4)
+ok   computer-science/aligned_offsets / example 1
+ok   computer-science/aligned_offsets / example 2 (packed)
+ok   computer-science/chain_max / example 1
+ok   computer-science/chain_max / example 2
+ok   computer-science/chain_min / example 1
+ok   computer-science/chain_values / example 1
+ok   computer-science/cnf_satisfied / example 1
+ok   computer-science/cnf_satisfied / example 2
+ok   computer-science/layout_size / example 1
+ok   computer-science/layout_size / example 2
+ok   computer-science/run_lengths / example 1
+ok   docker/dk_address / example 1
+ok   docker/dk_address / example 2
+ok   docker/dk_compose / example 1
+ok   docker/dk_labels / example 1
+ok   docker/dk_labels / example 2
+ok   docker/dk_labels / example 3
+ok   docker/dk_run / example 1
+ok   economics/annuity_factor / example 1
+ok   economics/margin_multiple / example 1
+ok   economics/npv / example 1
+ok   economics/present_value / example 1
+ok   entaxis-cli/ec_archive / example 1
+ok   entaxis-cli/ec_check_model / example 1
+ok   entaxis-cli/ec_commit_time / example 1
+ok   entaxis-cli/ec_diff / example 1
+ok   entaxis-cli/ec_env / example 1
+ok   entaxis-cli/ec_env / example 2
+ok   entaxis-cli/ec_failure / example 1
+ok   entaxis-cli/ec_failure / example 2
+ok   entaxis-cli/ec_world / example 1
+ok   entaxis-cli/ec_world / example 2
+ok   geometry/lattice_spacing / example 1 (silicon (111))
+ok   geometry/packing_fraction / example 1 (FCC: 4 spheres, a = 2 sqrt(2) r, 0.74)
+ok   geometry/reflection_allowed / example 1 (diamond (200))
+ok   geometry/reflection_allowed / example 2 (fcc (111))
+ok   geometry/scene_poses / example 1 (a quarter-turned base carries a link of 2 along x onto y)
+ok   geometry/structure_factor / example 1 (body-centred: (100) extinguished)
+ok   geometry/structure_factor / example 2
+ok   http/cache_current_age / example 1 (apparent age 1, corrected age 3, resident 59)
+ok   http/cache_current_age / example 2 (an Age field from an upstream cache)
+ok   http/cache_directives / example 1
+ok   http/cache_directives / example 2
+ok   http/cache_freshness_lifetime / example 1 (§ 4.2.1: s-maxage first in a shared cache)
+ok   http/cache_freshness_lifetime / example 2
+ok   http/cache_freshness_lifetime / example 3 (§ 5.3 Expires example, minus a Date an hour before)
+ok   http/cache_freshness_lifetime / example 4
+ok   http/cache_storable / example 1
+ok   http/cache_storable / example 2 (§ 5.2.2.7: private is not for a shared cache)
+ok   http/cache_storable / example 3 (§ 3.5: a shared cache does not store a response to an authorized request without public, s-maxage or must-revalidate)
+ok   http/cache_storable / example 4
+ok   http/cache_storable / example 5
+ok   http/http1_body_length / example 1 (rule 1)
+ok   http/http1_body_length / example 2 (rule 1)
+ok   http/http1_body_length / example 3 (rule 3: request smuggling)
+ok   http/http1_body_length / example 4 (rule 4)
+ok   http/http1_body_length / example 5 (rule 4: 400 and close)
+ok   http/http1_body_length / example 6 (rule 4)
+ok   http/http1_body_length / example 7 (rule 5: repeats of one value)
+ok   http/http1_body_length / example 8 (rule 5)
+ok   http/http1_body_length / example 9 (rule 7)
+ok   http/http1_body_length / example 10 (rule 8)
+ok   http/http1_request_line / example 1 (§ 3.2.1)
+ok   http/http1_request_line / example 2 (§ 3.2.2)
+ok   http/http1_request_line / example 3 (§ 3.2.3)
+ok   http/http1_request_line / example 4 (§ 3.2.4)
+ok   http/http1_status_line / example 1
+ok   http/http1_status_line / example 2
+ok   http/http_accept_q / example 1 (§ 12.5.1 Table 5)
+ok   http/http_accept_q / example 2 (§ 12.5.1 Table 5)
+ok   http/http_accept_q / example 3 (§ 12.5.1 Table 5)
+ok   http/http_accept_q / example 4 (§ 12.5.1 Table 5)
+ok   http/http_accept_q / example 5 (§ 12.5.1 Table 5)
+ok   http/http_accept_q / example 6 (§ 12.5.1: the most specific applying range is text/*; Table 5 prints 0.7 for this row, which the rule of the same section does not give)
+ok   http/http_accept_q / example 7 (§ 12.5.1)
+ok   http/http_accept_q / example 8 (§ 12.4.1: no Accept field accepts any type)
+ok   http/http_byte_ranges / example 1 (§ 14.1.2: the first 500 bytes)
+ok   http/http_byte_ranges / example 2 (§ 14.1.2: the second 500 bytes)
+ok   http/http_byte_ranges / example 3 (§ 14.1.2: the final 500 bytes)
+ok   http/http_byte_ranges / example 4 (§ 14.1.2)
+ok   http/http_byte_ranges / example 5 (§ 14.1.2: the first and last bytes only)
+ok   http/http_byte_ranges / example 6 (§ 14.1.2)
+ok   http/http_byte_ranges / example 7 (§ 14.1.1: unsatisfiable, 416)
+ok   http/http_byte_ranges / example 8 (§ 14.1.1: last before first is invalid; the field is ignored)
+ok   http/http_content_range / example 1 (§ 14.4 example)
+ok   http/http_date / example 1 (§ 5.6.7)
+ok   http/http_date / example 2 (§ 10.2.3)
+ok   http/http_date / example 3 (§ 5.6.7: the obsolete RFC 850 form is not read here)
+ok   http/http_etag_match / example 1 (§ 8.8.3.2 Table 3)
+ok   http/http_etag_match / example 2 (§ 8.8.3.2 Table 3)
+ok   http/http_etag_match / example 3 (§ 8.8.3.2 Table 3)
+ok   http/http_etag_match / example 4 (§ 8.8.3.2 Table 3)
+ok   http/http_etag_match / example 5 (§ 8.8.3.2 Table 3)
+ok   http/http_etag_match / example 6 (§ 8.8.3.2 Table 3)
+ok   http/http_field / example 1 (§ 5.1: names are case-insensitive)
+ok   http/http_field / example 2 (§ 5.2: field lines combined)
+ok   http/http_if_match / example 1 (§ 13.1.1 example field)
+ok   http/http_if_match / example 2 (strong comparison)
+ok   http/http_if_match / example 3
+ok   http/http_if_none_match / example 1 (weak comparison)
+ok   http/http_if_none_match / example 2
+ok   http/http_if_none_match / example 3
+ok   http/http_if_range / example 1
+ok   http/http_if_range / example 2
+ok   http/http_if_range / example 3
+ok   http/http_list / example 1
+ok   http/http_list / example 2 (§ 5.6.1.2)
+ok   http/http_media_parse / example 1
+ok   http/http_method_idempotent / example 1
+ok   http/http_method_idempotent / example 2
+ok   http/http_method_idempotent / example 3
+ok   http/http_method_idempotent / example 4 (RFC 5789 § 2: PATCH is neither safe nor idempotent)
+ok   http/http_method_safe / example 1
+ok   http/http_method_safe / example 2
+ok   http/http_method_safe / example 3
+ok   http/http_negotiate / example 1 (§ 12.5.1)
+ok   http/http_negotiate / example 2 (§ 12.5.1)
+ok   http/http_negotiate / example 3 (nothing acceptable: 406)
+ok   http/http_precondition / example 1 (§ 13.2.2 step 3: a cached tag still current)
+ok   http/http_precondition / example 2 (§ 13.1.1: a lost update prevented)
+ok   http/http_precondition / example 3 (§ 13.1.2: If-None-Match * keeps a PUT from overwriting)
+ok   http/http_precondition / example 4 (§ 13.2.2 step 4)
+ok   http/http_precondition / example 5 (§ 13.2.2 step 4 applies only without If-None-Match)
+ok   http/http_precondition / example 6 (§ 13.2.2 step 5: a stale If-Range sends the whole representation)
+ok   http/http_precondition / example 7 (§ 13.2.2 step 5)
+ok   http/http_reason / example 1
+ok   http/http_reason / example 2
+ok   http/http_reason / example 3 (§ 15.5.19: 418 is unused)
+ok   http/http_redirect_method / example 1
+ok   http/http_redirect_method / example 2
+ok   http/http_redirect_method / example 3
+ok   http/http_redirect_method / example 4
+ok   http/http_redirect_method / example 5
+ok   http/http_retry_after / example 1 (§ 10.2.3: 2 minutes)
+ok   http/http_retry_after / example 2 (§ 10.2.3)
+ok   http/http_retry_after / example 3 (§ 4 example)
+ok   http/http_status_class / example 1
+ok   http/http_status_class / example 2
+ok   http/http_status_class / example 3
+ok   http/http_status_class / example 4
+ok   http/http_status_heuristically_cacheable / example 1
+ok   http/http_status_heuristically_cacheable / example 2
+ok   http/problem_conforms / example 1 (§ 3, the out-of-credit example)
+ok   http/problem_conforms / example 2 (§ 3, the validation example)
+ok   http/problem_conforms / example 3 (§ 3.1.2: the status member differs from the response's)
+ok   http/problem_for / example 1
+ok   k8s/k8s_route_matches / example 1
+ok   k8s/k8s_route_matches / example 2
+ok   library/late_fee / example 1
+ok   library/late_fee / example 2
+ok   library/late_fee / example 3
+ok   linguistics/type_token_ratio / example 1 (5 types in 6 tokens)
+ok   linguistics/type_token_ratio / example 2
+ok   linguistics/word_frequencies / example 1
+ok   linguistics/word_tokens / example 1
+ok   linguistics/zipf_exponent / example 1 (counts of 1200 / rank)
+ok   linguistics/zipf_frequency / example 1
+ok   math/bin_pack / example 1 (d fits the first eu bin again; c never shares a bin with eu)
+ok   math/bin_pack / example 2 (8, 7, 5 open three bins; 4, 3, 2, 1 fill them to 10)
+ok   math/bin_pack / example 3 (in list order four bins, where decreasing needs three)
+ok   math/bin_pack / example 4 (too heavy: a bin of its own)
+ok   math/bin_pack / example 5 (another rule)
+ok   math/bin_pack_place / example 1
+ok   math/bin_pack_place / example 2 (3 + 3 > 5: a new bin)
+ok   math/chi2_cdf / example 1
+ok   math/chi2_cdf / example 2
+ok   math/chi2_inv / example 1
+ok   math/chi2_inv / example 2
+ok   math/closure_of / example 1
+ok   math/difference / example 1
+ok   math/f_cdf / example 1
+ok   math/f_inv / example 1 (F(0.95; 5, 10) of the table)
+ok   math/gradient_1d / example 1 (a linear field has a constant gradient)
+ok   math/indistinguishable / example 1
+ok   math/indistinguishable / example 2
+ok   math/interp / example 1 (linear between two points)
+ok   math/interp / example 2 (before a step)
+ok   math/interp / example 3 (a step: the later point holds from its x on)
+ok   math/interp / example 4 (the last value after the last point)
+ok   math/intersect / example 1
+ok   math/laplacian_1d / example 1 (x^2 sampled at 1..4 with its values at 0 and 5 beyond the ends: the second derivative 2 everywhere)
+ok   math/laplacian_1d / example 2 (a uniform field with closed ends does not change)
+ok   math/laplacian_2d / example 1 (the stencil of a unit peak)
+ok   math/lognormal_capped_mean / example 1 (e^0.5 Phi(-1) + 1/2)
+ok   math/lognormal_capped_mean / example 2 (a cap far above: the plain mean e^(1/2))
+ok   math/lognormal_mu_for_capped_mean / example 1 (back to mu = 0)
+ok   math/median / example 1
+ok   math/median / example 2 (the mean of the middle two)
+ok   math/median / example 3
+ok   math/normal_cdf / example 1 (the two-sided 95 % point)
+ok   math/normal_cdf / example 2 (the far lower tail keeps its digits)
+ok   math/normal_inv / example 1
+ok   math/normal_inv / example 2
+ok   math/normal_q / example 1 (the one-sided 95 % point)
+ok   math/normal_q / example 2
+ok   math/open_hull / example 1
+ok   math/quantile / example 1 (rank ceil(2.5) = 3 of 5)
+ok   math/quantile / example 2
+ok   math/quantile / example 3 (rank ceil(3.6) = 4: a value of the list, never between two)
+ok   math/quantile / example 4 (0 is the least)
+ok   math/quantile / example 5 (one value is every quantile)
+ok   math/quantile / example 6 (no values, no quantile)
+ok   math/student_t_cdf / example 1 (t(0.975, 10) of the table)
+ok   math/student_t_cdf / example 2 (one degree of freedom is Cauchy: 1/2 + atan(t) / pi)
+ok   math/student_t_inv / example 1
+ok   math/student_t_inv / example 2
+ok   math/union / example 1 (a repeat is kept once, the order is set()'s)
+ok   os/platform_matches / example 1
+ok   os/platform_matches / example 2
+ok   os/version_number / example 1
+ok   os/version_number / example 2
+ok   os/version_number / example 3
+ok   physics/thin_lens_image / example 1
+ok   physics/unit_factor / example 1
+ok   physics/unit_factor / example 2
+ok   physics/water_latent_heat / example 1
+ok   physics/water_sat_pressure / example 1 (101.418 kPa at 100 C (IAPWS-95))
+ok   physics/water_sat_temperature / example 1 (311.0 C at 10 MPa)
+ok   registry/registry_content_tag / example 1
+ok   registry/registry_loopback / example 1
+ok   registry/registry_loopback / example 2
+ok   registry/registry_loopback / example 3
+ok   registry/registry_loopback / example 4 (a name that only starts like a loopback address)
+ok   registry/registry_name / example 1 (the port is not a tag)
+ok   registry/registry_name / example 2
+ok   registry/registry_name / example 3
+ok   registry/registry_repository / example 1
+ok   resilience/copy_paths / example 1
+ok   resilience/dependency_paths / example 1
+ok   resilience/load_profile / example 1 (noon is the peak)
+ok   resilience/load_profile / example 2 (noon of a holiday)
+ok   resilience/redundancy / example 1
+ok   resilience/redundancy / example 2
+ok   resilience/scaling_copies / example 1
+ok   resilience/scaling_copies / example 2
+ok   resilience/served / example 1
+ok   resilience/served / example 2
+ok   resilience/zone_groups / example 1
+ok   synthesis/synthesis_endpoint_ports / example 1
+ok   synthesis/synthesis_endpoint_ports / example 2 (a unit without endpoints)
+ok   synthesis/synthesis_image / example 1
+ok   synthesis/synthesis_image / example 2
+ok   synthesis/synthesis_image / example 3
+ok   synthesis/synthesis_image / example 4
+ok   synthesis/synthesis_serve / example 1
+ok   synthesis/synthesis_serve / example 2
+ok   synthesis/synthesis_serve / example 3
+ok   synthesis/synthesis_store_ok / example 1
+ok   synthesis/synthesis_store_ok / example 2
+ok   synthesis/synthesis_store_ok / example 3
+ok   synthesis/synthesis_store_ok / example 4
+ok   tutorial-charts/arc_path / example 1
+ok   tutorial-charts/arc_path / example 2
+ok   tutorial-charts/graph_record / example 1
+ok   tutorial-charts/px / example 1
+ok   tutorial-charts/px / example 2
+ok   tutorial-charts/px / example 3
+ok   tutorial-charts/transitions / example 1
+ok   tutorial-design/contrast / example 1
+ok   tutorial-design/contrast / example 2
+ok   tutorial-design/css_hex / example 1
+ok   tutorial-design/css_hex / example 2
+ok   tutorial-design/custom_properties / example 1
+ok   tutorial-design/font_size_of / example 1
+ok   tutorial-design/font_size_of / example 2
+ok   tutorial-design/font_size_of / example 3
+ok   tutorial-design/font_size_of / example 4
+ok   tutorial-design/size_low / example 1
+ok   tutorial-design/size_low / example 2
+ok   tutorial-design/size_low / example 3
+ok   tutorial-design/size_low / example 4
+ok   tutorial-design/size_low / example 5
+ok   tutorial-design/size_low / example 6
+ok   tutorial-design/size_low / example 7
+ok   tutorial-design/size_low / example 8
+ok   tutorial-design/size_low / example 9
+ok   tutorial-design/type_findings / example 1
+ok   tutorial-design/type_findings / example 2
+ok   tutorial-eval/ev_block_text / example 1
+ok   tutorial-eval/ev_declaration_text / example 1
+ok   tutorial-eval/ev_dollars / example 1
+ok   tutorial-eval/ev_dollars / example 2
+ok   tutorial-eval/ev_flow / example 1
+ok   tutorial-eval/ev_flow / example 2
+ok   tutorial-eval/ev_items / example 1
+ok   tutorial-eval/ev_items / example 2
+ok   tutorial-eval/ev_met / example 1
+ok   tutorial-eval/ev_met / example 2
+ok   tutorial-eval/ev_runs / example 1
+ok   tutorial-eval/ev_sentences / example 1
+ok   tutorial-eval/ev_unresolved / example 1
+ok   tutorial-eval/ev_unresolved / example 2
+ok   tutorial-eval/ev_uses / example 1
+ok   tutorial-eval/ev_uses / example 2
+ok   tutorial-eval/ev_uses / example 3
+ok   tutorial-markdown/code_words / example 1
+ok   tutorial-markdown/code_words / example 2
+ok   tutorial-markdown/heading_block / example 1
+ok   tutorial-markdown/highlight_sh / example 1
+ok   tutorial-markdown/highlight_spec / example 1
+ok   tutorial-markdown/inline_runs / example 1
+ok   tutorial-markdown/inline_runs / example 2
+ok   tutorial-markdown/line_kind / example 1
+ok   tutorial-markdown/line_kind / example 2
+ok   tutorial-markdown/line_kind / example 3
+ok   tutorial-markdown/line_kind / example 4
+ok   tutorial-markdown/line_kind / example 5
+ok   tutorial-markdown/line_kind / example 6
+ok   tutorial-markdown/line_kind / example 7
+ok   tutorial-markdown/line_kind / example 8
+ok   tutorial-markdown/quote_block / example 1
+ok   tutorial-markdown/read_markdown / example 1
+ok   tutorial-markdown/read_markdown / example 2
+ok   tutorial-markdown/slug / example 1
+ok   tutorial-markdown/slug / example 2
+ok   tutorial-markdown/table_block / example 1
+ok   tutorial-markdown/table_cells / example 1
+ok   tutorial-markdown/word_count / example 1
+ok   tutorial-releases/bump_rank / example 1
+ok   tutorial-releases/bump_rank / example 2
+ok   tutorial-releases/package_status / example 1
+ok   tutorial-releases/package_status / example 2
+ok   tutorial-releases/pages_of / example 1
+ok   tutorial-releases/short_value / example 1
+ok   tutorial-releases/short_value / example 2
+ok   tutorial-runner/shown_value / example 1
+ok   tutorial-runner/shown_value / example 2
+ok   tutorial-tools/ls_page / example 1
+ok   tutorial-tools/rr_date / example 1
+ok   tutorial-tools/rr_date / example 2
+ok   tutorial-tools/rr_in / example 1
+ok   tutorial-tools/rr_in / example 2
+ok   tutorial-tools/rr_joined / example 1
+ok   tutorial-tools/rr_joined / example 2
+ok   tutorial-tools/rr_note / example 1
+ok   tutorial-tools/rr_note / example 2
+ok   tutorial-tools/rr_operands / example 1
+ok   tutorial-tools/rr_package / example 1
+ok   tutorial-tools/rr_package / example 2
+ok   tutorial-tools/rr_pages / example 1
+ok   tutorial-tools/rr_pairs / example 1
+ok   tutorial-tools/rr_part / example 1
+ok   tutorial-tools/rr_part / example 2
+ok   tutorial-tools/rr_part_body / example 1
+ok   tutorial-tools/rr_title / example 1
+ok   tutorial-tools/rr_title / example 2
+ok   tutorial-tools/rr_trimmed / example 1
+ok   tutorial-tools/rr_trimmed / example 2
+ok   tutorial-tools/rr_world / example 1
+ok   tutorial-tools/ss_answer / example 1
+ok   tutorial-tools/ss_answer / example 2
+ok   tutorial-tools/ss_since / example 1
+ok   tutorial-tools/ss_since / example 2
+ok   tutorial-ux/ux_asset_named / example 1
+ok   tutorial-ux/ux_asset_named / example 2
+ok   tutorial-ux/ux_asset_named / example 3
+ok   tutorial-ux/ux_asset_named / example 4
+ok   tutorial-ux/ux_asset_named / example 5
+ok   tutorial-ux/ux_field / example 1
+ok   tutorial-ux/ux_field / example 2
+ok   tutorial-ux/ux_field / example 3
+ok   tutorial-ux/ux_field / example 4
+ok   tutorial-ux/ux_record_problems / example 1
+ok   tutorial-ux/ux_record_problems / example 2
+ok   tutorial-ux/ux_record_problems / example 3
+ok   tutorial-ux/ux_record_problems / example 4
+ok   tutorial-ux/ux_record_problems / example 5
+ok   tutorial-ux/ux_record_problems / example 6
+ok   tutorial/action_findings / example 1
+ok   tutorial/action_findings / example 2
+ok   tutorial/action_findings / example 3
+ok   tutorial/aside_findings / example 1
+ok   tutorial/bar_findings / example 1
+ok   tutorial/bar_findings / example 2
+ok   tutorial/bar_findings / example 3
+ok   tutorial/card_summary / example 1
+ok   tutorial/card_summary / example 2
+ok   tutorial/card_summary / example 3
+ok   tutorial/card_summary / example 4
+ok   tutorial/close_braces / example 1
+ok   tutorial/close_braces / example 2
+ok   tutorial/copy_findings / example 1
+ok   tutorial/copy_findings / example 2
+ok   tutorial/copy_findings / example 3
+ok   tutorial/copy_findings / example 4
+ok   tutorial/dedent / example 1
+ok   tutorial/edge_findings / example 1
+ok   tutorial/edge_findings / example 2
+ok   tutorial/focus_findings / example 1
+ok   tutorial/focus_findings / example 2
+ok   tutorial/focus_findings / example 3
+ok   tutorial/focus_findings / example 4
+ok   tutorial/graph_label_findings / example 1
+ok   tutorial/graph_label_findings / example 2
+ok   tutorial/graph_label_findings / example 3
+ok   tutorial/here_findings / example 1
+ok   tutorial/here_findings / example 2
+ok   tutorial/here_findings / example 3
+ok   tutorial/layout_findings / example 1
+ok   tutorial/layout_findings / example 2
+ok   tutorial/listed_findings / example 1
+ok   tutorial/listed_findings / example 2
+ok   tutorial/listed_findings / example 3
+ok   tutorial/motion_findings / example 1
+ok   tutorial/motion_findings / example 2
+ok   tutorial/narrow_findings / example 1
+ok   tutorial/narrow_findings / example 2
+ok   tutorial/page_findings / example 1
+ok   tutorial/page_findings / example 2
+ok   tutorial/page_findings / example 3
+ok   tutorial/page_findings / example 4
+ok   tutorial/page_findings / example 5
+ok   tutorial/provenance / example 1
+ok   tutorial/provenance / example 2
+ok   tutorial/reading_minutes / example 1
+ok   tutorial/reading_minutes / example 2
+ok   tutorial/region / example 1
+ok   tutorial/region / example 2
+ok   tutorial/region / example 3
+ok   tutorial/ring_findings / example 1
+ok   tutorial/ring_findings / example 2
+ok   tutorial/ring_findings / example 3
+ok   tutorial/search_firsts / example 1
+ok   tutorial/search_firsts / example 2
+FAIL tutorial/search_firsts / example 3
+       search_firsts([{"path":"index.html","kind":"home","source":"content/index.md","title":"Systems you can check, run and build","description":"Entaxis is a language for describing systems.","blocks":[{"kind":"heading","level":2,"text":"What you will learn","id":"what-you-will-learn","runs":[{"kind":"text","text":"What you will learn"}]},{"kind":"list","items":[[{"kind":"text","text":"What a system is: its params, its contracts, and the runs that test it (scenarios)."}],[{"kind":"text","text":"What the commands do with a world, the packages loaded together."}]]}]},{"path":"what-is-entaxis.html","kind":"chapter","source":"content/what-is-entaxis.md","title":"What entaxis is","description":"A language for describing systems.","blocks":[{"kind":"heading","level":2,"text":"A world, checked before it runs","id":"a-world-checked-before-it-runs","runs":[{"kind":"text","text":"A world, checked before it runs"}]},{"kind":"para","runs":[{"kind":"text","text":"A world is the packages loaded together."}]}]},{"path":"scenarios-and-tests.html","kind":"chapter","source":"content/scenarios-and-tests.md","title":"Scenarios and tests","description":"A scenario is a run of a system written down.","blocks":[]}], ["scenario","world","what is a scenario","how is a world checked"]) = ["scenarios-and-tests.html","what-is-entaxis.html#a-world-checked-before-it-runs","",""], expected ["scenarios-and-tests.html","what-is-entaxis.html#a-world-checked-before-it-runs","scenarios-and-tests.html","what-is-entaxis.html#a-world-checked-before-it-runs"]
+ok   tutorial/search_page / example 1
+ok   tutorial/search_subjects / example 1
+ok   tutorial/search_subjects / example 2
+ok   tutorial/search_subjects / example 3
+ok   tutorial/search_uses / example 1
+ok   tutorial/search_uses / example 2
+ok   tutorial/search_uses / example 3
+ok   tutorial/search_words / example 1
+ok   tutorial/section_findings / example 1
+ok   tutorial/section_findings / example 2
+ok   tutorial/section_findings / example 3
+ok   tutorial/section_findings / example 4
+ok   tutorial/summary_findings / example 1
+ok   tutorial/summary_findings / example 2
+ok   tutorial/text_sentences / example 1
+ok   tutorial/text_sentences / example 2
+ok   tutorial/text_sentences / example 3
+ok   web-formats/ascii_char / example 1
+ok   web-formats/ascii_char / example 2
+ok   web-formats/ascii_code / example 1
+ok   web-formats/ascii_code / example 2
+ok   web-formats/ascii_code / example 3
+ok   web-formats/base64_decode / example 1 (§ 10)
+ok   web-formats/base64_decode / example 2 (§ 10)
+ok   web-formats/base64_decode / example 3 (§ 5, unpadded)
+ok   web-formats/base64_encode / example 1 (§ 10)
+ok   web-formats/base64_encode / example 2 (§ 10)
+ok   web-formats/base64_encode / example 3 (§ 10)
+ok   web-formats/base64_encode / example 4 (§ 10)
+ok   web-formats/base64_encode / example 5 (§ 10)
+ok   web-formats/base64_encode / example 6 (§ 10)
+ok   web-formats/base64_encode / example 7 (§ 10)
+ok   web-formats/base64_encode / example 8 (§ 5 and § 3.2, padding omitted)
+ok   web-formats/hex_byte / example 1
+ok   web-formats/hex_byte / example 2
+ok   web-formats/json_kind / example 1
+ok   web-formats/json_kind / example 2
+ok   web-formats/json_kind / example 3
+ok   web-formats/json_kind / example 4
+ok   web-formats/json_kind / example 5
+ok   web-formats/json_number_interoperable / example 1
+ok   web-formats/json_number_interoperable / example 2
+ok   web-formats/json_parse / example 1 (§ 13)
+ok   web-formats/json_pointer_get / example 1 (§ 5: the whole document)
+ok   web-formats/json_pointer_get / example 2 (§ 5)
+ok   web-formats/json_pointer_get / example 3 (§ 5)
+ok   web-formats/json_pointer_get / example 4 (§ 5)
+ok   web-formats/json_pointer_get / example 5 (§ 5)
+ok   web-formats/json_pointer_get / example 6 (§ 5)
+ok   web-formats/json_pointer_get / example 7 (§ 5)
+ok   web-formats/json_pointer_get / example 8 (§ 5)
+ok   web-formats/json_pointer_get / example 9 (§ 5)
+ok   web-formats/json_pointer_get / example 10 (§ 4: a leading zero names no element)
+ok   web-formats/json_pointer_get / example 11 (§ 4: - names the nonexistent element after the last)
+ok   web-formats/json_pointer_text / example 1 (§ 13, the object example)
+ok   web-formats/json_pointer_text / example 2 (§ 13, the array example)
+ok   web-formats/json_pointer_tokens / example 1 (§ 4: ~01 is ~1, not /)
+ok   web-formats/json_pointer_tokens / example 2
+ok   web-formats/link_parse / example 1 (§ 3.5)
+ok   web-formats/link_parse / example 2 (§ 3.5)
+ok   web-formats/link_parse / example 3 (§ 3.5)
+ok   web-formats/link_parse / example 4 (§ 3.5, two links in one value)
+ok   web-formats/link_rels / example 1 (§ 3.5, two relation types)
+ok   web-formats/link_target / example 1 (§ 3.5)
+ok   web-formats/link_target / example 2 (§ 3.5, resolved)
+ok   web-formats/link_target / example 3 (no next link)
+ok   web-formats/pct_encode / example 1 (§ 1.2, level 1: {hello})
+ok   web-formats/pct_encode / example 2 (§ 1.2, level 2: {+hello})
+ok   web-formats/uri_drop_last_segment / example 1
+ok   web-formats/uri_drop_last_segment / example 2
+ok   web-formats/uri_parse / example 1 (Appendix B)
+ok   web-formats/uri_parse / example 2
+ok   web-formats/uri_recompose / example 1
+ok   web-formats/uri_remove_dot_segments / example 1 (§ 5.2.4)
+ok   web-formats/uri_remove_dot_segments / example 2 (§ 5.2.4)
+ok   web-formats/uri_reserved / example 1
+ok   web-formats/uri_reserved / example 2
+ok   web-formats/uri_reserved / example 3
+ok   web-formats/uri_resolve / example 1 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 2 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 3 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 4 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 5 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 6 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 7 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 8 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 9 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 10 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 11 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 12 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 13 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 14 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 15 (§ 5.4.1)
+ok   web-formats/uri_resolve / example 16 (§ 5.4.2, more .. than levels)
+ok   web-formats/uri_resolve / example 17 (§ 5.4.2)
+ok   web-formats/uri_resolve / example 18 (§ 5.4.2)
+ok   web-formats/uri_resolve / example 19 (§ 5.4.2)
+ok   web-formats/uri_template_expand / example 1 (§ 1.2 level 1)
+ok   web-formats/uri_template_expand / example 2 (§ 1.2 level 1)
+ok   web-formats/uri_template_expand / example 3 (§ 1.2 level 2)
+ok   web-formats/uri_template_expand / example 4 (§ 1.2 level 2)
+ok   web-formats/uri_template_expand / example 5 (§ 1.2 level 2)
+ok   web-formats/uri_template_expand / example 6 (§ 1.2 level 2)
+ok   web-formats/uri_template_expand / example 7 (§ 1.2 level 3)
+ok   web-formats/uri_template_expand / example 8 (§ 1.2 level 3)
+ok   web-formats/uri_template_expand / example 9 (§ 1.2 level 3)
+ok   web-formats/uri_template_expand / example 10 (§ 1.2 level 3)
+ok   web-formats/uri_template_expand / example 11 (§ 1.2 level 3)
+ok   web-formats/uri_template_expand / example 12 (§ 1.2 level 3)
+ok   web-formats/uri_template_expand / example 13 (§ 1.2 level 3)
+ok   web-formats/uri_template_expand / example 14 (§ 1.2 level 3)
+ok   web-formats/uri_template_expand / example 15 (§ 2.3: an undefined variable is skipped)
+ok   web-formats/uri_unreserved / example 1
+ok   web-formats/uri_unreserved / example 2
+ok   bidi/CommandCall / property in-order: holds, 8 states, 21 transitions
+ok   bidi/CommandCall / property answered: holds, 8 states, 21 transitions
+ok   bidi/CommandCallOverHttp / property in-order: holds, 8 states, 21 transitions
+ok   bidi/CommandCallOverHttp / property answered: holds, 8 states, 21 transitions
+ok   bidi/CommandCallOverWebSocket / property in-order: holds, 8 states, 21 transitions
+ok   bidi/CommandCallOverWebSocket / property answered: holds, 8 states, 21 transitions
+ok   bidi/NaiveStreamingRequest / property in-order: violated, 15 states, 33 transitions, counterexample 5 (path)
+ok   bidi/NaiveStreamingRequest / property answered: violated, 15 states, 33 transitions, counterexample 4 (path)
+ok   bidi/RequestReply / property in-order: holds, 7 states, 17 transitions
+ok   bidi/RequestReply / property answered: holds, 7 states, 17 transitions
+ok   bidi/RequestReplyOverHttp / property in-order: holds, 7 states, 17 transitions
+ok   bidi/RequestReplyOverHttp / property answered: holds, 7 states, 17 transitions
+ok   bidi/StreamingRequest / property in-order: holds, 43 states, 168 transitions
+ok   bidi/StreamingRequest / property answered: holds, 43 states, 168 transitions
+ok   bidi/StreamingRequestOverEventStream / property in-order: holds, 43 states, 168 transitions
+ok   bidi/StreamingRequestOverEventStream / property answered: holds, 43 states, 168 transitions
+ok   bidi/StreamingRequestOverWebSocket / property in-order: holds, 43 states, 168 transitions
+ok   bidi/StreamingRequestOverWebSocket / property answered: holds, 43 states, 168 transitions
+ok   boundary-http/Exchange / property nothing-after-exit: holds, 6 states, 13 transitions
+ok   boundary-http/ImagePush / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary-http/ImageWrite / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary-http/Listener / property answerable: holds, 28 states, 85 transitions
+ok   boundary-http/Listener / property nothing-after-exit: holds, 28 states, 85 transitions
+ok   boundary-http/MailOut / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary-http/WebSocket / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary/ByteStream / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary/Clock / property nothing-after-exit: holds, 2 states, 5 transitions
+ok   boundary/Datagrams / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary/Entropy / property nothing-after-exit: holds, 2 states, 6 transitions
+ok   boundary/Files / property nothing-after-exit: holds, 16 states, 94 transitions
+ok   boundary/Keychain / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary/Process / property nothing-after-exit: holds, 90 states, 417 transitions
+ok   boundary/Program / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary/Random / property nothing-after-exit: holds, 2 states, 4 transitions
+ok   boundary/Streams / property nothing-after-exit: holds, 28 states, 61 transitions
+ok   comms/MeshLayer / property granted-only: holds, 21 states, 25 transitions
+ok   comms/MeshLayer / property open-is-caught: violated, 3 states, 4 transitions, bound violation, counterexample 1 (path)
+ok   computer-science/ParallelProcesses / property unrestricted-sender-runs-ahead: violated, 2 states, 2 transitions, bound violation, counterexample 1 (path)
+ok   computer-science/PetriNet / property without-the-mutex-place: violated, 4 states, 7 transitions, bound violation, counterexample 2 (path)
+ok   consensus/Cluster3 / property election-safety: holds, 7515 states, 34038 transitions
+ok   consensus/Cluster3 / property eventual-leader: holds, 7515 states, 34038 transitions
+ok   database/Transactions / property serial-outcome: holds, 34 states, 50 transitions
+ok   database/Transactions / property both-finish: holds, 34 states, 50 transitions
+ok   database/Transactions / property no-stuck-transaction: holds, 34 states, 50 transitions
+ok   database/Transactions / property write-skew-under-snapshot: violated, 31 states, 47 transitions, bound violation, counterexample 8 (path)
+ok   database/Transactions / property lost-update-under-read-committed: holds, 31 states, 47 transitions
+ok   database/Transactions / property snapshot-refuses-the-lost-update: holds, 34 states, 50 transitions
+ok   distributed/CapacityPool / property capacity-kept: holds, 864 states, 3534 transitions
+ok   distributed/CapacityPool / property overbooked-member: violated, 19 states, 39 transitions, bound violation, counterexample 2 (path)
+ok   distributed/CapacityPool / property outbound-takes-the-held-share: violated, 101 states, 251 transitions, bound violation, counterexample 3 (path)
+ok   distributed/CapacityPool / property unconfirmed-reservation-outlives-its-expiry: violated, 25 states, 52 transitions, bound violation, counterexample 2 (path)
+ok   distributed/CapacityPool / property outbound-jumps-waiting-inbound: violated, 15 states, 30 transitions, bound violation, counterexample 2 (path)
+ok   distributed/CapacityPool / property open-ended-hold-given-back-by-another: violated, 82 states, 190 transitions, bound violation, counterexample 2 (path)
+ok   distributed/CapacityPool / property hold-outlives-what-it-was-taken-for: violated, 82 states, 190 transitions, bound violation, counterexample 2 (path)
+ok   distributed/CapacityPool / property safe: holds, 864 states, 3534 transitions
+ok   distributed/GCounter / property converges-to-the-count: holds, 15 states, 55 transitions
+ok   distributed/GCounter / property sum-double-counts: violated, 13 states, 31 transitions, bound violation, counterexample 3 (path)
+ok   distributed/GCounter / property max-loses-increments: violated, 17 states, 46 transitions, bound violation, counterexample 4 (path)
+ok   distributed/GCounter / property replicas-can-always-agree: holds, 15 states, 55 transitions
+ok   distributed/HeartbeatDetector / property no-suspicion-before-the-timeout: holds, 1011 states, 4542 transitions
+ok   distributed/HeartbeatDetector / property silence-is-suspected: holds, 1011 states, 4542 transitions
+ok   distributed/KeyedLease / property one-live-grant-per-key: holds, 45 states, 174 transitions
+ok   distributed/KeyedLease / property two-live-grants: violated, 9 states, 18 transitions, bound violation, counterexample 2 (path)
+ok   distributed/KeyedLease / property lapsed-grant-not-swept: violated, 19 states, 43 transitions, bound violation, counterexample 3 (path)
+ok   distributed/KeyedLease / property released-by-a-stranger: violated, 10 states, 20 transitions, bound violation, counterexample 2 (path)
+ok   distributed/KeyedLease / property safe: holds, 45 states, 174 transitions
+ok   distributed/Lease / property grants-never-overlap: holds, 2744 states, 7319 transitions
+ok   distributed/PNCounter / property converges-to-the-count: holds, 81 states, 351 transitions
+ok   distributed/PNCounter / property replicas-can-always-agree: holds, 81 states, 351 transitions
+ok   http/Http1Receiver / property no-smuggling: holds, 3 states, 8 transitions
+ok   http/Http1Receiver / property smuggling-when-lenient: violated, 3 states, 6 transitions, bound violation, counterexample 1 (path)
+ok   http/HttpCache / property no-stale-reuse: holds, 145 states, 443 transitions
+ok   http/HttpCache / property stale-without-validation: violated, 39 states, 87 transitions, bound violation, counterexample 3 (path)
+ok   http/OriginServer / property no-lost-update: holds, 8 states, 20 transitions
+ok   http/OriginServer / property lost-update-without-preconditions: violated, 3 states, 5 transitions, bound violation, counterexample 1 (path)
+ok   http/RateLimitedApi / property waits-for-retry-after: holds, 54 states, 116 transitions
+ok   http/RateLimitedApi / property hammering-without-retry-after: violated, 19 states, 40 transitions, bound violation, counterexample 4 (path)
+ok   http/RedirectFollower / property never-loops: holds, 10 states, 33 transitions
+ok   http/RedirectFollower / property chain-ends: holds, 10 states, 33 transitions
+ok   http/RetryingClient / property post-applied-at-most-once: holds, 65 states, 155 transitions
+ok   http/RetryingClient / property post-retried-twice-applied: violated, 23 states, 49 transitions, bound violation, counterexample 5 (path)
+ok   http/RetryingClient / property request-ends: holds, 65 states, 155 transitions
+ok   library-search/FirstLibrary / property the-fourth-check-out-breaks-the-count: violated, 5 states, 10 transitions, bound violation, counterexample 4 (path)
+ok   library-search/TwoProcessesSearched / property a-delayed-loan-splits-the-counts: violated, 3 states, 4 transitions, bound violation, counterexample 1 (path)
+ok   library/Branch / property one-copy-stays-in: holds, 11 states, 41 transitions
+ok   library/Branch / property all-can-come-back: holds, 11 states, 41 transitions
+ok   library/Branch / property the-first-draft-lends-the-last-copy: violated, 12 states, 38 transitions, bound violation, counterexample 5 (path)
+ok   networks/ReliableWindow / property in-order-once: holds, 1471 states, 6301 transitions
+ok   networks/ReliableWindow / property starves-under-weak-fairness: violated, 1471 states, 6301 transitions, bound constraint, counterexample 3 (lasso)
+ok   networks/ReliableWindow / property starves-under-strong-fairness: violated, 1471 states, 6301 transitions, bound constraint, counterexample 6 (lasso)
+ok   networks/ReliableWindow / property delivers-under-fairness-per-packet: holds, 4940 states, 28461 transitions
+ok   networks/ReliableWindow / property window-too-large: violated, 51 states, 117 transitions, bound violation, counterexample 6 (path)
+ok   philosophy/DutyBearer / property loyalty-breaches: violated, 2 states, 2 transitions, bound violation, counterexample 1 (path)
+ok   resilience/Scaling / property decisions-are-safe: holds, 292 states, 1339 transitions
+ok   synthesis/Notify / property in-order: holds, 7 states, 17 transitions
+ok   synthesis/Notify / property answered: holds, 7 states, 17 transitions
+ok   synthesis/NotifyDatagram / property in-order: holds, 87 states, 558 transitions
+ok   synthesis/NotifyDatagram / property answered: holds, 87 states, 558 transitions
+ok   synthesis/NotifyOverDatagram / property in-order: holds, 87 states, 558 transitions
+ok   synthesis/NotifyOverDatagram / property answered: holds, 87 states, 558 transitions
+ok   synthesis/NotifyOverHttp / property in-order: holds, 7 states, 17 transitions
+ok   synthesis/NotifyOverHttp / property answered: holds, 7 states, 17 transitions
+ok   synthesis/NotifyOverWebSocket / property in-order: holds, 7 states, 17 transitions
+ok   synthesis/NotifyOverWebSocket / property answered: holds, 7 states, 17 transitions
+ok   systems-theory/DoseAccumulator / property unsafe-without-interlock: violated, 4 states, 6 transitions, bound violation, counterexample 1 (path)
+ok   systems-theory/SafetyInterlock / property unsafe-without-interlock: violated, 3 states, 5 transitions, bound violation, counterexample 1 (path)
+ok   web-formats/LinkPager / property every-page-once: holds, 4 states, 7 transitions
+ok   web-formats/LinkPager / property cycles-without-the-guard: violated, 8 states, 14 transitions, bound violation, counterexample 2 (path)
+1814 scenario(s), 9 failed
+inherited: 241 run as obligations, 157 left as examples; 79 redefined, 77 of them no longer needed as overrides
+slowest: 15.9 s scenario tutorial/Production / a-broken-rule-is-refused
+slowest: 4.1 s scenario tutorial/Production / a-good-book-is-published
+slowest: 2.6 s scenario tutorial/Production / publish
+slowest: 2.4 s scenario tutorial/Production / a-runner-is-published
+slowest: 2.4 s scenario tutorial-eval/Script / write
+abstract: 7 system(s) leave 11 obligation(s) to their concrete extensions; 5 with no concrete extension here, untested: computer-science/ParallelProcesses (1), computer-science/PetriNet (1), philosophy/DutyBearer (1), systems-theory/DoseAccumulator (1), systems-theory/SafetyInterlock (3)
+       bidi/CommandCallParts: scenarios [], properties [in-order, answered] run on bidi/CommandCall, bidi/CommandCallOverHttp, bidi/CommandCallOverWebSocket
+       bidi/StreamingRequestParts: scenarios [], properties [in-order, answered] run on bidi/StreamingRequest, bidi/StreamingRequestOverEventStream, bidi/StreamingRequestOverWebSocket
+       computer-science/ParallelProcesses: scenarios [], properties [in-step] run on no extension
+       computer-science/PetriNet: scenarios [], properties [mutual-exclusion] run on no extension
+       philosophy/DutyBearer: scenarios [], properties [safe] run on no extension
+       systems-theory/DoseAccumulator: scenarios [], properties [interlocked] run on no extension
+       systems-theory/SafetyInterlock: scenarios [], properties [clears-only-below-reset, can-restart, interlocked] run on no extension
+metrics: 164 job(s), 32.8 s in jobs, 4927688 evals, 2216 MB allocated, peak resident 411 MB; `metrics --by ms|peak_kb|allocs` lists them
+metrics: run 1796718015664-624585 in ~/entaxis/tutorial-ux-rounds/build/run: 163 job(s) ran before, 29 figure(s) worse, 3 better (`metrics diff`)
+metrics:   worse allocs new (0.0 -> 20425.0) scenario tutorial-eval/Report / write
+metrics:   worse peak_kb new (0.0 -> 196.7) scenario tutorial-eval/Report / write
+metrics:   worse allocs new (0.0 -> 3211366.0) scenario tutorial/Production / publish
+metrics:   worse peak_kb new (0.0 -> 40060.1) scenario tutorial/Production / publish
+metrics:   worse allocs new (0.0 -> 1000428.0) scenario tutorial-eval/Script / write
+metrics: regressed scenario tutorial/Production / stages-run-in-order: allocs median of last runs 7896.0 now 13500
+metrics: regressed scenario tutorial/Production / a-runner-is-published: evals median of last runs 64002.5 now 76761
+metrics: regressed scenario tutorial/Production / a-runner-is-published: allocs median of last runs 209655.0 now 245629
+metrics: regressed scenario tutorial/Production / the-releases-are-listed: evals median of last runs 78328.5 now 91088
+metrics: regressed scenario tutorial/Production / the-releases-are-listed: allocs median of last runs 250022.5 now 277126
+metrics: regressed scenario tutorial/Production / a-file-is-shown: evals median of last runs 63874.5 now 76628
+metrics: regressed scenario tutorial/Production / a-file-is-shown: allocs median of last runs 189239.0 now 217261
+metrics: regressed scenario tutorial/Production / a-code-span-keeps-its-words: evals median of last runs 64187.5 now 76935
+metrics: regressed scenario tutorial/Production / a-code-span-keeps-its-words: allocs median of last runs 189851.0 now 216407
+metrics: regressed examples tutorial/search_firsts / (examples): allocs median of last runs 29396.5 now 34115
+metrics: regressed scenario tutorial/Production / a-good-book-is-published: evals median of last runs 63993.5 now 76764
+metrics: regressed scenario tutorial/Production / a-good-book-is-published: allocs median of last runs 200110.0 now 256404
+metrics: regressed scenario tutorial/Production / a-state-graph-is-drawn: evals median of last runs 67795.5 now 80564
+metrics: regressed scenario tutorial/Production / a-state-graph-is-drawn: allocs median of last runs 201413.5 now 234868
+metrics: regressed scenario tutorial-eval/Report / write: allocs median of last runs 10208.0 now 20425
+metrics: regressed scenario tutorial-eval/Script / write: ms median of last runs 257.8 now 2363.4
+metrics: regressed scenario tutorial/Production / a-broken-rule-is-refused: evals median of last runs 1948126.5 now 2316485
+metrics: regressed scenario tutorial/Production / a-broken-rule-is-refused: allocs median of last runs 5640916.5 now 6447252

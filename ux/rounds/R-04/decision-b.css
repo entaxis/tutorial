@@ -1,0 +1,5 @@
+/* R-04 decision B (UXF-048): on a phone a code block wraps its long lines, so no word of a line is
+   out of view; a word longer than the line breaks anywhere */
+@media (max-width: 30rem) {
+  .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

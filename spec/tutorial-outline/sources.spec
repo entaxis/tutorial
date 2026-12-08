@@ -66,7 +66,7 @@ fn tutorial_texts() -> Any {
 /// release`). A new release adds its record here; the production refuses a list out of order and a
 /// difference computed by another entaxis than the release the tutorial is built on.
 fn tutorial_releases() -> List<Any> {
-    [release_v0_1_0(), release_v0_2_0()]
+    [release_v0_1_0(), release_v0_2_0(), release_v0_3_0(), release_v0_4_0(), release_v0_5_0()]
 }
 
 // end releases
@@ -129,4 +129,25 @@ data-input release_v0_1_0 {
 /// What changed in release v0.2.0 of the tutorial, against v0.1.0.
 data-input release_v0_2_0 {
     file: "../records/releases/v0.2.0.json";
+}
+
+/// What changed in release v0.3.0 of the tutorial, against v0.2.0.
+data-input release_v0_3_0 {
+    file: "../records/releases/v0.3.0.json";
+}
+
+/// What changed in release v0.4.0 of the tutorial, against v0.3.0.
+data-input release_v0_4_0 {
+    file: "../records/releases/v0.4.0.json";
+}
+
+/// What changed in release v0.5.0 of the tutorial, against v0.4.0.
+data-input release_v0_5_0 {
+    file: "../records/releases/v0.5.0.json";
+}
+
+/// Every record of a release of the tutorial under records/releases/: one the list of releases
+/// leaves out is refused (rule unlisted-release, UXF-040).
+data-input release_files {
+    tree: {root: "../records/releases", files: ["**.json"]};
 }

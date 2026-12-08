@@ -188,6 +188,8 @@ system Production {
         require no_finding(state.findings, "release-order") else release-order;
         /// gather: every release was compared by the entaxis release the tutorial is built on
         require no_finding(state.findings, "release-tool") else release-tool;
+        /// gather: every record of a release of this tutorial is in the list of releases
+        require no_finding(state.findings, "unlisted-release") else unlisted-release;
         // end release-rules
         /// inspect: every link reaches a page and an anchor that exist
         require no_finding(state.findings, "broken-link") else broken-link;
@@ -234,6 +236,12 @@ system Production {
         /// inspect: every state graph's labels render at 14 px or more on a phone, and a graph
         /// wider than a phone's canvas scrolls by keyboard
         require no_finding(state.findings, "graph-label") else graph-label;
+        /// inspect: no link or button a keyboard reaches is drawn at opacity 0 while it has the
+        /// focus
+        require no_finding(state.findings, "focus-visible") else focus-visible;
+        /// inspect: every cell of a table names its column, so a row can stand as its cells on a
+        /// phone
+        require no_finding(state.findings, "table-labels") else table-labels;
         update {
             files: state.drafts,
             stage: "published",
@@ -304,6 +312,7 @@ system Production {
         {rule: "unknown-graph", found: ["unknown-graph b.md"]},
         {rule: "release-order", found: ["release-order v0.1.0"]},
         {rule: "release-tool", found: ["release-tool v0.1.0"]},
+        {rule: "unlisted-release", found: ["unlisted-release v9.9.9.json"]},
         {rule: "broken-link", found: ["broken-link a.html"]},
         {rule: "external-link", found: ["external-link a.html"]},
         {rule: "external-request", found: ["external-request a.html"]},
