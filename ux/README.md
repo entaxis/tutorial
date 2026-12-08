@@ -38,12 +38,21 @@ It exits 1 when a value of `baseline.json` got worse, got better and was not tak
 missing. With `--gates` in place of the baseline it exits 1 only when a gate fails
 (`gate_fails` above 0) and names each failure.
 
+- `small_text_runs`, `min_font_px`: every element with text of its own that is drawn, at the size
+  it is drawn: the computed font size, times the element's scale on screen for SVG text (a state
+  graph scaled down to a phone's width scales its labels with it). Under 14 px counts.
+- `report.md` names the build (commit, uncommitted files, `style.css` hash), each small text, each
+  axe violation, and each best-practice violation that `axe_best_practice` counts (page, rule,
+  impact, nodes, first target).
+- The baseline's scenario `screen-user` (`not_completed`, `actions_max`, `looks_max`) is read
+  from `<round dir>/screen-user.json`: run the screen-only user into it first.
+
 ## The screen-only user
 
 Hard gate 4: a newcomer's tasks done from what is on screen alone. Deterministic code, no model.
 
 ```
-node ux/tool/screen-user.mjs site ux/scenarios <result.json>
+node ux/tool/screen-user.mjs site ux/scenarios ux/rounds/R-03/after/screen-user.json
 ```
 
 Each task at 1280x800 and 390x844, light and dark, by pointer and by keyboard alone: 8 runs a
@@ -88,22 +97,30 @@ A task, `scenarios/<name>/task.json`:
 
 Tasks: `install` (from the first chapter, where to download a release), `state-space`,
 `scenario` (what a scenario is), `next-chapter`, `last-and-back` (the last chapter, then the start
-page). Keyboard limits hold room for added stops in the focus order (a copy button per code block);
-pointer limits are the path a newcomer should find.
+page), `search` (from a chapter, the section that explains `derive-suite`, by the search). Keyboard
+limits hold room for added stops in the focus order (a copy button per code block); pointer limits
+are the path a newcomer should find.
 
-Search, once the site has a field: a cue with `type` focuses the field and types the query, one
-action per character. Put it after the link the results show: the field is used only while no cue
-before it has a control in view, and once the results show the link, the link is used:
+Search: a cue with `type` focuses the field and types the query, one action per character. Put it
+after the link the results show: the field is used only while no cue before it has a control in
+view, and once the results show the link, the link is used:
 
 ```
 "cues": [
-  { "role": "link", "name": "The state space" },
-  { "role": "searchbox", "name": "Search", "type": "state space" }
+  { "role": "link", "name": "The scenarios a declaration obliges" },
+  { "role": "searchbox", "name": "Search the tutorial", "type": "derive-suite" }
 ]
 ```
 
-Raise the task's `limit` by the characters typed. A menu button below 1024 px: add its name as a
-`button` cue before the cues of the links it shows.
+Raise the task's `limit` by the characters typed. Task `search` expects the query `derive-suite`
+to list the section "The scenarios a declaration obliges" (`scenarios-and-tests.html`) among the
+results in view, at both sizes (on v0.3.0: 4 results, that section second).
+
+The menu button (`button "Menu"`, shown below 1024 px; it opens the parts and the chapters): a
+cue after the links it shows. At 390 px, where none of those links is in view, it is used before a
+look. In the open menu a later cue whose link is in view wins over a look toward an earlier cue's
+link below the fold: task `last-and-back` has no cue for the part link `Use`, because at 390 px
+chapter 14 sits below the parts in the open menu.
 
 ## Closed findings
 
@@ -139,7 +156,7 @@ The production refuses `publish` on these rules (`spec/tutorial/inspect.spec`):
 - `code-focus`: a code block or table wrapper a keyboard cannot reach (UXF-001).
 - `layout`: a style sheet without a declaration a fix rests on: `page-scroll` (UXF-002),
   `code-scroll-cue` (UXF-003), `rail-cue` (UXF-009), `text-measure` (UXF-013), `chip-words`
-  (UXF-014), `copy-in-bar` (UXF-007).
+  (UXF-014), `copy-in-bar` (UXF-007), `table-scroll-cue` (UXF-022).
 - `small-type`: a font size of the style sheet that can set text under 14 px (UXF-005;
   `type_findings` in `spec/design.spec`).
 - `search-and-menu`: a page whose bar on top lacks a labelled search field, or a menu button with
@@ -149,3 +166,14 @@ The production refuses `publish` on these rules (`spec/tutorial/inspect.spec`):
 - `one-action`: a start page with more than one next step before the list of chapters (UXF-012).
 - `card-summary`: a chapter card whose summary is cut or is no whole sentence, or a style sheet
   that clamps it (UXF-011).
+- `section-list`: a chapter with sections and no "On this page" disclosure before them, or a
+  style sheet that does not show it below 76rem (UXF-029).
+- `current-chapter`: a chapter whose bar on top does not name it, or a style sheet that does not
+  show that line below 64rem (UXF-030).
+- `named-aside`: a side landmark without a name (UXF-031).
+- `endless-motion`: an animation that runs without end and that the reader did not start (UXF-024).
+- `graph-label`: state-graph labels that render under 14 px on a phone, or a graph wider than its
+  canvas that the keyboard cannot scroll (UXF-028).
+
+Search (UXF-023, UXF-025) is held by the examples of `search_firsts` in
+`spec/tutorial/search.spec`: the first result for install, download and a glossary term.

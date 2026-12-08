@@ -12,14 +12,14 @@ Entaxis has no proof method. The evidence it gives is of four kinds:
 
 - a **test**: a scenario run, its steps and what they gave;
 - an **exploration**: the states a search reached within a bound, with no invariant broken;
-- a **reference**: a value measured or published outside the model, held to a tolerance;
+- a **reference**: a value measured or published outside the model, which the model's value must match within a stated margin;
 - an **endorsement**: a person or a body vouching for a claim.
 
 Each is as strong as what was run. `explore` says so itself: it confirms only that no counterexample was found within its bound. Only the first two are checks a program runs: a reference is a value compared with one from outside, and an endorsement records who vouches.
 
 ## Side by side
 
-| | Lean | entaxis |
+| Aspect | Lean | entaxis |
 |---|---|---|
 | You write | definitions, theorems and proofs | systems: state, operations, contracts, parts, scenarios |
 | The question | is this true in every case? | does this system do what it says, in these runs and states? |
@@ -34,7 +34,7 @@ Lean is ahead where a guarantee must hold for every input: a property of an algo
 
 Entaxis is ahead where a system must be described as a whole and then run: its parts and how they are wired, where each part runs, what it measures over time, what it becomes (services, binaries, libraries, pages, container images and the charts that deploy them), and whether those still pass its scenarios. It has a simulator with measures, and writers that build all of these from the same text. [Deploy the shelf as a web service](deploy-a-web-service.html) builds one: a service in a container image.
 
-It also has a model checker, `check-model`. When the states a system can reach are finite and fit its bounds, it visits every one and decides temporal properties over every run. These are formulas of the temporal logics CTL and LTL, such as "from every state, every copy can still come back". When a bound cuts the search short, the verdict is `unknown`, not `holds`.
+It also has a model checker, `check-model`. When the states a system can reach are finite and fit its bounds, it visits every one and decides temporal properties over every run. A temporal property says how states may follow each other along a run, such as "from every state, every copy can still come back". It is written as a formula of the logics CTL and LTL: for a branch of two shelves, that one is `AG EF {state.north == 0 && state.south == 0}`, which [The state space](the-state-space.html) reads letter by letter. When a bound cuts the search short, the verdict is `unknown`, not `holds`. The bounds are a number of states and a size in memory, and flags raise them.
 
 The trusted base of entaxis is its two release binaries. A verdict is as right as the interpreter and the model checker inside them, and no second program checks it again.
 

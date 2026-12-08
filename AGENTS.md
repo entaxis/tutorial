@@ -21,6 +21,10 @@ markdown documents. content + structure must be seperated".
     joined by `package_text`), the state graphs (`tutorial_graphs`), the runtime
     (`tutorial_runtime`), the shown files (`tutorial_texts`), the records of the tutorial's releases,
     oldest first (`tutorial_releases`).
+  - `glossary.spec`: the words the tutorial explains, each with the file of the page that explains
+    it (`tutorial_glossary`; the walkthrough's `ev_glossary` and the search read it), and the words
+    a reader searches a section by that its text lacks (`tutorial_search_words`, by file and
+    anchor: `install`, `download` lead to "Before you start", UXF-023).
 - `spec/markdown.spec` (`tutorial-markdown`): the markdown reader (`read_markdown`: headings,
   paragraphs, fences with `key=value` info words, one-level lists, quotes with `[!NOTE]`-style
   alerts, pipe tables with `\|` escapes, breaks; inline code, strong, emphasis, links, images, no
@@ -45,7 +49,14 @@ markdown documents. content + structure must be seperated".
   - `gather.spec`, `parse.spec`, `excerpts.spec` (cutting a region out of a package, for parse),
     `compose.spec` (`expand_block`: one switch on a block's kind), `render.spec`, `inspect.spec`;
   - `search.spec` (for render): `search-index.js`, the search index (every page, every heading with
-    its anchor, the words under it), and `nav.js` (`spec/nav.js`), the script of the bar on top;
+    its anchor, the words under it, the one-word code spans its paragraphs open with, the glossary
+    terms it is the section to read for, the words `tutorial_search_words` gives it), and `nav.js`
+    (`spec/nav.js`), the script of the bar on top. `search_find` ranks the hits as `nav.js` does
+    (heading 8, opening code term 6, word 4, inside a word 2, page title 1, the defining section of
+    a glossary term ahead of all; UXF-025); a change to one is made in both. The start page
+    defines no glossary term (it names them in one line; the chapter is the section to read), so
+    the index carries none for it. `nav.js` keeps the
+    query in the page's history state, so Back brings it back to the field;
   - `findings.spec`: `finding`, `no_finding`, `rules` (read from the refusals), `found_in_time`;
   - `fixtures.spec`: the books of the scenarios (`small_book`, `breaking_book`).
 - The special blocks, each in one package with its CSS beside it; its components are in
@@ -68,6 +79,12 @@ markdown documents. content + structure must be seperated".
   shelves, `keep` param) carries three properties, one of them the first draft (`keep` 0) expected
   `violated` with a 5-step path, and `explore { depth: 6; }`. Every `spec` code
   block of the content is an excerpt of a package listed in `tutorial_specs`.
+- `spec/examples/library-search.spec` (`library-search`, world layer, in `CANONICAL`): the searches
+  given a composition's operations. `LibrarySearched` (`library/Library` with `explore { actions;
+  inputs; }`, region `searched`: 4 states, 10 transitions), `FirstLibrary` (the first version, no
+  carry: property expects `violated` at length 4), `TwoProcessesSearched` (`library-web`'s
+  two-process library: a delayed `lent` crossing breaks the invariant, property expects `violated`
+  at length 1). Its digest is in no session record: a change needs no `task session`.
 - `runtime/`: the browser unit of `library/LibraryInBrowser` (`task unit`, held fresh by `task
   check`) and the interpreter as WebAssembly as base64 text (`task module`; its digest is pinned
   in `spec/tutorial-outline/sources.spec`). The module is built from core `f02aa549` (release 0.3.0) in the managed
@@ -196,12 +213,15 @@ markdown documents. content + structure must be seperated".
   without it `run --execute` refuses every path at the first write, after all calls before it.
   `run` writes its process record under `--logs` (default `.entaxis-run` of the working
   directory, not of `--run-home`): the tasks pass `--logs build/run/.entaxis-run` (`RUN`).
-- `ux/` (`ux/README.md`): UI rounds on `site/`. `ux/tool/round.mjs` (Playwright and axe-core,
-  the one file of the repository not in entaxis: entaxis drives no browser) measures 150 runs
-  and, given `ux/baseline.json`, exits 1 on a value worse, better and not taken in, or missing.
+- `ux/` (`ux/README.md`): UI rounds on `site/`. `ux/tool/round.mjs` (Playwright and axe-core;
+  `ux/tool/*.mjs` are the repository's only code outside entaxis and the site's scripts: entaxis
+  drives no browser) measures 150 runs, every text at its rendered size (SVG text included), and,
+  given `ux/baseline.json`, exits 1 on a value worse, better and not taken in, or missing; the
+  screen-only user's keys of the baseline are read from `<round dir>/screen-user.json`, so run
+  `screen-user.mjs` into the round dir first.
   `ux/findings/UXF-nnn.md`: one record per finding; a closed S1 or S2 record names its regression
-  asset, a rule of `spec/tutorial/inspect.spec` (`hidden-focus`, `code-focus`, `layout` and its
-  guards in `layout_guards()`, `small-type`). A round: measure into `ux/rounds/R-nn/before`, five screeners
+  asset, a rule of `spec/tutorial/inspect.spec` (the list in `ux/README.md` § Regression assets),
+  examples, or a screen-only task. A round: measure into `ux/rounds/R-nn/before`, five screeners
   and two reviewers, `triage.md` (at most five changes, every S1 in, cost 1 for every finding),
   build each change against a rule that refuses it first, measure `after`, move
   `ux/baseline.json` and a row of `ux/rounds/trend.md` in the same change.
@@ -321,6 +341,15 @@ New rule, so `task check` passes:
 - `test` runs a system's declared properties too (`ok <system> / property <name>: holds`).
 - A property with `expect: "violated"` marks its path `role: "witness"`, not `counterexample`.
 - `explore` without an `explore {}` block searched to depth 4 here.
+- `explore` and `check-model` take only the system's own operations by default: `check-model
+  library/Library` (no operations of its own) is one state, `"actions": 0`, an empty search, not a
+  composition the searches cannot step. `explore { actions: ["desk.check-out", ...]; }` gives them
+  a part's operations, `inputs: {"desk.check-out": {card: ["", "c-1"]}}` their input values;
+  `check-model` reads the same block. Without `inputs` a `String` input got a value of the
+  search's own (the desk's every check-out refused), an `Int` input none. A placement's binding adds
+  its faults (`delay`, `break`, ...) to the search (`TwoProcessesSearched`).
+- `check` refuses a package, a domain or a system without a `///` summary (ES101), as it refuses a
+  system without a domain.
 - `diff <a file> <b file>` loads both files into the one world `-w` names: the older file runs in
   the newer world.
 - In JSX, a template string works in an attribute only; in text use `{a + " " + b}`.

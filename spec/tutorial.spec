@@ -220,6 +220,20 @@ system Production {
         require no_finding(state.findings, "small-type") else small-type;
         /// inspect: every page's bar on top holds a labelled search field and a named menu button
         require no_finding(state.findings, "search-and-menu") else search-and-menu;
+        /// inspect: a chapter with sections offers them in a disclosure at its top, shown where the
+        /// column of its headings is gone
+        require no_finding(state.findings, "section-list") else section-list;
+        /// inspect: a chapter's bar on top names the chapter, its number and its title, shown where
+        /// the list of chapters is in the menu
+        require no_finding(state.findings, "current-chapter") else current-chapter;
+        /// inspect: every side landmark of a page has a name
+        require no_finding(state.findings, "named-aside") else named-aside;
+        /// inspect: no animation runs without end unless the reader started it: a control turned
+        /// on, a run going
+        require no_finding(state.findings, "endless-motion") else endless-motion;
+        /// inspect: every state graph's labels render at 14 px or more on a phone, and a graph
+        /// wider than a phone's canvas scrolls by keyboard
+        require no_finding(state.findings, "graph-label") else graph-label;
         update {
             files: state.drafts,
             stage: "published",
@@ -329,6 +343,17 @@ system Production {
                 "search-and-menu b.html",
             ],
         },
+        {
+            rule: "section-list",
+            found: [
+                "section-list a.html",
+                "named-aside a.html",
+                "section-list b.html",
+                "named-aside b.html",
+            ],
+        },
+        {rule: "current-chapter", found: ["current-chapter a.html", "current-chapter b.html"]},
+        {rule: "named-aside", found: ["named-aside a.html", "named-aside b.html"]},
     ])]
     scenario a-broken-rule-is-refused {
         step gather(book: breaking_book(default(case.book, case.rule)));

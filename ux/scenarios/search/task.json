@@ -1,0 +1,10 @@
+{
+  "task": "Reading a chapter, find with the search the section that explains derive-suite",
+  "start": "a-first-system.html",
+  "target": { "page": "scenarios-and-tests.html", "role": "heading", "name": "The scenarios a declaration obliges" },
+  "cues": [
+    { "role": "link", "name": "The scenarios a declaration obliges" },
+    { "role": "searchbox", "name": "Search the tutorial", "type": "derive-suite" }
+  ],
+  "limit": { "pointer": 14, "keyboard": 30 }
+}

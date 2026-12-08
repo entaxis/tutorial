@@ -12,7 +12,7 @@ library/
   library.spec
 ```
 
-The world file names what every command loads: your file, and the two layers of the release your package builds on (`<release>` is the directory you unpacked it into):
+The world file names what every command loads: your file, and the two layers of the release your package builds on. `<release>` is the directory you unpacked it into, as an absolute path or one relative to the world file:
 
 ```yaml
 format: entaxis:systems-world/1
@@ -24,13 +24,13 @@ The package file opens with its name, the packages it uses, and its domain:
 ```spec excerpt=library#package
 ```
 
-`use` makes the declarations of other packages readable here: `economics`, a pillar (a base package for one science), and `synthesis`, the package of the standard library that places systems, which [Run it in your browser](run-it-in-your-browser.html) needs. `::` reads a name of another package.
+`use` makes the declarations of other packages readable here: `economics`, a pillar (a base package for one science), and `synthesis`, the package of the standard library that places systems, which [Run it in your browser](run-it-in-your-browser.html) needs. `::` reads a name of another package. A package of your own needs neither: with no `use` line and `domain lending;`, it loads on its own.
 
-A domain is an area of knowledge, and it only sorts systems. `domain lending within economics::exchange` puts the area `lending` under the area `exchange` of `economics`. A domain of your own may also stand alone: `domain lending;` loads too. `#[domain(lending)]` on a system places it there; `check` refuses a system without a domain; every problem it prints carries a code, this one ES101. Every command below runs in this directory and finds the world file by itself.
+A domain is an area of knowledge, and it only sorts systems. `domain lending within economics::exchange` puts the area `lending` under the area `exchange` of `economics`, which the pillar sums up as "parties trading goods, services and money": a loan is such a trade. `#[domain(lending)]` on a system places it there, and `check` refuses a system without a domain. Every problem `check` prints carries a code, this one ES101. It also wants a `///` line, the summary, above the package, each domain and each system: without one it prints ES101 too. Every command below runs in this directory and finds the world file by itself.
 
 ## The shelf
 
-A shelf owns some copies of one title and lends them out. `copies` is a param: it is fixed for one shelf, and `#[source(tuned)]` says where the number comes from: someone chose it, it was not measured or taken from a document ([Functions and unknowns](functions-and-unknowns.html) shows the other sources). `on_loan` is state: it changes. The invariant says what must hold in every state. It does not stop an operation: `test` fails any run that reaches a state where it does not hold, and the model checker of a later chapter searches for such a state. A measure is what the shelf reports: it is sampled during a run, and `#[aggregate(last)]` reports the last sample (`max` and `mean` are others). `port loans: offers lending` says the shelf offers the contract `lending` to whoever joins it; the next chapter shows the contract and the joining.
+A shelf owns some copies of one title and lends them out. `copies` is a param: it is fixed for one shelf, and `#[source(tuned)]` says where the number comes from: someone chose it, it was not measured or taken from a document ([Functions and unknowns](functions-and-unknowns.html) shows the other sources). `on_loan` is state: it changes. The invariant says what must hold in every state. It does not stop an operation, and `check` does not evaluate it. `test` fails any run that reaches a state where it does not hold, and the model checker of a later chapter searches for such a state. A measure is what the shelf reports: it is sampled during a run, and `#[aggregate(last)]` reports the last sample (`max`, `min` and `mean` report the largest, the smallest and the average). `port loans: offers lending` says the shelf offers the contract `lending` to whoever joins it. A contract lists the operations a system offers and what it promises about its state. `lending` is declared in the same file; the next chapter shows it and the joining. A shelf of your own can leave the port line out until then.
 
 ```spec excerpt=library#shelf-head
 ```

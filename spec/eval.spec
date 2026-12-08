@@ -482,46 +482,11 @@ fn ev_words(s: String) -> List<Any> {
     regex_find_all(s, "[A-Za-z0-9][A-Za-z0-9'-]*")
 }
 
-/// The words the tutorial explains, each with the page that explains it: a page before that one
-/// that uses the word uses it before the reader could know it.
+/// The words the tutorial explains, each with the page that explains it (`tutorial_glossary`, which
+/// the search reads too): a page before that one that uses the word uses it before the reader could
+/// know it.
 fn ev_glossary() -> List<Any> {
-    [
-        {term: "param", at: "index.md"},
-        {term: "invariant", at: "what-is-entaxis.md"},
-        {term: "measure", at: "what-is-entaxis.md"},
-        {term: "contract", at: "index.md"},
-        {term: "scenario", at: "index.md"},
-        {term: "pillar", at: "what-is-entaxis.md"},
-        {term: "metaspec", at: "what-is-entaxis.md"},
-        {term: "world", at: "index.md"},
-        {term: "domain", at: "what-is-entaxis.md"},
-        {term: "refusal", at: "a-first-system.md"},
-        {term: "carry", at: "contracts-and-parts.md"},
-        {term: "link", at: "what-is-entaxis.md"},
-        {term: "unknown", at: "functions-and-unknowns.md"},
-        {term: "provenance", at: "functions-and-unknowns.md"},
-        {term: "extends", at: "scenarios-and-tests.md"},
-        {term: "mutant", at: "scenarios-and-tests.md"},
-        {term: "state space", at: "the-state-space.md"},
-        {term: "model checker", at: "entaxis-and-lean.md"},
-        {term: "CTL", at: "the-state-space.md"},
-        {term: "LTL", at: "the-state-space.md"},
-        {term: "fairness", at: "the-state-space.md"},
-        {term: "adapter", at: "what-you-can-do.md"},
-        {term: "placement", at: "what-you-can-do.md"},
-        {term: "code IR", at: "what-you-can-do.md"},
-        {term: "Helm chart", at: "entaxis-and-lean.md"},
-        {term: "LSP", at: "developer-tools.md"},
-        {term: "MCP", at: "developer-tools.md"},
-        {term: "unit", at: "run-it-in-your-browser.md"},
-        {term: "binding", at: "a-page-and-two-containers.md"},
-        {term: "atomic", at: "a-page-and-two-containers.md"},
-        {term: "port", at: "what-is-entaxis.md"},
-        {term: "drift", at: "what-is-entaxis.md"},
-        {term: "realize", at: "what-is-entaxis.md"},
-        {term: "deadlock", at: "the-state-space.md"},
-        {term: "host", at: "run-it-in-your-browser.md"},
-    ]
+    tutorial_glossary()
 }
 
 /// Whether a text uses a term: the term as a whole word, in any case.

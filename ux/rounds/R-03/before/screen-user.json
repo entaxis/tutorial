@@ -1,0 +1,1291 @@
+{
+ "summary": {
+  "tasks": 5,
+  "runs": 40,
+  "completed": 40,
+  "not_completed": 0,
+  "actions_max": 49,
+  "looks_max": 9,
+  "hidden_focus": 0
+ },
+ "tasks": [
+  {
+   "name": "install",
+   "task": "Reading the first chapter, find where to download a release of entaxis"
+  },
+  {
+   "name": "last-and-back",
+   "task": "From the start page, reach the last chapter, then go back to the start page"
+  },
+  {
+   "name": "next-chapter",
+   "task": "At the end of a chapter, go on to the next one"
+  },
+  {
+   "name": "scenario",
+   "task": "From the start page, find what a scenario is"
+  },
+  {
+   "name": "state-space",
+   "task": "From the start page, reach the chapter on the state space"
+  }
+ ],
+ "runs": [
+  {
+   "task": "install",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 2,
+   "looks": 4,
+   "hidden_focus": 0,
+   "path": [
+    "what-is-entaxis.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"entaxis tutorial\"",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target"
+   ]
+  },
+  {
+   "task": "install",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 3,
+   "limit": 6,
+   "looks": 4,
+   "hidden_focus": 0,
+   "path": [
+    "what-is-entaxis.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Enter link \"entaxis tutorial\"",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target"
+   ]
+  },
+  {
+   "task": "install",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 2,
+   "looks": 4,
+   "hidden_focus": 0,
+   "path": [
+    "what-is-entaxis.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"entaxis tutorial\"",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target"
+   ]
+  },
+  {
+   "task": "install",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 3,
+   "limit": 6,
+   "looks": 4,
+   "hidden_focus": 0,
+   "path": [
+    "what-is-entaxis.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Enter link \"entaxis tutorial\"",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target"
+   ]
+  },
+  {
+   "task": "install",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 2,
+   "looks": 7,
+   "hidden_focus": 0,
+   "path": [
+    "what-is-entaxis.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"entaxis tutorial\"",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target"
+   ]
+  },
+  {
+   "task": "install",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 3,
+   "limit": 6,
+   "looks": 7,
+   "hidden_focus": 0,
+   "path": [
+    "what-is-entaxis.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Enter link \"entaxis tutorial\"",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target"
+   ]
+  },
+  {
+   "task": "install",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 2,
+   "looks": 7,
+   "hidden_focus": 0,
+   "path": [
+    "what-is-entaxis.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"entaxis tutorial\"",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target"
+   ]
+  },
+  {
+   "task": "install",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 3,
+   "limit": 6,
+   "looks": 7,
+   "hidden_focus": 0,
+   "path": [
+    "what-is-entaxis.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Enter link \"entaxis tutorial\"",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target",
+    "look for the target"
+   ]
+  },
+  {
+   "task": "last-and-back",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 3,
+   "limit": 4,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "what-you-can-do.html",
+    "what-changed.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"Use\"",
+    "click link \"14 What changed in each release of this \"",
+    "click link \"entaxis tutorial\""
+   ]
+  },
+  {
+   "task": "last-and-back",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 32,
+   "limit": 50,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "what-you-can-do.html",
+    "what-changed.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Tab link \"Use\"",
+    "Enter link \"Use\"",
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Tab link \"Use\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab link \"01 What entaxis is\"",
+    "Tab link \"02 Entaxis and Lean\"",
+    "Tab link \"03 A first system\"",
+    "Tab link \"04 Contracts, ports and parts\"",
+    "Tab link \"05 Functions and unknowns\"",
+    "Tab link \"06 Scenarios and tests\"",
+    "Tab link \"07 The state space\"",
+    "Tab link \"08 What you can do with it\"",
+    "Tab link \"09 Developer tools\"",
+    "Tab link \"10 Run it in your browser\"",
+    "Tab link \"11 Deploy the shelf as a web service\"",
+    "Tab link \"12 A page, and the library in two contai\"",
+    "Tab link \"13 How this tutorial is made\"",
+    "Tab link \"14 What changed in each release of this \"",
+    "Enter link \"14 What changed in each release of this \"",
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Enter link \"entaxis tutorial\""
+   ]
+  },
+  {
+   "task": "last-and-back",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 3,
+   "limit": 4,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "what-you-can-do.html",
+    "what-changed.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"Use\"",
+    "click link \"14 What changed in each release of this \"",
+    "click link \"entaxis tutorial\""
+   ]
+  },
+  {
+   "task": "last-and-back",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 32,
+   "limit": 50,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "what-you-can-do.html",
+    "what-changed.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Tab link \"Use\"",
+    "Enter link \"Use\"",
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Tab link \"Use\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab link \"01 What entaxis is\"",
+    "Tab link \"02 Entaxis and Lean\"",
+    "Tab link \"03 A first system\"",
+    "Tab link \"04 Contracts, ports and parts\"",
+    "Tab link \"05 Functions and unknowns\"",
+    "Tab link \"06 Scenarios and tests\"",
+    "Tab link \"07 The state space\"",
+    "Tab link \"08 What you can do with it\"",
+    "Tab link \"09 Developer tools\"",
+    "Tab link \"10 Run it in your browser\"",
+    "Tab link \"11 Deploy the shelf as a web service\"",
+    "Tab link \"12 A page, and the library in two contai\"",
+    "Tab link \"13 How this tutorial is made\"",
+    "Tab link \"14 What changed in each release of this \"",
+    "Enter link \"14 What changed in each release of this \"",
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Enter link \"entaxis tutorial\""
+   ]
+  },
+  {
+   "task": "last-and-back",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 2,
+   "limit": 4,
+   "looks": 6,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "what-changed.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "click link \"14 What changed in each release of this \"",
+    "click link \"entaxis tutorial\""
+   ]
+  },
+  {
+   "task": "last-and-back",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 25,
+   "limit": 50,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "what-changed.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab button \"Menu\"",
+    "Tab link \"Start reading\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab link \"01 What entaxis is Entaxis is a language\"",
+    "Tab link \"02 Entaxis and Lean Lean and entaxis bot\"",
+    "Tab link \"03 A first system This chapter writes on\"",
+    "Tab link \"04 Contracts, ports and parts One system\"",
+    "Tab link \"05 Functions and unknowns Not every rule\"",
+    "Tab link \"06 Scenarios and tests A scenario is a r\"",
+    "Tab link \"07 The state space A scenario follows on\"",
+    "Tab link \"08 What you can do with it A world of pa\"",
+    "Tab link \"09 Developer tools You write entaxis in \"",
+    "Tab link \"10 Run it in your browser The library of\"",
+    "Tab link \"11 Deploy the shelf as a web service The\"",
+    "Tab link \"12 A page, and the library in two contai\"",
+    "Tab link \"13 How this tutorial is made This site i\"",
+    "Tab link \"14 What changed in each release of this \"",
+    "Enter link \"14 What changed in each release of this \"",
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Enter link \"entaxis tutorial\""
+   ]
+  },
+  {
+   "task": "last-and-back",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 2,
+   "limit": 4,
+   "looks": 6,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "what-changed.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "look for link \"14 What changed in each release of this \"",
+    "click link \"14 What changed in each release of this \"",
+    "click link \"entaxis tutorial\""
+   ]
+  },
+  {
+   "task": "last-and-back",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 25,
+   "limit": 50,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "what-changed.html",
+    "index.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab button \"Menu\"",
+    "Tab link \"Start reading\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab link \"01 What entaxis is Entaxis is a language\"",
+    "Tab link \"02 Entaxis and Lean Lean and entaxis bot\"",
+    "Tab link \"03 A first system This chapter writes on\"",
+    "Tab link \"04 Contracts, ports and parts One system\"",
+    "Tab link \"05 Functions and unknowns Not every rule\"",
+    "Tab link \"06 Scenarios and tests A scenario is a r\"",
+    "Tab link \"07 The state space A scenario follows on\"",
+    "Tab link \"08 What you can do with it A world of pa\"",
+    "Tab link \"09 Developer tools You write entaxis in \"",
+    "Tab link \"10 Run it in your browser The library of\"",
+    "Tab link \"11 Deploy the shelf as a web service The\"",
+    "Tab link \"12 A page, and the library in two contai\"",
+    "Tab link \"13 How this tutorial is made This site i\"",
+    "Tab link \"14 What changed in each release of this \"",
+    "Enter link \"14 What changed in each release of this \"",
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Enter link \"entaxis tutorial\""
+   ]
+  },
+  {
+   "task": "next-chapter",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 1,
+   "looks": 8,
+   "hidden_focus": 0,
+   "path": [
+    "a-first-system.html",
+    "contracts-and-parts.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "click link \"Next Contracts, ports and parts\""
+   ]
+  },
+  {
+   "task": "next-chapter",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 49,
+   "limit": 60,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "a-first-system.html",
+    "contracts-and-parts.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Tab link \"Use\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab link \"01 What entaxis is\"",
+    "Tab link \"02 Entaxis and Lean\"",
+    "Tab link \"03 A first system\"",
+    "Tab link \"04 Contracts, ports and parts\"",
+    "Tab link \"05 Functions and unknowns\"",
+    "Tab link \"06 Scenarios and tests\"",
+    "Tab link \"07 The state space\"",
+    "Tab link \"08 What you can do with it\"",
+    "Tab link \"09 Developer tools\"",
+    "Tab link \"10 Run it in your browser\"",
+    "Tab link \"11 Deploy the shelf as a web service\"",
+    "Tab link \"12 A page, and the library in two contai\"",
+    "Tab link \"13 How this tutorial is made\"",
+    "Tab link \"14 What changed in each release of this \"",
+    "Tab link \"Link to this section\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"library/ entaxis.world.yaml library.spec\"",
+    "Tab button \"Copy the YAML\"",
+    "Tab pre \"format: entaxis:systems-world/1 roots: [\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// A lending library, the example the t\"",
+    "Tab link \"Run it in your browser\"",
+    "Tab link \"Link to this section\"",
+    "Tab link \"Functions and unknowns\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// One title on a shelf: the library ow\"",
+    "Tab link \"Link to this section\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab link \"Link to this section\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Three copies go out; a fourth loan i\"",
+    "Tab link \"Link to this section\"",
+    "Tab button \"Copy the commands\"",
+    "Tab pre \"entaxis-systems check entaxis-systems te\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"ok library/Shelf / lend-them-all ok libr\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"{ \"do\": \"lend\", \"accepted\": false, \"resu\"",
+    "Tab link \"Previous Entaxis and Lean\"",
+    "Tab link \"Next Contracts, ports and parts\"",
+    "Enter link \"Next Contracts, ports and parts\""
+   ]
+  },
+  {
+   "task": "next-chapter",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 1,
+   "looks": 8,
+   "hidden_focus": 0,
+   "path": [
+    "a-first-system.html",
+    "contracts-and-parts.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "click link \"Next Contracts, ports and parts\""
+   ]
+  },
+  {
+   "task": "next-chapter",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 49,
+   "limit": 60,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "a-first-system.html",
+    "contracts-and-parts.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Tab link \"Use\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab link \"01 What entaxis is\"",
+    "Tab link \"02 Entaxis and Lean\"",
+    "Tab link \"03 A first system\"",
+    "Tab link \"04 Contracts, ports and parts\"",
+    "Tab link \"05 Functions and unknowns\"",
+    "Tab link \"06 Scenarios and tests\"",
+    "Tab link \"07 The state space\"",
+    "Tab link \"08 What you can do with it\"",
+    "Tab link \"09 Developer tools\"",
+    "Tab link \"10 Run it in your browser\"",
+    "Tab link \"11 Deploy the shelf as a web service\"",
+    "Tab link \"12 A page, and the library in two contai\"",
+    "Tab link \"13 How this tutorial is made\"",
+    "Tab link \"14 What changed in each release of this \"",
+    "Tab link \"Link to this section\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"library/ entaxis.world.yaml library.spec\"",
+    "Tab button \"Copy the YAML\"",
+    "Tab pre \"format: entaxis:systems-world/1 roots: [\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// A lending library, the example the t\"",
+    "Tab link \"Run it in your browser\"",
+    "Tab link \"Link to this section\"",
+    "Tab link \"Functions and unknowns\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// One title on a shelf: the library ow\"",
+    "Tab link \"Link to this section\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab link \"Link to this section\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Three copies go out; a fourth loan i\"",
+    "Tab link \"Link to this section\"",
+    "Tab button \"Copy the commands\"",
+    "Tab pre \"entaxis-systems check entaxis-systems te\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"ok library/Shelf / lend-them-all ok libr\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"{ \"do\": \"lend\", \"accepted\": false, \"resu\"",
+    "Tab link \"Previous Entaxis and Lean\"",
+    "Tab link \"Next Contracts, ports and parts\"",
+    "Enter link \"Next Contracts, ports and parts\""
+   ]
+  },
+  {
+   "task": "next-chapter",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 1,
+   "looks": 9,
+   "hidden_focus": 0,
+   "path": [
+    "a-first-system.html",
+    "contracts-and-parts.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "click link \"Next Contracts, ports and parts\""
+   ]
+  },
+  {
+   "task": "next-chapter",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 27,
+   "limit": 60,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "a-first-system.html",
+    "contracts-and-parts.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab button \"Menu\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"library/ entaxis.world.yaml library.spec\"",
+    "Tab button \"Copy the YAML\"",
+    "Tab pre \"format: entaxis:systems-world/1 roots: [\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// A lending library, the example the t\"",
+    "Tab link \"Run it in your browser\"",
+    "Tab link \"Functions and unknowns\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// One title on a shelf: the library ow\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Three copies go out; a fourth loan i\"",
+    "Tab button \"Copy the commands\"",
+    "Tab pre \"entaxis-systems check entaxis-systems te\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"ok library/Shelf / lend-them-all ok libr\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"{ \"do\": \"lend\", \"accepted\": false, \"resu\"",
+    "Tab link \"Previous Entaxis and Lean\"",
+    "Tab link \"Next Contracts, ports and parts\"",
+    "Enter link \"Next Contracts, ports and parts\""
+   ]
+  },
+  {
+   "task": "next-chapter",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 1,
+   "looks": 9,
+   "hidden_focus": 0,
+   "path": [
+    "a-first-system.html",
+    "contracts-and-parts.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "look for link \"Next Contracts, ports and parts\"",
+    "click link \"Next Contracts, ports and parts\""
+   ]
+  },
+  {
+   "task": "next-chapter",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 27,
+   "limit": 60,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "a-first-system.html",
+    "contracts-and-parts.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab button \"Menu\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"library/ entaxis.world.yaml library.spec\"",
+    "Tab button \"Copy the YAML\"",
+    "Tab pre \"format: entaxis:systems-world/1 roots: [\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// A lending library, the example the t\"",
+    "Tab link \"Run it in your browser\"",
+    "Tab link \"Functions and unknowns\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// One title on a shelf: the library ow\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Three copies go out; a fourth loan i\"",
+    "Tab button \"Copy the commands\"",
+    "Tab pre \"entaxis-systems check entaxis-systems te\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"ok library/Shelf / lend-them-all ok libr\"",
+    "Tab button \"Copy the text\"",
+    "Tab pre \"{ \"do\": \"lend\", \"accepted\": false, \"resu\"",
+    "Tab link \"Previous Entaxis and Lean\"",
+    "Tab link \"Next Contracts, ports and parts\"",
+    "Enter link \"Next Contracts, ports and parts\""
+   ]
+  },
+  {
+   "task": "scenario",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 3,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"Check\""
+   ]
+  },
+  {
+   "task": "scenario",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 6,
+   "limit": 40,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Enter link \"Check\""
+   ]
+  },
+  {
+   "task": "scenario",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 3,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"Check\""
+   ]
+  },
+  {
+   "task": "scenario",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 6,
+   "limit": 40,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Enter link \"Check\""
+   ]
+  },
+  {
+   "task": "scenario",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 3,
+   "looks": 3,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"06 Scenarios and tests A scenario is a r\"",
+    "look for link \"06 Scenarios and tests A scenario is a r\"",
+    "look for link \"06 Scenarios and tests A scenario is a r\"",
+    "click link \"06 Scenarios and tests A scenario is a r\""
+   ]
+  },
+  {
+   "task": "scenario",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 14,
+   "limit": 40,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab button \"Menu\"",
+    "Tab link \"Start reading\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab link \"01 What entaxis is Entaxis is a language\"",
+    "Tab link \"02 Entaxis and Lean Lean and entaxis bot\"",
+    "Tab link \"03 A first system This chapter writes on\"",
+    "Tab link \"04 Contracts, ports and parts One system\"",
+    "Tab link \"05 Functions and unknowns Not every rule\"",
+    "Tab link \"06 Scenarios and tests A scenario is a r\"",
+    "Enter link \"06 Scenarios and tests A scenario is a r\""
+   ]
+  },
+  {
+   "task": "scenario",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 3,
+   "looks": 3,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"06 Scenarios and tests A scenario is a r\"",
+    "look for link \"06 Scenarios and tests A scenario is a r\"",
+    "look for link \"06 Scenarios and tests A scenario is a r\"",
+    "click link \"06 Scenarios and tests A scenario is a r\""
+   ]
+  },
+  {
+   "task": "scenario",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 14,
+   "limit": 40,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab button \"Menu\"",
+    "Tab link \"Start reading\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab link \"01 What entaxis is Entaxis is a language\"",
+    "Tab link \"02 Entaxis and Lean Lean and entaxis bot\"",
+    "Tab link \"03 A first system This chapter writes on\"",
+    "Tab link \"04 Contracts, ports and parts One system\"",
+    "Tab link \"05 Functions and unknowns Not every rule\"",
+    "Tab link \"06 Scenarios and tests A scenario is a r\"",
+    "Enter link \"06 Scenarios and tests A scenario is a r\""
+   ]
+  },
+  {
+   "task": "state-space",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 2,
+   "limit": 3,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html",
+    "the-state-space.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"Check\"",
+    "click link \"07 The state space\""
+   ]
+  },
+  {
+   "task": "state-space",
+   "viewport": "1280x800",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 21,
+   "limit": 40,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html",
+    "the-state-space.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Enter link \"Check\"",
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Tab link \"Use\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab link \"01 What entaxis is\"",
+    "Tab link \"02 Entaxis and Lean\"",
+    "Tab link \"03 A first system\"",
+    "Tab link \"04 Contracts, ports and parts\"",
+    "Tab link \"05 Functions and unknowns\"",
+    "Tab link \"06 Scenarios and tests\"",
+    "Tab link \"07 The state space\"",
+    "Enter link \"07 The state space\""
+   ]
+  },
+  {
+   "task": "state-space",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 2,
+   "limit": 3,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html",
+    "the-state-space.html"
+   ],
+   "reason": "",
+   "steps": [
+    "click link \"Check\"",
+    "click link \"07 The state space\""
+   ]
+  },
+  {
+   "task": "state-space",
+   "viewport": "1280x800",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 21,
+   "limit": 40,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "scenarios-and-tests.html",
+    "the-state-space.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Enter link \"Check\"",
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab link \"Understand\"",
+    "Tab link \"Write\"",
+    "Tab link \"Check\"",
+    "Tab link \"Use\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab link \"01 What entaxis is\"",
+    "Tab link \"02 Entaxis and Lean\"",
+    "Tab link \"03 A first system\"",
+    "Tab link \"04 Contracts, ports and parts\"",
+    "Tab link \"05 Functions and unknowns\"",
+    "Tab link \"06 Scenarios and tests\"",
+    "Tab link \"07 The state space\"",
+    "Enter link \"07 The state space\""
+   ]
+  },
+  {
+   "task": "state-space",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 3,
+   "looks": 3,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "the-state-space.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"07 The state space A scenario follows on\"",
+    "look for link \"07 The state space A scenario follows on\"",
+    "look for link \"07 The state space A scenario follows on\"",
+    "click link \"07 The state space A scenario follows on\""
+   ]
+  },
+  {
+   "task": "state-space",
+   "viewport": "390x844",
+   "theme": "light",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 15,
+   "limit": 40,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "the-state-space.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab button \"Menu\"",
+    "Tab link \"Start reading\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab link \"01 What entaxis is Entaxis is a language\"",
+    "Tab link \"02 Entaxis and Lean Lean and entaxis bot\"",
+    "Tab link \"03 A first system This chapter writes on\"",
+    "Tab link \"04 Contracts, ports and parts One system\"",
+    "Tab link \"05 Functions and unknowns Not every rule\"",
+    "Tab link \"06 Scenarios and tests A scenario is a r\"",
+    "Tab link \"07 The state space A scenario follows on\"",
+    "Enter link \"07 The state space A scenario follows on\""
+   ]
+  },
+  {
+   "task": "state-space",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "pointer",
+   "completed": true,
+   "actions": 1,
+   "limit": 3,
+   "looks": 3,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "the-state-space.html"
+   ],
+   "reason": "",
+   "steps": [
+    "look for link \"07 The state space A scenario follows on\"",
+    "look for link \"07 The state space A scenario follows on\"",
+    "look for link \"07 The state space A scenario follows on\"",
+    "click link \"07 The state space A scenario follows on\""
+   ]
+  },
+  {
+   "task": "state-space",
+   "viewport": "390x844",
+   "theme": "dark",
+   "mode": "keyboard",
+   "completed": true,
+   "actions": 15,
+   "limit": 40,
+   "looks": 0,
+   "hidden_focus": 0,
+   "path": [
+    "index.html",
+    "the-state-space.html"
+   ],
+   "reason": "",
+   "steps": [
+    "Tab link \"Skip to the text\"",
+    "Tab link \"entaxis tutorial\"",
+    "Tab searchbox \"Search the tutorial\"",
+    "Tab button \"Menu\"",
+    "Tab link \"Start reading\"",
+    "Tab button \"Copy the spec\"",
+    "Tab pre \"/// Lend one copy; refused when none is \"",
+    "Tab link \"01 What entaxis is Entaxis is a language\"",
+    "Tab link \"02 Entaxis and Lean Lean and entaxis bot\"",
+    "Tab link \"03 A first system This chapter writes on\"",
+    "Tab link \"04 Contracts, ports and parts One system\"",
+    "Tab link \"05 Functions and unknowns Not every rule\"",
+    "Tab link \"06 Scenarios and tests A scenario is a r\"",
+    "Tab link \"07 The state space A scenario follows on\"",
+    "Enter link \"07 The state space A scenario follows on\""
+   ]
+  }
+ ]
+}

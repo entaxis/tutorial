@@ -22,14 +22,19 @@ Each kind of source has its own place:
 | `runtime/` | the browser unit of the library and the interpreter as WebAssembly | written by `task unit` and `task module` |
 | `records/` | the state graphs of the library, what changed in each release of this tutorial, and the sessions with the containers | written by `task graphs`, `task release`, `task session` and `task library-session` |
 | `deploy/` | the Dockerfiles of the shelf's image and the library's, and the compose file of the library's two containers | Dockerfile, compose |
-| `spec/examples/` | the packages `library` and `library-web`, which every example on these pages is cut from | entaxis, `library-web` with JSX |
+| `spec/examples/` | the packages `library`, `library-web` and `library-search`, which every example on these pages is cut from | entaxis, `library-web` with JSX |
 
 A markdown file holds prose only: its title is its first heading, its lead its first paragraph. The outline holds no prose: it names files, orders them, and groups them into parts. The two meet in one value, the book:
 
 ```spec excerpt=tutorial-outline#book
 ```
 
-Each file is a `data-input` of the package: a declaration that names a file, whose content the package reads as a value when the world loads; a run of the production names the SHA-256 digest of every input it read, and each page shows the digest of its own file in its footer.
+Each file is a `data-input` of the package: a declaration that names a file, whose content the package reads as a value when the world loads. The start page's:
+
+```spec excerpt=tutorial-outline#input
+```
+
+`index_md()` then gives the text of `content/index.md`. A `.md` or `.txt` file is read as text, a `.json` file as a document. A run of the production names the SHA-256 digest of every input it read, and each page shows the digest of its own file in its footer.
 
 ## Six stages
 

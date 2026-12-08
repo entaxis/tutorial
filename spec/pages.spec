@@ -15,9 +15,9 @@ use html, tutorial-markdown, tutorial-design;
 // Which component draws which (`refs` does not follow JSX):
 //
 //   Doc: a whole page
-//     TopBar: Mark, TopLink, Search, MenuIcon, Contents > ContentsPart > ContentsItem
+//     TopBar: Mark, TopLink, Search, MenuIcon, Here, Contents > ContentsPart > ContentsItem
 //     HomeBody: Runs, Code, PartCards > Card, Blocks
-//     ChapterBody: Contents > ContentsPart > ContentsItem; Blocks; Pager; Toc
+//     ChapterBody: Contents > ContentsPart > ContentsItem; PageToc; Blocks; Pager; Toc
 //     Foot
 //   Icon: the icon file, mark.svg
 //   Blocks > Block, by the block's kind:
@@ -69,7 +69,8 @@ component Icon(theme: Any) {
 
 /// The bar on top: the mark and the name, then the parts and the search. On a narrow screen the
 /// parts give way to the button of the menu, which holds the parts and the chapters; nav.js opens
-/// it and answers the search.
+/// it and answers the search. On a chapter, a line under it names the chapter where the list of
+/// chapters is in the menu (UXF-030).
 component TopBar(page: Any, nav: Any) {
     <header class="top">
         <div class="top-in">
@@ -84,6 +85,7 @@ component TopBar(page: Any, nav: Any) {
             <Search nav={nav}/>
             <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><MenuIcon/><span>{nav.labels.menu}</span></button>
         </div>
+        <If test={page.kind != "home"}><Here page={page} nav={nav}/></If>
         <div id="site-menu" class="menu" hidden="true">
             <nav class="menu-parts" aria-label={nav.labels.parts}>
                 <Each of={nav.parts} as="p"><TopLink p={p} page={page}/></Each>
@@ -124,6 +126,14 @@ component Mark(size: Int) {
         <path d="M41 12 H50 V52 H41" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         <circle class="mark-dot" cx="32" cy="32" r="7.5"/>
     </svg>
+}
+
+/// The chapter the reader is in, on a line under the bar on top (UXF-030): the word for it, its
+/// number and its title. The style sheet shows it below 64rem, where the list of chapters is in
+/// the menu, and cuts a long title short.
+component Here(page: Any, nav: Any) {
+    let c = default(find(flatten(pluck(nav.parts, "chapters")), |x| x.id == page.id), {number: ""});
+    <p class="top-here"><span class="top-here-label">{nav.labels.here}</span>{" "}<span class="top-here-no">{let.c.number}</span>{" "}<span class="top-here-title">{page.title}</span></p>
 }
 
 /// A link of the bar on top: a part, marked when the page is in it.
@@ -181,9 +191,11 @@ component Card(c: Any) {
 // end card
 
 /// A chapter: the list of chapters, the text with its head, the pager, the headings to jump to.
+/// Each side column is a landmark named for what it holds (UXF-031); below 76rem, where the
+/// column of headings goes, the headings are in a disclosure under the head (UXF-029).
 component ChapterBody(page: Any, nav: Any) {
     <div class="shell">
-        <aside class="side"><Contents nav={nav} page={page}/></aside>
+        <aside class="side" aria-label={nav.labels.contents}><Contents nav={nav} page={page}/></aside>
         <main id="content" class="main">
             <article class="prose">
                 <header class="chapter-head">
@@ -191,12 +203,27 @@ component ChapterBody(page: Any, nav: Any) {
                     <h1>{page.title}</h1>
                     <p class="meta"><span>{page.minutes}</span><span>{page.words}</span></p>
                 </header>
+                <PageToc page={page} nav={nav}/>
                 <Blocks bs={page.blocks} labels={nav.labels}/>
             </article>
             <Pager page={page} nav={nav}/>
         </main>
-        <aside class="toc"><Toc page={page} nav={nav}/></aside>
+        <aside class="toc" aria-label={nav.labels.on_this_page}><Toc page={page} nav={nav}/></aside>
     </div>
+}
+
+/// The headings of a chapter in a disclosure under its head, closed until opened (UXF-029). The
+/// style sheet shows it below 76rem, where the column of headings beside the text goes; a
+/// keyboard opens it, no script needed.
+component PageToc(page: Any, nav: Any) {
+    <If test={len(page.toc) > 0}>
+        <details class="page-toc">
+            <summary>{nav.labels.on_this_page}</summary>
+            <nav aria-label={nav.labels.on_this_page}>
+                <ol><Each of={page.toc} as="t"><li class={`toc-l${t.level}`}><a href={`#${t.id}`}>{t.text}</a></li></Each></ol>
+            </nav>
+        </details>
+    </If>
 }
 
 /// The list of chapters, part by part.
@@ -423,8 +450,10 @@ component RunnerValue(f: Any) {
 
 // excerpt state-graph
 /// A state graph drawn: the states as circles at their cells, the moves between them as arcs in the
-/// colour of their action, the steps of a counterexample lit one after another; under it the key
-/// and the verdict of each property. Its data: graph_block (charts.spec).
+/// colour of their action, the steps of a counterexample marked and lit one after another while the
+/// reader plays them; under it the key and the verdict of each property. The canvas takes the
+/// keyboard's focus: on a phone it scrolls, and the labels keep their size. Its data: graph_block
+/// (charts.spec).
 component StateGraph(b: Any) {
     <figure class="sg" data-graph={b.name}>
         <figcaption class="sg-head">
@@ -433,7 +462,7 @@ component StateGraph(b: Any) {
             <If test={b.params != ""}><span class="sg-params">{b.labels.params} <code>{b.params}</code></span></If>
             <span class="sg-counts">{b.counts}</span>
         </figcaption>
-        <div class="sg-canvas">
+        <div class="sg-canvas" tabindex="0">
             <svg class="sg-svg" viewBox={b.view} width={b.width} height={b.height} role="img" aria-label={`${b.system}: ${b.counts}`}>
                 <defs>
                     <Each of={b.markers} as="m"><marker id={m.id} class={m.cls} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z"/></marker></Each>
@@ -444,6 +473,7 @@ component StateGraph(b: Any) {
             </svg>
         </div>
         <div class="sg-foot">
+            <If test={b.walked}><label class="sg-play"><input type="checkbox"/><span>{b.labels.play}</span></label></If>
             <p class="sg-axes">{b.axes}</p>
             <ul class="sg-key">
                 <Each of={b.legend} as="k"><li class={k.cls}>{k.name}</li></Each>

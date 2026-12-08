@@ -1,7 +1,8 @@
 // UI round measure for the tutorial site (ux/README.md).
 // usage: node round.mjs <site dir> <round dir> [<baseline.json> | --gates]
 // With a baseline it exits 1 when a key is worse than its value beyond its tolerance, better than
-// its value (take it into the baseline in the same change), or missing. With --gates it exits 1
+// its value (take it into the baseline in the same change), or missing. The keys of the baseline's
+// scenario screen-user are read from <round dir>/screen-user.json. With --gates it exits 1
 // only when a hard gate fails (gate_fails above 0), and names each failure: what CI holds, where
 // fonts differ from the machine the baseline was measured on.
 import { chromium } from 'playwright';
@@ -46,21 +47,35 @@ const measureInPage = () => {
     return false;
   };
   const name = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
-    (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : '');
+    ((el.getAttribute('class') || '').trim() ? '.' + el.getAttribute('class').trim().split(/\s+/).join('.') : '');
   const past = [];
   for (const el of document.body.querySelectorAll('*')) {
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
     if (r.right > vw + 1 && !scrollable(el)) past.push(name(el) + ' right=' + Math.round(r.right));
   }
+  // Every element that holds text of its own and is drawn, at the size it is drawn: the computed font
+  // size, times the element's scale on screen for SVG text (a drawing scaled to its box scales its
+  // labels). The site sets no CSS scale on HTML text.
   const small = [];
   let minFont = 1e9;
-  for (const el of document.body.querySelectorAll('p, li, td, th, a, code, span, figcaption, small, label, button, summary, dd, dt')) {
-    const t = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join('');
-    if (!t) continue;
+  const notDrawn = new Set(['script', 'style', 'noscript', 'template', 'title', 'desc', 'metadata']);
+  const owners = new Set();
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.parentElement && n.data.trim()) owners.add(n.parentElement);
+  for (const el of owners) {
+    if (notDrawn.has(el.localName)) continue;
+    const t = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ').trim();
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
-    const fs = parseFloat(getComputedStyle(el).fontSize);
+    const st = getComputedStyle(el);
+    if (st.visibility === 'hidden') continue;
+    let scale = 1;
+    if (el instanceof SVGGraphicsElement) {
+      const m = el.getScreenCTM();
+      if (m) scale = Math.hypot(m.a, m.b);
+    }
+    const fs = Math.round(parseFloat(st.fontSize) * scale * 100) / 100;
     minFont = Math.min(minFont, fs);
     if (fs < 14) small.push(name(el) + ' ' + fs + 'px: ' + t.slice(0, 40));
   }
@@ -122,7 +137,7 @@ for (const vp of viewports) {
         axe = { serious_or_critical: r.filter((v) => v.impact === 'serious' || v.impact === 'critical').length, nodes: r.reduce((a, v) => a + v.nodes, 0), violations: r };
         if (vp.name === '1280x800' && theme === 'light') {
           axe.best_practice = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['best-practice'] } })).violations
-            .map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })));
+            .map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, target: v.nodes[0] && v.nodes[0].target.join(' ') })));
         }
       }
       results.push({ page: id, viewport: vp.name, gating: vp.gating, theme, shot, ...m, axe });
@@ -158,6 +173,8 @@ const summary = {
 writeFileSync(join(round, 'round.json'), JSON.stringify({ summary, results }, null, 1) + '\n');
 
 const row = (r) => `| ${r.page} | ${r.viewport}${r.gating ? ' (gate)' : ''} | ${r.theme} | ${r.hscroll ? 'yes' : 'no'} | ${r.past_count} | ${r.header_visible} | ${r.min_font_px} | ${r.small_text_count} | ${r.axe ? r.axe.serious_or_critical : '–'} | ${r.cls} |`;
+const orNone = (l) => (l.length ? l : ['none']);
+const shown = (k, v) => k === 'build' ? `commit ${v.commit}, uncommitted files ${v.dirty_files}, style.css sha256 ${v.style_sha256}` : v;
 const lines = [
   `# ${basename(round)} measure: the tutorial site`,
   '',
@@ -165,7 +182,7 @@ const lines = [
   '',
   '## Summary',
   '',
-  ...Object.entries(summary).map(([k, v]) => `- ${k}: ${v}`),
+  ...Object.entries(summary).map(([k, v]) => `- ${k}: ${shown(k, v)}`),
   '',
   '## Gate failures (gating viewports)',
   '',
@@ -177,13 +194,17 @@ const lines = [
   '|---|---|---|---|---|---|---|---|---|---|',
   ...results.map(row),
   '',
-  '## Small text (first runs)',
+  '## Small text (rendered under 14 px, every run, first 6 of each)',
   '',
-  ...results.filter((r) => r.small_text_count > 0 && r.viewport === '1280x800' && r.theme === 'light').map((r) => `- ${r.page}: ${r.small_text.join(' | ')}`),
+  ...orNone(results.filter((r) => r.small_text_count > 0).map((r) => `- ${r.page} ${r.viewport} ${r.theme}: ${r.small_text_count}; ${r.small_text.join(' | ')}`)),
   '',
   '## Axe violations (all impacts)',
   '',
-  ...results.filter((r) => r.axe && r.axe.violations.length).map((r) => `- ${r.page} ${r.viewport} ${r.theme}: ${r.axe.violations.map((v) => `${v.id} (${v.impact}, ${v.nodes}) ${v.target}`).join('; ')}`),
+  ...orNone(results.filter((r) => r.axe && r.axe.violations.length).map((r) => `- ${r.page} ${r.viewport} ${r.theme}: ${r.axe.violations.map((v) => `${v.id} (${v.impact}, ${v.nodes}) ${v.target}`).join('; ')}`)),
+  '',
+  '## Axe best-practice violations (1280x800 light; axe_best_practice counts them)',
+  '',
+  ...orNone(results.filter((r) => r.axe && r.axe.best_practice).flatMap((r) => r.axe.best_practice.map((v) => `- ${r.page}: ${v.id} (${v.impact}, ${v.nodes} nodes) ${v.target}`))),
 ];
 writeFileSync(join(round, 'report.md'), lines.join('\n') + '\n');
 console.log(JSON.stringify(summary));
@@ -194,10 +215,16 @@ if (baselineArg === '--gates') {
 } else if (baselineArg) {
   const baseline = JSON.parse(readFileSync(resolve(baselineArg), 'utf8'));
   const problems = [];
+  // The keys of scenario screen-user are the summary of the screen-only user's result,
+  // <round dir>/screen-user.json (screen-user.mjs run before this).
+  const screenUserFile = join(round, 'screen-user.json');
+  let screenUser = null;
+  try { screenUser = JSON.parse(readFileSync(screenUserFile, 'utf8')).summary; } catch { screenUser = null; }
   for (const [scenario, keys] of Object.entries(baseline.scenarios)) {
+    const values = scenario === 'screen-user' ? screenUser : summary;
     for (const [key, { value, tolerance }] of Object.entries(keys)) {
-      const now = summary[key];
-      if (typeof now !== 'number') problems.push(`${scenario} ${key}: missing`);
+      const now = values ? values[key] : undefined;
+      if (typeof now !== 'number') problems.push(`${scenario} ${key}: missing` + (values ? '' : ` (no ${screenUserFile}: run screen-user.mjs site ux/scenarios ${screenUserFile} first)`));
       else if (now > value + tolerance) problems.push(`${scenario} ${key}: ${now}, worse than ${value}`);
       else if (now < value - tolerance) problems.push(`${scenario} ${key}: ${now}, better than ${value}; take it into the baseline`);
     }

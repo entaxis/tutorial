@@ -1,0 +1,7 @@
+# Screener: phone and tablet (haiku), R-03
+
+- [S2] regressed: UXF-003. Code lines are cut at the block's right edge at 390 and 768; the start page's first code stops at "params.copi", and the only cue is a faint shadow at the right edge, so the rest of each line is hidden. (h3) — index, a-first-system, contracts-and-parts, deploy-a-web-service, functions-and-unknowns, scenarios-and-tests; 390x844 and 768x1024, light and dark — index--390x844--light.png — fix: wrap long code lines with a hanging indent so no line is cut at 390 or 768 px.
+- [S2] regressed: UXF-003. At 390 the sources table shows SOURCE and WHAT IT HOLDS; WRITTEN IN lies beyond the right edge with no scroll cue. (h3) — how-this-site-is-made; 390x844, light and dark — how-this-site-is-made--390x844--light.png — fix: show all three columns at 390 px, or give the table box a visible scroll cue.
+- [S2] Tap targets under 44 px where a reader must tap: the Copy button in each code bar is 28 px tall (style.css `.code-copy`, min-height 1.75rem), and the header's Search field is 40 px (`.search-field`, 2.5rem). (h9) — every page with a code block; 390x844, light and dark — index--390x844--light.png — fix: give the Copy button and the Search field a 44 px height at phone width.
+
+Holds: at 390 and 768 the header fits (logo, Search, Menu; the TUTORIAL pill drops at 390), no page scrolls sideways in any shot, the start page offers one "Start reading" action, the Menu button is 44 px tall, prose stays at 14 px or more with a measure near 32em, and the tables at 768 fit their column in both themes.

@@ -130,6 +130,19 @@ fn inspect_findings(drafts: Any, theme: Any, text: Number, mark: Number,
         + flatten(
             map(filter(keys(drafts), |p| p == "style.css"), |p| type_findings(drafts[p], size)),
         )
+        + nav_findings(drafts)
+        + flatten(map(filter(keys(drafts), |p| p == "style.css"), |p| motion_findings(drafts[p])))
+        + flatten(
+            map(
+                filter(keys(drafts), |p| endswith(p, ".html")),
+                |p| graph_label_findings(
+                    p,
+                    drafts[p],
+                    if has(drafts, "style.css") { drafts["style.css"] } else { "" },
+                    size,
+                ),
+            ),
+        )
 }
 
 // end inspect
@@ -272,6 +285,13 @@ fn layout_guards() -> List<Any> {
             keeps: "an inline code chip breaks at its spaces only, never inside a word",
             pattern: "code\\.chip, \\.chip-words > span \\{[^}]*display: inline-block",
         },
+        {
+            guard: "table-scroll-cue",
+            keeps: "a table that scrolls shows shadows where it goes on, in the colour of its \
+                muted text",
+            pattern: "\\.table-wrap \\{[^}]*linear-gradient\\(to left, \
+                var\\(--muted\\)[^}]*background-attachment: local",
+        },
     ]
 }
 
@@ -314,6 +334,12 @@ examples layout_findings {
                  what: "chip-words: an inline code chip breaks at its spaces only, never inside \
                      a word",
              },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "table-scroll-cue: a table that scrolls shows shadows where it goes on, \
+                     in the colour of its muted text",
+             },
          ];
     case(
         "html { overflow-x: clip; }\n.code pre { background-attachment: local; }\n.side, .toc { \
@@ -330,6 +356,12 @@ examples layout_findings {
                  rule: "layout",
                  at: "style.css",
                  what: "text-measure: a line of prose holds 60 to 75 characters",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "table-scroll-cue: a table that scrolls shows shadows where it goes on, \
+                     in the colour of its muted text",
              },
          ];
 }
@@ -519,4 +551,416 @@ fn home_findings(p: String, html: String, css: String) -> List<Any> {
     } else {
         []
     }
+}
+
+/// What the navigation of the drawn pages lacks where the columns beside the text are gone, and for
+/// a screen reader: a chapter's sections in a disclosure at its top (rule section-list, UXF-029),
+/// the chapter named in the bar on top (rule current-chapter, UXF-030), a name for every side
+/// landmark (rule named-aside, UXF-031), and the declarations of the style sheet that show the
+/// first two on a narrow screen.
+fn nav_findings(drafts: Any) -> List<Any> {
+    flatten(
+        map(filter(keys(drafts), |p| endswith(p, ".html")), |p| page_nav_findings(p, drafts[p])),
+    )
+        + flatten(map(filter(keys(drafts), |p| p == "style.css"), |p| narrow_findings(drafts[p])))
+}
+
+/// What the navigation of one drawn page lacks: on a chapter page its sections in a disclosure and
+/// its name in the bar on top; on any page a name for each side landmark.
+fn page_nav_findings(p: String, html: String) -> List<Any> {
+    (if contains(html, "<main id=\"content\" class=\"main\">") {
+        section_findings(p, html) + here_findings(p, html)
+    } else {
+        []
+    })
+        + aside_findings(p, html)
+}
+
+/// What a chapter page lacks of its sections in a disclosure (rule section-list, UXF-029): a
+/// `details` of class page-toc before its first section, with a summary that names it and a link to
+/// every section (a heading h2 or h3 with an anchor). A chapter without sections needs none.
+fn section_findings(p: String, html: String) -> List<Any> {
+    let ids = map(regex_find_all(html, "<h[23] id=\"([^\"]+)\""), |m| m[1]);
+    let at = index_of(html, "<details class=\"page-toc\"");
+    let box = if at < 0 { "" } else { split(slice(html, at, len(html)), "</details>")[0] };
+    if len(ids) == 0 {
+        []
+    } else if at < 0 || at > index_of(html, "<h2 id=\"") {
+        [finding("section-list", p, "no disclosure of the sections before the first of them")]
+    } else {
+        (if regex_find(box, "<summary[^>]*>[^<]*[^<\\s][^<]*</summary>") == null {
+            [finding("section-list", p, "a disclosure of the sections without a name")]
+        } else {
+            []
+        })
+            + map(
+                filter(ids, |i| !contains(box, "href=\"#" + i + "\"")),
+                |i| finding("section-list", p, "the disclosure of the sections lacks #" + i),
+            )
+    }
+}
+
+examples section_findings {
+    case("p.html", "<h1>A</h1><p>a</p>") => [];
+    case(
+        "p.html",
+        "<h1>A</h1><h2 id=\"x\">X</h2>",
+    ) => [
+             {
+                 rule: "section-list",
+                 at: "p.html",
+                 what: "no disclosure of the sections before the first of them",
+             },
+         ];
+    case(
+        "p.html",
+        "<h1>A</h1><details class=\"page-toc\"><summary>On this page</summary><a \
+            href=\"#x\">X</a><a href=\"#y\">Y</a></details><h2 id=\"x\">X</h2><h3 \
+            id=\"y\">Y</h3>",
+    ) => [];
+    case(
+        "p.html",
+        "<h1>A</h1><details class=\"page-toc\"><summary> </summary><a \
+            href=\"#x\">X</a></details><h2 id=\"x\">X</h2><h3 id=\"y\">Y</h3>",
+    ) => [
+             {
+                 rule: "section-list",
+                 at: "p.html",
+                 what: "a disclosure of the sections without a name",
+             },
+             {rule: "section-list", at: "p.html", what: "the disclosure of the sections lacks #y"},
+         ];
+}
+
+/// What the bar on top of a chapter page lacks (rule current-chapter, UXF-030): a line of class
+/// top-here that names the chapter, with a word that says what it names, the chapter's number (of
+/// the current item of the list of chapters) and its title (the page's h1).
+fn here_findings(p: String, html: String) -> List<Any> {
+    let top = split(html, "<header class=\"top\">");
+    let bar = if len(top) > 1 { split(top[1], "</header>")[0] } else { "" };
+    let lines = split(bar, "<p class=\"top-here\">");
+    let line = if len(lines) > 1 { split(lines[1], "</p>")[0] } else { "" };
+    let words = regex_find_all(line, "<span class=\"top-here-label\">([^<]*)</span>");
+    let titles = map(regex_find_all(html, "<h1>([^<]*)</h1>"), |m| m[1]);
+    let numbers = map(
+        regex_find_all(html, "aria-current=\"page\"><span class=\"no\">([^<]*)</span>"),
+        |m| m[1],
+    );
+    if len(words) == 1 && trim(words[0][1]) != "" && len(titles) == 1
+        && contains(line, ">" + titles[0] + "<")
+        && (len(numbers) == 0 || contains(line, ">" + numbers[0] + "<")) {
+        []
+    } else {
+        [finding("current-chapter", p, "the bar on top does not name the chapter")]
+    }
+}
+
+examples here_findings {
+    case(
+        "p.html",
+        "<header class=\"top\"><p class=\"top-here\"><span \
+            class=\"top-here-label\">Chapter</span> <span class=\"top-here-no\">03</span> <span \
+            class=\"top-here-title\">A</span></p></header><a href=\"p.html\" \
+            aria-current=\"page\"><span class=\"no\">03</span><span>A</span></a><h1>A</h1>",
+    ) => [];
+    case(
+        "p.html",
+        "<header class=\"top\"><p class=\"top-here\"><span class=\"top-here-label\"></span> \
+            <span class=\"top-here-no\">03</span> <span \
+            class=\"top-here-title\">A</span></p></header><h1>A</h1>",
+    ) => [
+             {
+                 rule: "current-chapter",
+                 at: "p.html",
+                 what: "the bar on top does not name the chapter",
+             },
+         ];
+    case(
+        "p.html",
+        "<header class=\"top\"><a href=\"index.html\">Home</a></header><h1>A</h1>",
+    ) => [
+             {
+                 rule: "current-chapter",
+                 at: "p.html",
+                 what: "the bar on top does not name the chapter",
+             },
+         ];
+}
+
+/// The side landmarks of a page without a name (rule named-aside, UXF-031): an `aside` outside the
+/// page's main (inside it an aside is no landmark) with no `aria-label` that says something.
+fn aside_findings(p: String, html: String) -> List<Any> {
+    let outside = split(html, "<main")[0]
+        + (if contains(html, "</main>") { split(html, "</main>")[1] } else { "" });
+    map(
+        filter(
+            map(regex_find_all(outside, "<aside(?:\\s[^>]*)?>"), |m| m[0]),
+            |t| regex_find(t, "aria-label=\"[^\"]*[^\"\\s][^\"]*\"") == null,
+        ),
+        |t| finding("named-aside", p, t),
+    )
+}
+
+examples aside_findings {
+    case(
+        "p.html",
+        "<aside class=\"side\"><nav></nav></aside><main id=\"content\"><aside \
+            class=\"callout\"></aside></main><aside class=\"toc\" aria-label=\"On this \
+            page\"></aside><aside class=\"x\" aria-label=\"\"></aside>",
+    ) => [
+             {rule: "named-aside", at: "p.html", what: "<aside class=\"side\">"},
+             {rule: "named-aside", at: "p.html", what: "<aside class=\"x\" aria-label=\"\">"},
+         ];
+}
+
+/// What the style sheet lacks to show a chapter's place on a narrow screen: the disclosure of its
+/// sections below 76rem, where the column of its headings goes (rule section-list), and the line
+/// naming it below 64rem, where the list of chapters goes into the menu (rule current-chapter).
+fn narrow_findings(css: String) -> List<Any> {
+    (if regex_find(css, "@media \\(max-width: 76rem\\) \\{\\s*\\.page-toc \\{ display: block")
+        == null {
+        [finding("section-list", "style.css", "no disclosure of the sections below 76rem")]
+    } else {
+        []
+    })
+        + (if regex_find(
+            css,
+            "@media \\(max-width: 63\\.99rem\\) \\{\\s*\\.top-here \\{ display: flex",
+        )
+            == null {
+            [finding("current-chapter", "style.css", "no line naming the chapter below 64rem")]
+        } else {
+            []
+        })
+}
+
+examples narrow_findings {
+    case(
+        ".page-toc { display: none; }",
+    ) => [
+             {
+                 rule: "section-list",
+                 at: "style.css",
+                 what: "no disclosure of the sections below 76rem",
+             },
+             {
+                 rule: "current-chapter",
+                 at: "style.css",
+                 what: "no line naming the chapter below 64rem",
+             },
+         ];
+    case(
+        "@media (max-width: 76rem) {\n  .page-toc { display: block; }\n}\n@media (max-width: \
+            63.99rem) {\n  .top-here { display: flex; }\n}",
+    ) => [];
+}
+
+/// The rules of a style sheet, comments dropped: each its selector and its declarations.
+fn css_rules(css: String) -> List<Any> {
+    map(
+        regex_find_all(
+            regex_replace(css, "/\\*[^*]*\\*+(?:[^/*][^*]*\\*+)*/", ""),
+            "([^{}]*)\\{([^{}]*)\\}",
+        ),
+        |r| {selector: trim(r[1]), body: r[2]},
+    )
+}
+
+/// The values a style sheet gives `property` in the rules whose selector list names one of
+/// `selectors`, in their order.
+fn css_values(css: String, selectors: List<String>, property: String) -> List<String> {
+    flatten(
+        map(
+            filter(
+                css_rules(css),
+                |r| any(split(r.selector, ","), |s| contains(selectors, trim(s))),
+            ),
+            |r| map(
+                regex_find_all(r.body, "(?:^|;)\\s*" + property + "\\s*:\\s*([^;]*)"),
+                |m| trim(m[1]),
+            ),
+        ),
+    )
+}
+
+/// The states a page's script or control is in only after the reader acted, each with what sets it.
+/// An animation without end runs only under one of them (rule endless-motion).
+fn reader_states() -> List<Any> {
+    [
+        {state: ":checked", set_by: "the reader turns a control on (a state graph's Play)"},
+        {state: "[data-busy=\"true\"]", set_by: "runner.js, while a run the reader started goes"},
+        {
+            state: "[data-state=\"running\"]",
+            set_by: "runner.js, while a scenario of that run goes",
+        },
+    ]
+}
+
+/// What a style sheet breaks of WCAG 2.2.2 (rule endless-motion, UXF-024): a rule that runs an
+/// animation without end (`infinite`) under a selector that names none of the reader's states
+/// (reader_states), so it starts by itself and nothing on the page stops it. Each finding names the
+/// selector.
+fn motion_findings(css: String) -> List<Any> {
+    map(
+        filter(
+            css_rules(css),
+            |r| regex_find(r.body, "(?:^|;)\\s*animation(?:-iteration-count)?\\s*:[^;]*infinite")
+                != null
+                && !any(reader_states(), |s| contains(r.selector, s.state)),
+        ),
+        |r| finding("endless-motion", "style.css", r.selector),
+    )
+}
+
+examples motion_findings {
+    case(
+        "/* a: b */\n.a::before {\n  animation: live 2.2s ease-out \
+            infinite;\n}\n.r[data-busy=\"true\"] .a::before { animation: live 1s infinite; }\n.c \
+            { animation: enter .35s ease-out both; }",
+    ) => [{rule: "endless-motion", at: "style.css", what: ".a::before"}];
+    case(
+        "@media (x) {\n  .d { animation-iteration-count: infinite; }\n}\n.e:has(input:checked) \
+            .f { animation: m 1s linear infinite; }",
+    ) => [{rule: "endless-motion", at: "style.css", what: ".d"}];
+}
+
+/// The width in CSS pixels that a state graph's canvas gives its drawing at 390 px, the narrowest
+/// viewport the UI rounds gate (UXF-028: measured in R-03).
+fn narrow_canvas() -> Number {
+    316
+}
+
+/// What a state graph drawing `w` units wide breaks on a phone (graph_label_findings): its labels
+/// are `label` units; `sheet` says whether the style sheet lets it shrink to its canvas (`shrinks`)
+/// and whether a canvas that scrolls shows where it goes on (`cue`); its canvas's attributes are
+/// `attrs`.
+fn drawing_findings(p: String, attrs: String, w: Number, label: Number, sheet: Any,
+    least: Number) -> List<Any> {
+    let wide = w > narrow_canvas();
+    let shown = if sheet.shrinks && wide { label * narrow_canvas() / w } else { label };
+    let scrolls = !sheet.shrinks && wide;
+    (if shown < least {
+        [
+            finding(
+                "graph-label",
+                p,
+                "the labels of a " + str(w) + "-unit drawing render at "
+                    + str(round(shown * 100) / 100)
+                    + " px in a "
+                    + str(narrow_canvas())
+                    + " px canvas",
+            ),
+        ]
+    } else {
+        []
+    })
+        + (if scrolls && !contains(attrs, "tabindex=\"0\"") {
+            [
+                finding(
+                    "graph-label",
+                    p,
+                    "a " + str(w) + "-unit drawing scrolls in a canvas the keyboard cannot reach",
+                ),
+            ]
+        } else {
+            []
+        })
+        + (if scrolls && !sheet.cue {
+            [
+                finding(
+                    "graph-label",
+                    p,
+                    "a " + str(w)
+                        + "-unit drawing scrolls in a canvas with no cue where it goes on",
+                ),
+            ]
+        } else {
+            []
+        })
+}
+
+/// What the state graphs of a drawn page break on a phone (rule graph-label, UXF-028), with the
+/// style sheet `css`: labels that render under `least` CSS pixels, and a drawing that scrolls in a
+/// canvas the keyboard cannot reach or that shows no cue. A drawing wider than narrow_canvas()
+/// shrinks to it when the style sheet lets it (a `max-width` of `.sg-svg` other than `none`), and
+/// its labels (the least `font-size` of `.sg-label` and `.sg-ticks text`, in the drawing's units;
+/// 16 when none is in `px`) shrink with it. A drawing that does not shrink scrolls: its canvas
+/// takes the keyboard's focus and shows shadows where it goes on (`background-attachment: local` on
+/// `.sg-canvas`, as a code block does).
+fn graph_label_findings(p: String, html: String, css: String, least: Number) -> List<Any> {
+    let sizes = map(
+        filter(
+            map(
+                css_values(css, [".sg-label", ".sg-ticks text"], "font-size"),
+                |v| regex_captures(v, "([0-9]*\\.?[0-9]+)px"),
+            ),
+            |m| m != null,
+        ),
+        |m| parse_number(m[1]),
+    );
+    let sheet = {
+        shrinks: any(css_values(css, [".sg-svg"], "max-width"), |v| v != "none"),
+        cue: any(
+            css_values(css, [".sg-canvas"], "background-attachment"),
+            |v| startswith(v, "local"),
+        ),
+    };
+    flatten(
+        map(
+            regex_find_all(
+                html,
+                "<div class=\"sg-canvas\"([^>]*)><svg class=\"sg-svg\" viewBox=\"0 0 ([0-9.]+) ",
+            ),
+            |m| drawing_findings(
+                p,
+                m[1],
+                parse_number(m[2]),
+                if len(sizes) == 0 { 16 } else { min(sizes) },
+                sheet,
+                least,
+            ),
+        ),
+    )
+}
+
+examples graph_label_findings {
+    case(
+        "p.html",
+        "<div class=\"sg-canvas\"><svg class=\"sg-svg\" viewBox=\"0 0 464 284\" width=\"464\">",
+        ".sg-svg { max-width: 100%; height: auto; }\n.sg-ticks text { fill: red; font-size: \
+            14px; }\n.sg-label { font-size: 14px; }",
+        14,
+    ) => [
+             {
+                 rule: "graph-label",
+                 at: "p.html",
+                 what: "the labels of a 464-unit drawing render at 9.53 px in a 316 px canvas",
+             },
+         ];
+    case(
+        "p.html",
+        "<div class=\"sg-canvas\"><svg class=\"sg-svg\" viewBox=\"0 0 464 284\" width=\"464\">",
+        ".sg-svg { max-width: none; }\n.sg-label { font-size: 14px; }",
+        14,
+    ) => [
+             {
+                 rule: "graph-label",
+                 at: "p.html",
+                 what: "a 464-unit drawing scrolls in a canvas the keyboard cannot reach",
+             },
+             {
+                 rule: "graph-label",
+                 at: "p.html",
+                 what: "a 464-unit drawing scrolls in a canvas with no cue where it goes on",
+             },
+         ];
+    case(
+        "p.html",
+        "<div class=\"sg-canvas\" tabindex=\"0\"><svg class=\"sg-svg\" viewBox=\"0 0 464 284\" \
+            width=\"464\"><div class=\"sg-canvas\"><svg class=\"sg-svg\" viewBox=\"0 0 300 100\" \
+            width=\"300\">",
+        ".sg-canvas {\n  overflow-x: auto;\n  background-attachment: local, local, scroll, \
+            scroll;\n}\n.sg-svg { max-width: none; }\n.sg-label { font-size: 14px; }",
+        14,
+    ) => [];
 }

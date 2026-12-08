@@ -9,7 +9,7 @@ A state is one value for every field of `state`, with the params fixed. The shel
 ```graph name=shelf
 ```
 
-`check-model library/Shelf` built this graph: 4 states and 10 transitions. 6 are the moves drawn here. The other 4 are idle steps, one in each state, in which nothing happens; they let every path go on for ever, and the drawing leaves them out. A state where no operation can be taken is a deadlock, and the answer counts those in `deadlocks`. Every scenario of the shelf is a path through it. `lend-them-all` is the path 0, 1, 2, 3, then a refused step at 3.
+`check-model library/Shelf` built this graph: 4 states and 10 transitions. 6 are the moves drawn here. The other 4 are idle steps, one in each state: the shelf waits and nothing changes. They let every path go on for ever, and the drawing leaves them out. A state where no operation can be taken is a deadlock, and the answer counts those in `deadlocks`; an idle step is no operation, so it hides none. The shelf has no deadlock: in every state it can lend or take a copy back. Every scenario of the shelf is a path through it. `lend-them-all` is the path 0, 1, 2, 3, then a refused step at 3.
 
 ## Two fields, a grid
 
@@ -30,6 +30,25 @@ The formulas are CTL. `A` is every path and `E` some path; `G` is every state al
 - `AG invariants`: in every state on every path, the invariants hold.
 - `AG EF {...}`: from every state reached, some path still leads back to every copy in. No state traps a copy. No finite scenario can say that.
 - `params`, `expect` and `length` check a variant: with `keep` 0, the invariant must break, and the shortest path to the break must have 5 steps.
+
+```sh
+entaxis-systems check-model library/Branch
+```
+
+It answers in JSON, one record per property. Part of the second:
+
+```text
+"property": "all-can-come-back",
+"formula": "AG EF {state.north == 0 && state.south == 0}",
+"verdict": "holds",
+"states": 11,
+"transitions": 41,
+"deadlocks": 0,
+"truncated": false,
+"actions": 4,
+```
+
+`actions` counts the operations the search took, and `truncated` says whether a bound cut it short. The third record reads `"verdict": "violated"`, as its `expect` asks, with the five steps as its `counterexample`. The command exits 1 only when a verdict is not the expected one.
 
 `check-model` also decides LTL formulas, which speak of each path on its own (`G F p`: `p` holds again and again along it), and a property can declare weak or strong fairness for operations, `fairness: {weak: ["return-north"]}`. Weak fairness leaves out the paths that skip such an operation for ever while it stays possible. `entaxis-systems test` runs every declared property with the scenarios, so these three are checked on every test run.
 
@@ -73,13 +92,19 @@ Part of its answer, each step on one line:
 
 Without the `explore` block the search stopped at depth 4, saw 11 states and answered `holds`: the broken state is five steps from the start. Its answer showed `"depth": 4` and `"truncated": false`, and `truncated` only reports a bound on states or memory, not the depth, so nothing in it says that states lie further out. When a `holds` matters, raise the depth (`--depth 8`, or `explore { depth: 8; }`) until the answer stops changing, or run `check-model`, which has no depth bound by default and searches every reachable state up to its bounds on states (100 000) and memory (512 MB). When a bound cuts it short, its answer reads `"truncated": true` and the verdict `unknown`. `check-model --write-scenario <file>` writes the path it found as a scenario to run again.
 
+| Aspect | `explore` | `check-model` |
+|---|---|---|
+| What it searches | runs of operations from the start, to a depth | every state the system can reach |
+| What it decides | the invariants and offered guarantees | the properties the system declares, in CTL or LTL; `AG invariants` when it declares none |
+| Its bounds | 4 steps, or `explore { depth: n; }` and `--depth` | 100 000 states and 512 MB, or `--max-states` and `--max-mb` |
+
 ## What a search takes
 
-A search fixes every param: the declared values, or those `--set` gives, as in `--set keep=0`. `breaking`, `sensitivity` and `optimize` are the commands that vary a param.
+A search fixes every param: the declared values, or those `--set` gives, as in `--set keep=0`. Other commands vary a param. `breaking` finds the largest value that breaks no rule, and `sensitivity` how much each measure moves with each param. `optimize` finds the params that give an objective its best value.
 
-A search takes the operations the system declares. One that takes an input is taken only with the values `explore { inputs: {...} }` lists, such as `inputs: {"check-out": {card: ["", "c-1"]}}`; without them, it is not taken. The searches of 0.3.0 do not step the operations of a composition's parts, so `check-model library/Library` reaches one state and answers `holds`. Read `actions` and `states` in an answer before you trust its `holds`.
+By default a search takes the operations the system declares itself. A composition, a system made of parts joined by links, often declares none. `library/Library`, the shelf and the desk joined in [Contracts, ports and parts](contracts-and-parts.html), declares none: its operations are its parts'. So `check-model library/Library` takes no action, reaches one state and answers `holds`: the search was empty. `explore { actions: [...] }` lists the operations of parts to take, such as `"desk.check-out"`. An operation that takes an input is taken with the values `explore { inputs: {...} }` lists, such as `inputs: {"desk.check-out": {card: ["", "c-1"]}}`. Without a list the search tries few values of its own, or none, and they may miss what the guards accept. `check-model` reads the same block; with both lists the library reaches 4 states over 10 transitions. Read `actions` and `states` in an answer before you trust its `holds`.
 
 > [!IMPORTANT]
 > `explore` and `check-model` search within bounds: a depth, a number of states, a size in memory. A verdict of `holds` says that no counterexample exists within them. For a system whose states never end, such as a counter with no limit, it is not a proof for every case. Give such a field a limit in a guard, as the shelf's `copies` limits `on_loan`.
 
-The drawings on this page come from the graphs `check-model --graph` wrote; [How this site is made](how-this-site-is-made.html) shows how the production lays them out.
+`check-model --graph <file>` writes the graph it built into a file. The drawings on this page are drawn from those files; [How this site is made](how-this-site-is-made.html) shows how the production lays them out.

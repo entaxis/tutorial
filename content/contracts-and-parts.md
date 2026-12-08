@@ -13,7 +13,7 @@ A contract is what a port promises: the operations it exposes, and guarantees th
 
 ## A system that needs one
 
-The desk checks books out to members. Its port `shelf` requires `lending`, so the desk is meant to sit next to a system that offers it; `check` refuses a link to a port whose contract does not fit (ES401). A check-out needs a card and a free copy. When it is accepted, `emit lent` sends the event `lent`; a refused operation sends nothing.
+The desk checks books out to members. Its port `shelf` requires `lending`, so the desk is meant to sit next to a system that offers it; `check` refuses a link to a port whose contract does not fit (ES401). A check-out needs a card and a free copy. `event lent {}` declares an event, a message the desk can send. When a check-out is accepted, `emit lent` sends it; a refused operation sends nothing.
 
 ```spec excerpt=library#desk
 ```
@@ -22,7 +22,7 @@ The desk checks books out to members. Its port `shelf` requires `lending`, so th
 
 ## Parts and links
 
-A library is a composition: two parts and a link between them. `link desk.shelf -> shelf.loans` joins the port `shelf` of the part `desk` to the port `loans` of the part `shelf`. It delivers the desk's event `lent` to the shelf's operation `lend`, and it carries the number of free copies from the shelf to the desk. Carries settle in the same instant, so the desk always reads what the shelf has left. One step is the operation, every delivery it causes and the carries; the invariants are checked once, after all of them. A carry cannot cross from one process to another: [A page, and the library in two containers](a-page-and-two-containers.html) shows what changes. An event can also carry fields, declared like `event answered { answer: Any, cost: Number }`, and a delivery passes them to the operation it calls as its input; `lent` carries none.
+A library is a composition: two parts and a link between them. `link desk.shelf -> shelf.loans` joins the port `shelf` of the part `desk` to the port `loans` of the part `shelf`. It delivers the desk's event `lent` to the shelf's operation `lend`. `carry desk.free = ...` sets the desk's state field `free` to the value on the right, read from the shelf. Carries settle in the same instant, so the desk always reads what the shelf has left. One step is the operation, every delivery it causes and the carries; the invariants are checked once, after all of them. A carry needs both parts in one program: [A page, and the library in two containers](a-page-and-two-containers.html) shows what changes when they run in two containers. An event can also carry fields, declared like `event answered { answer: Any, cost: Number }`, and a delivery passes them to the operation it calls as its input; `lent` carries none.
 
 ```spec excerpt=library#library
 ```
@@ -41,8 +41,6 @@ The first version of this library had no carry and no `none-free`. A fourth chec
 
 The carry gives the desk what the shelf has left, the desk refuses with `none-free`, and the invariant turns any later disagreement into a failed run.
 
-The searches of release 0.3.0 would not have found this flaw. They do not step the operations of a composition's parts: `check-model library/Library` reaches the start state alone and answers `holds`, with `"actions": 0` in its answer.
-
 ```sh
 entaxis-systems test --system library/Library
 ```
@@ -56,5 +54,14 @@ ok   library/Library / a-returned-copy-goes-out-again
 
 > [!NOTE]
 > A delivered event that is refused does not undo the step that emitted it. Write the composition so the sender cannot ask for what the receiver will refuse, and state the agreement between them as an invariant. On a link marked `#[atomic(true)]`, the receiver's refusal refuses the sender's step too; [A page, and the library in two containers](a-page-and-two-containers.html) uses one.
+
+## Searching a composition
+
+`explore` and `check-model` search by taking a system's own operations, and the library has none: its operations are its parts'. So `check-model library/Library` reaches the start state alone and answers `holds` with `"actions": 0` in its answer: it searched nothing. An `explore` block lists the operations of the parts to take, and the inputs to take them with:
+
+```spec excerpt=library-search#searched
+```
+
+`check-model library-search/LibrarySearched` then reaches 4 states over 10 transitions and answers `holds`. Without `inputs`, the search tries no card the desk accepts: every check-out is refused, and the search stays at the start again. The same block on the first version of the library finds its flaw with no scenario written: four check-outs, and the invariant broken at the fourth. The package keeps that version as `FirstLibrary`, with a property that expects the break, so `test` checks that the search still finds it.
 
 The desk also takes books back: `check-in` emits `returned`, which the link delivers to the shelf's `give-back`. [Run it in your browser](run-it-in-your-browser.html) runs this library on the page, scenarios and your own steps.

@@ -85,3 +85,26 @@
 @media print {
   .code-copy, .code-copied { display: none; }
 }
+/* UXF-029: below 76rem a chapter's headings in a disclosure under its head */
+@media (max-width: 76rem) {
+  .page-toc { display: block; }
+}
+/* UXF-030: below 64rem the chapter the reader is in, on a line under the bar; the menu opens over
+   it, and a section jumped to lands below it */
+@media (max-width: 63.99rem) {
+  .top-here { display: flex; }
+  .menu:not([hidden]) { top: 3.9rem; }
+  html { scroll-padding-top: 7.5rem; }
+}
+@media (max-width: 54rem) {
+  .top-here { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+@media print {
+  .page-toc { display: none; }
+}
+/* UXF-022: on a phone a code chip of several words breaks at its spaces in a table cell too, so a
+   short column wraps and does not push the table past its box; a word still never breaks */
+@media (max-width: 30rem) {
+  td code.chip-words { white-space: normal; }
+  td .chip-words > span { white-space: nowrap; }
+}

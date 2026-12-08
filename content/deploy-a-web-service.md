@@ -11,7 +11,7 @@ The shelf from [A first system](a-first-system.html) can answer HTTP requests. B
 
 - `#[http({...})]` gives the method, the path and a status for each outcome: `ok`, and each refusal by its reason. A reason with no status answers 409.
 - A `query` reads the state and changes nothing. Here it answers `GET /shelf`; `-> Any` says its answer may be any value.
-- `#[extends(Shelf)]` takes the shelf's params, state and invariant, and its scenarios. `ShelfService` declares `lend` and `give-back` again, with the same guards and updates, to bind them. `test` runs the shelf's three scenarios on the service too, so a redeclared operation that behaves otherwise fails there: `ok library/ShelfService / lend-them-all`.
+- `#[extends(Shelf)]` takes the shelf's params, state and invariant, and its scenarios. `ShelfService` declares `lend` and `give-back` again, with the same guards and updates, to bind them. In 0.3.0 an operation is bound where it is declared, and a declaration without its body does not load. `test` runs the shelf's three scenarios on the service too, so a redeclared operation that behaves otherwise fails there: `ok library/ShelfService / lend-them-all`. To write each rule once, put the `#[http]` lines on `Shelf` itself and serve it; this chapter keeps the shelf of the earlier chapters free of HTTP.
 
 ## Serve it on your machine
 
@@ -22,13 +22,13 @@ entaxis-realize -w library.spec -w <release>/systems/specs/pillars -w <release>/
   serve --system library/ShelfService --port 8080
 ```
 
-It prints `serving library/ShelfService on http://127.0.0.1:8080` and runs one instance of the system until stopped. A request goes to the operation whose method and path it fits. An accepted operation answers its `ok` status. A refused one answers the status of its reason with a body such as `{"reason":"none-left"}`. A path no operation binds answers 404 `{"reason":"no-route"}`; there is no health route of its own, so a probe can ask `GET /shelf`.
+It prints `serving library/ShelfService on http://127.0.0.1:8080` and runs one instance of the system until stopped. A request goes to the operation whose method and path it fits. An accepted operation answers its `ok` status, with the body `null`: `lend` returns no value. A refused one answers the status of its reason with a body such as `{"reason":"none-left"}`. A path no operation binds answers 404 `{"reason":"no-route"}`; there is no health route of its own, so a probe can ask `GET /shelf`.
 
 An operation that takes an input reads it from the request by name: the fields of a JSON body, or of a form post. A request without the field leaves it unknown, and a guard that reads it refuses.
 
 `serve` reads up to 8 connections at once (`--workers`), and its one instance takes their commands one at a time. 20 loans sent at once give three 201s and seventeen 409s.
 
-With `--store dir:<directory>` the service writes every command it takes to that directory and replays them when it starts again. Without it, the state lives in memory and is gone when the service stops.
+With `--store dir:<directory>` the service writes every command it takes to that directory and replays them when it starts again. Every 100 commands it also writes a snapshot of the state (`--snapshot-every`). The params always come from the specification, never from the store, so a changed `copies` holds after a restart. Without `--store`, the state lives in memory and is gone when the service stops.
 
 ## Into a container
 
@@ -65,4 +65,6 @@ The record's first line names the digest of `library.spec` it ran with. When the
 
 ## Next steps
 
-`entaxis-realize client --system library/ShelfService --lang ts` writes a typed client of the service for TypeScript, or Go with `--lang go`. Next to it, it writes a test program that runs the shelf's scenarios through the client against a running service. To run the service in Kubernetes, place it as a deployed unit; `entaxis-systems synthesize --target model` then writes the placement model that the Helm chart of std `synthesis` renders. This tutorial stops before that: it runs Docker and Compose, and renders no chart.
+`entaxis-realize client --system library/ShelfService --lang ts` writes a typed client of the service for TypeScript, or Go with `--lang go`. Next to it, it writes a test program that runs the shelf's scenarios through the client against a running service.
+
+The shelf joined to a desk is [Contracts, ports and parts](contracts-and-parts.html). The library on a page and in two containers is [A page, and the library in two containers](a-page-and-two-containers.html). This tutorial runs containers with Docker and Docker Compose and goes no further; [What you can do with it](what-you-can-do.html) maps the commands that take a system to a Kubernetes cluster.

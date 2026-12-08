@@ -1,6 +1,6 @@
 # A page, and the library in two containers
 
-A placement says where the parts of a system run. This chapter gives the library a page in the browser, then splits it in two: a front end that serves the page and runs the desk, and a back end that runs the shelf, each in its own container, talking over HTTP.
+A placement says where the parts of a system run. This chapter gives the library a page in the browser, then splits it in two: a front end that serves the page and runs the desk, and a back end that runs the shelf, each in its own container, talking over HTTP. In release 0.3.0 these are two pieces of work. The placement is what the checks and searches read; the two containers are wired by hand, from the same packages.
 
 ## Placements
 
@@ -14,10 +14,12 @@ The library of the earlier chapters cannot be placed like this as it is, and the
 - **A carry does not cross units.** `carry desk.free = ...` reads the shelf in the same instant. Across two processes that is refused: `ES414 … carry desk.free reads part shelf of unit back: a continuous coupling across units is not placed`. `LibraryApart` drops the carry. The desk learns from the shelf's answer instead.
 - **A link that can break needs an answer for the break.** The link is marked `#[atomic(true)]`: a loan the shelf refuses refuses the desk's check-out too, where the plain link of [Contracts, ports and parts](contracts-and-parts.html) left it done. HTTP can break, so the link names the operation that hears a broken crossing: `failure({"desk.lent": "desk.unheard", ...})`.
 
-`entaxis-systems synthesize library-web/LibraryTwoProcesses --target model` writes the placement model: the units, the front's peer (`back`), and each crossing with its event, its request and the faults the binding has. For HTTP these are `reorder`, `delay` and `break`. The scenarios of this chapter give the front the back's answers; no search over those faults is shown here. `entaxis-systems service library-web/LibraryTwoProcesses --unit front` runs one unit as a long-running process, which sends each delivery to the other unit with an id until it is answered.
+`entaxis-systems synthesize library-web/LibraryTwoProcesses --target model` writes the placement model: the units, the front's peer (`back`), and each crossing with its event, its request and the faults the binding has. For HTTP these are `reorder`, `delay` and `break`. `entaxis-systems service library-web/LibraryTwoProcesses --unit front` runs one unit as a long-running process, which sends each delivery to the other unit with an id until it is answered.
+
+`explore` and `check-model` search those faults too, at each crossing. Give them the desk's operations and a card, with the `explore` block of [Contracts, ports and parts](contracts-and-parts.html). On `LibraryTwoProcesses`, `check-model` then finds a path of one step: a check-out whose `lent` is held on its way to the back. The desk has counted the book and the shelf has not, so the invariant that they agree breaks. The same search on `LibraryApart`, the library without its placement, answers `holds`: the faults come from the binding. The package `library-search` keeps that search as `TwoProcessesSearched`, with a property that expects the break. `entaxis-systems check-model library-search/TwoProcessesSearched` prints it: `"verdict": "violated"`, and a counterexample of one step whose `fault` is `delay` at `desk.lent`.
 
 > [!NOTE]
-> In release 0.3.0 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `synthesize` and `service` read; the containers do not use it.
+> In release 0.3.0 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `check`, `synthesize`, `service` and the searches read: `check` refuses the carry across units, the searches take its faults. The containers do not use it.
 
 ## A page
 
@@ -51,7 +53,7 @@ The back end is the shelf service of [Deploy the shelf as a web service](deploy-
 ```
 
 - `effects network` declares that the system talks over the network. `check` refuses a call of a network primitive in a system that does not declare it (ES410).
-- `operation lend() answers {...} via boundary-http::http {...}` makes the operation one call of the primitive `boundary-http::http`, with the request written after `via`. `answers` lists the fields of the call's answer, and the body reads them as `answer.response.status` and `answer.failure`.
+- `operation lend() answers {...} via boundary-http::http {...}` makes the operation one call of the primitive `boundary-http::http`, with the request written after `via`. `answers` lists the fields of the call's answer. In the operation's body, `answer` is that answer: `answer.response.status` and `answer.failure`.
 - A refusal of the back, status 409, becomes `none-left` here. No answer at all, a failure, becomes `unreachable`.
 
 The front joins the desk to it with an `atomic` link: the desk's check-out and the shelf's lend happen together or not at all, so a loan the back refuses is refused at the desk too and the desk's count does not move. Its scenarios give the answers of the back in the scenario (`#[host({...})]` on a scenario lists, for each operation that calls the network, the answers the network gives, one per call), so `test` runs them without a network:

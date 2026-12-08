@@ -272,8 +272,8 @@ code.chip, .chip-words > span { display: inline-block; max-width: 100%; overflow
   background:
     linear-gradient(to right, var(--code-bg) 40%, transparent) left / 2.5rem 100% no-repeat,
     linear-gradient(to left, var(--code-bg) 40%, transparent) right / 2.5rem 100% no-repeat,
-    linear-gradient(to right, color-mix(in srgb, var(--code-ink) 30%, transparent), transparent) left / .9rem 100% no-repeat,
-    linear-gradient(to left, color-mix(in srgb, var(--code-ink) 30%, transparent), transparent) right / .9rem 100% no-repeat;
+    linear-gradient(to right, var(--code-muted), transparent) left / .9rem 100% no-repeat,
+    linear-gradient(to left, var(--code-muted), transparent) right / .9rem 100% no-repeat;
   background-attachment: local, local, scroll, scroll;
 }
 .code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -324,6 +324,19 @@ th {
 tbody tr:last-child td { border-bottom: 0; }
 td:first-child { font-weight: 600; }
 td code, th code { white-space: nowrap; overflow-wrap: normal; }
+/* UXF-022: a table that scrolls shows the edge shadows of a code block. Each shadow starts in the
+   block's muted text colour (muted on surface here, code-muted on code-bg for code: text_pairs
+   holds both to 4.5:1); a cover that scrolls with the content hides it at the end reached */
+.table-wrap {
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 2.5rem 100% no-repeat,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 2.5rem 100% no-repeat,
+    linear-gradient(to right, var(--muted), transparent) left / .9rem 100% no-repeat,
+    linear-gradient(to left, var(--muted), transparent) right / .9rem 100% no-repeat,
+    var(--surface);
+  background-attachment: local, local, scroll, scroll;
+}
+.table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .pager {
   display: grid;
@@ -597,3 +610,81 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
 }
 .menu-button[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .menu { display: none; }
+
+/* UXF-029: a chapter's headings in a disclosure under its head, closed until opened; shown below
+   76rem, where the column of headings beside the text goes (media.css) */
+.page-toc {
+  display: none;
+  margin: 0 0 2.4rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.page-toc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  color: var(--ink);
+  font: 700 .875rem/1.2 var(--font-text);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+.page-toc summary::-webkit-details-marker { display: none; }
+.page-toc summary::after {
+  content: "";
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  margin: -.25rem .25rem 0 0;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+.page-toc[open] summary { border-bottom: 1px solid var(--border); }
+.page-toc[open] summary::after { margin-top: .3rem; transform: rotate(-135deg); }
+.page-toc ol { margin: 0; padding: .4rem 0 .5rem; list-style: none; }
+.page-toc li { margin: 0; padding: 0; }
+.page-toc a {
+  display: block;
+  padding: .5rem 1rem;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.page-toc .toc-l3 a { padding-left: 2rem; }
+.page-toc a:hover { color: var(--accent-text); }
+
+/* UXF-030: the chapter the reader is in, on a line under the bar on top; shown below 64rem, where
+   the list of chapters is in the menu (media.css); a long title is cut short */
+.top-here {
+  display: none;
+  align-items: baseline;
+  gap: .5rem;
+  margin: 0;
+  padding: .45rem 2rem .5rem;
+  border-top: 1px solid var(--border);
+  font-size: .875rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.top-here-label {
+  flex: none;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.top-here-no { flex: none; color: var(--accent-text); font-family: var(--font-mono); font-weight: 600; }
+.top-here-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  font-weight: 600;
+}

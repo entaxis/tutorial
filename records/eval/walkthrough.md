@@ -22,10 +22,16 @@
 | r5 | book | formal-methods | 15 | 3.2 | 1 | 0 ✓ | 4.53 | 2.13 | 3.07 | 3 | 16.46 ✓ | 0.08 ✓ | 2 ✓ | 4/10 | 0.48 |
 | r6 | book | ops-engineer | 15 | 3.47 | 1 | 0 ✓ | 3.73 | 1.87 | 1.93 | 4 | 16.34 ✓ | 0.07 ✓ | 4 ✓ | 4/10 | 0.48 |
 | r6 | book | formal-methods | 15 | 3.53 | 0 ✓ | 0 ✓ | 4.8 | 2.2 | 2.33 | 4 | 16.34 ✓ | 0.07 ✓ | 4 ✓ | 5/10 | 0.48 |
+| r7 | book | app-developer | 15 | 3.53 | 0 ✓ | 0 ✓ | 4.67 | 2.87 | 2.93 | 4 | 16.35 ✓ | 0.07 ✓ | 4 ✓ | 5/10 | 0.52 |
+| r7 | quick-start | app-developer | 5 | 3.6 | 1 | 0 ✓ | 4.6 | 2.4 | 3.2 | 6 ✓ | 15.89 ✓ | 0.05 ✓ | 1 ✓ | 5/10 | 0.14 |
+| r8 | book | app-developer | 15 | 3.47 | 1 | 0 ✓ | 3.33 | 2.2 | 2.6 | 4 | 16.16 ✓ | 0.06 ✓ | 2 ✓ | 4/10 | 0.5 |
+| r8 | quick-start | app-developer | 5 | 3.8 | 0 ✓ | 0 ✓ | 4 | 2.8 | 3.2 | 5 ✓ | 15.39 ✓ | 0.04 ✓ | 0 ✓ | 6/10 | 0.17 |
+| r9 | book | app-developer | 15 | 3.53 | 0 ✓ | 0 ✓ | 4.13 | 2 | 2.93 | 3 | 16.14 ✓ | 0.06 ✓ | 2 ✓ | 5/10 | 0.53 |
+| r9 | quick-start | app-developer | 5 | 3.8 | 0 ✓ | 0 ✓ | 3.6 | 3 | 3.2 | 5 ✓ | 15.4 ✓ | 0.04 ✓ | 0 ✓ | 6/10 | 0.15 |
 
 ## The last walkthrough of the book
 
-15 pages read, mean confidence 3.466666666666667 of 5, cost 0.49 USD.
+15 pages read, mean confidence 3.533333333333333 of 5, cost 0.53 USD.
 
 ### Hard pages (confidence 2 or less)
 
@@ -37,239 +43,237 @@ Nowhere.
 
 ### Words never explained
 
-- package (in entaxis sense) (Systems you can check, run and build)
-- metaspec (What entaxis is)
-- flow (as used here) (What entaxis is)
-- temporal properties (Entaxis and Lean)
-- reference (as evidence) (Entaxis and Lean)
-- Helm chart (glossed) (Entaxis and Lean)
-- Compose file (Entaxis and Lean)
-- economics::exchange (A first system)
-- synthesis (package) (A first system)
-- #[aggregate(last)] (A first system)
-- pillar (partially explained) (A first system)
-- refused(...) syntax details (A first system)
-- operations([...]) attribute (Contracts, ports and parts)
-- emit (semantics of when it delivers) (Contracts, ports and parts)
-- link desk.shelf -> shelf.loans (Contracts, ports and parts)
-- source declaration (Functions and unknowns)
-- let.room (Scenarios and tests)
-- #[extends] (Scenarios and tests)
-- declared properties (Scenarios and tests)
-- accept (command) (Scenarios and tests)
-- LTL (The state space)
-- fairness: weak (The state space)
-- AG / EF (The state space)
-- check-model --graph (The state space)
-- adapter (What you can do with it)
-- plan (as command) (What you can do with it)
+- none-left (is it declared?) (Systems you can check, run and build)
+- flows (What entaxis is)
+- realize / realized (What entaxis is)
+- world file vs world (What entaxis is)
+- pillar (What entaxis is)
+- tactics (Entaxis and Lean)
+- Helm chart (explained inline) (Entaxis and Lean)
+- WebAssembly (known vaguely) (Entaxis and Lean)
+- pillar (explained briefly as a base package for one science) (A first system)
+- synthesis (A first system)
+- ES101 (explained as a code) (A first system)
+- #[source(tuned)] other values (A first system)
+- #[extends] (Contracts, ports and parts)
+- FirstLibrary (Contracts, ports and parts)
+- atomic(true) (Contracts, ports and parts)
+- carry (semantics) (Contracts, ports and parts)
+- event vs operation delivery (Contracts, ports and parts)
+- match (only briefly) (Functions and unknowns)
+- primitive (Functions and unknowns)
+- provenance categories like recalled and imported (Functions and unknowns)
+- properties (declared formulas) (Scenarios and tests)
+- witness (of an invariant) (Scenarios and tests)
+- inherited obligations (Scenarios and tests)
+- events[0].event (Scenarios and tests)
+- LTL (only G F p shown) (The state space)
+- weak/strong fairness (The state space)
+- breaking (The state space)
+- sensitivity (The state space)
+- optimize (The state space)
+- --graph (The state space)
 - code IR (What you can do with it)
-- OCI (What you can do with it)
-- rule book (What you can do with it)
-- kube apply (What you can do with it)
-- instance (entaxis sense) (What you can do with it)
-- Language Server Protocol (glossed) (Developer tools)
-- tree-sitter (glossed) (Developer tools)
-- task / Taskfile (glossed) (Developer tools)
-- semantic tokens (glossed) (Developer tools)
-- ES301 (Developer tools)
-- MCP (glossed) (Developer tools)
-- host (in placement) (Run it in your browser)
-- production (the site build) (Run it in your browser)
-- runner-version (Run it in your browser)
-- web worker (glossed) (Run it in your browser)
+- adapter (What you can do with it)
+- placement (partly explained) (What you can do with it)
+- unit (explained inline) (What you can do with it)
+- OCI (explained inline) (What you can do with it)
+- refines (What you can do with it)
+- MCP (explained inline) (Developer tools)
+- tree-sitter (explained inline) (Developer tools)
+- Taskfile (partly explained) (Developer tools)
+- metrics (Developer tools)
+- semantic tokens (explained inline) (Developer tools)
+- host (as a synthesis system) (Run it in your browser)
+- web worker (explained inline) (Run it in your browser)
+- runner-version rule (Run it in your browser)
+- distroless (explained inline) (Deploy the shelf as a web service)
 - --closure (Deploy the shelf as a web service)
-- distroless (glossed by use) (Deploy the shelf as a web service)
-- stale-record (Deploy the shelf as a web service)
-- provenance() function in the fn body (Deploy the shelf as a web service)
-- atomic link (A page, and the library in two containers)
-- failure({...}) (A page, and the library in two containers)
-- binding (synthesis/NotifyOverHttp) (A page, and the library in two containers)
-- component / element / JSX (A page, and the library in two containers)
-- boundary-http::http (A page, and the library in two containers)
+- snapshot (of state, partly explained) (Deploy the shelf as a web service)
+- query (as a member, explained) (Deploy the shelf as a web service)
+- JSX (known vaguely) (A page, and the library in two containers)
+- element and component (A page, and the library in two containers)
 - answers ... via (A page, and the library in two containers)
-- effects network (A page, and the library in two containers)
-- #[host] on a scenario (A page, and the library in two containers)
-- ES410 / ES414 (A page, and the library in two containers)
-- --closure (A page, and the library in two containers)
-- data-input (How this tutorial is made)
-- #[cases] (How this tutorial is made)
-- decl() (How this tutorial is made)
-- pluck, find, flatten helpers (How this tutorial is made)
-- WCAG (glossed by use) (How this tutorial is made)
-- region marks // excerpt (How this tutorial is made)
-- widens / narrows (glossed) (What changed in each release)
-- metaspec (still) (What changed in each release)
-- contract names like computer-science/buildable (What changed in each release)
+- binding (A page, and the library in two containers)
+- unit endpoints (A page, and the library in two containers)
+- failure map (A page, and the library in two containers)
+- decl(name) (How this tutorial is made)
+- data-input (explained) (How this tutorial is made)
+- // excerpt marks (How this tutorial is made)
+- WCAG (explained inline) (How this tutorial is made)
+- pluck, flatten, find (built-ins) (How this tutorial is made)
+- confine (What changed in each release of this tutorial)
+- effect on (as a diff term) (What changed in each release of this tutorial)
+- release-pin (What changed in each release of this tutorial)
 
 ### What the reader could do at the end
 
-- Run entaxis-systems diff on two versions of my package file to see the interface change and bump
-- Follow the whole tutorial order: world file, Shelf, scenarios, check-model
-- Write a small system of my own with a guard, a scenario and an AG invariant property, then run check, test and check-model
+- Run entaxis-systems diff pkg@HEAD~1 pkg on my package in git
+- Use the widens/narrows and bump output as a check in CI
+- Write my own small system, test it, model-check it, serve it in Docker
 
 ### Page by page
 
 #### 1. Systems you can check, run and build (confidence 3)
 
-Intro page. The pitch is clear enough: a language where a system description can be checked, run and built from. The lend example reads like a guarded state update, which I can follow. I don't yet know what "built from" means in practice, or how it differs from Lean beyond a promise. Still interested, mostly because of the model checking claim.
+Pitch is clear: one text that is checked, run and built into an HTTP service. The lend example is readable, like a small spec with a guard and an update. I don't yet know the syntax beyond that, or what "world" and "contracts" concretely look like. Sounds promising, but I want to see the full file.
 
-- Unclear: What 'built from' means: The page says a description can be built from but never says what gets built.
-- Unclear: World: It is called 'the packages loaded together' and a world file is mentioned, but I don't know what goes in that file.
-- Asks: What does realize produce from a description?
-- Asks: What does a contract look like and what checks it?
-- Asks: Is the checking exhaustive or sample-based?
-- New words: world, contract, scenario, entaxis-realize, package (in entaxis sense)
+- Unclear: World file: Mentioned as sitting beside the system file, but not shown or defined yet.
+- Unclear: Contracts: Described as promises offered and needed, but no example.
+- Asks: What does the full library shelf file look like?
+- Asks: How does it differ from a proof assistant, concretely?
+- Asks: How do operations map to HTTP routes?
+- New words: world, contracts, parts, scenarios, package, none-left (is it declared?)
 
 #### 2. What entaxis is (confidence 3)
 
-This page fills in the vocabulary well. It's a system description language with a layered package set, a check step, and a seven-phase loop. The NOTE that entaxis checks but doesn't prove is the honest answer to my earlier question: it's bounded and sample-based. The layer table and the package counts are a lot of detail I skimmed. I still can't picture what "realize" outputs in practice, beyond a list of file kinds.
+This page gives the vocabulary: the system's members, the layered package world, and the loop. It's mostly a catalogue, and the same lend example is repeated. The check vs prove note at the end is honest and useful. The scale (638 package files, 325 domains) is impressive but it makes me wonder how much I'd have to learn before writing a small system. I still haven't seen a full file.
 
-- Unclear: Ports: Listed with contracts as what a system offers and needs, but not shown or defined.
-- Unclear: Metaspec: Used for the kernel's rules for each declaration kind, with no example.
-- Unclear: Drift: Defined as running behaviour diverging from the spec, but I don't see how it would be measured.
-- Unclear: Table formatting: The layer table has no header separator row, so I guessed the columns.
-- Asks: How does a search stay bounded, and who sets the bound?
-- Asks: What do mutants do?
-- Asks: How does the running system get 'realized' from a spec?
-- New words: metaspec, port, flow (as used here), measure, drift, realize, mutants, plan
+- Unclear: Domain as a required field: The page says a system needs a domain, 'the area of work it is filed under', but doesn't say how it is written or chosen.
+- Unclear: Observe and drift: The loop says drift is measured, but no command or mechanism is named.
+- Asks: What does a complete minimal package look like on disk?
+- Asks: How do I declare which packages I use?
+- Asks: What is the practical difference from a proof assistant?
+- New words: flows, measures, realize / realized, explore, world file vs world, pillar
 
 #### 3. Entaxis and Lean (confidence 4)
 
-This page is useful for deciding if it's worth an afternoon. It's honest that entaxis offers tests and bounded search, not proof, and that a Lean export isn't built. I'm a bit confused by how check-model can "decide temporal properties" yet still be only bounded. Sounds like it's exhaustive on a finite state space but I'm not sure. The output list is wide (websites, Helm charts, WASM), which sounds ambitious, and I'd want to see one actually work.
+This page was the clearest so far: entaxis tests and searches, Lean proves, and the page says plainly what each result is worth. The check-model part is the most interesting. If the state space is finite it is exhaustive, which is more than unit tests give me. The temporal formula AG EF is dropped in with no explanation, though the page says a later one reads it letter by letter. The output table (Helm, WebAssembly, websites) is a lot of claims at once, and I can't judge them yet. I'm still waiting for a real file to try.
 
-- Unclear: How check-model's exhaustive visit relates to a bound: The page says it visits every reachable state, yet also says results are as strong as the bounds, so I can't tell when it's complete.
-- Unclear: Temporal properties: Defined only as how states follow each other along every run, with no example.
-- Asks: When is a check-model verdict complete and when only up to a depth?
-- Asks: Does the same text really produce a Helm chart and a WASM program?
-- New words: temporal properties, endorsement, reference (as evidence), Helm chart (glossed), Compose file
+- Unclear: AG EF formula: Used as an example of a temporal property with no explanation of AG or EF; the page defers it to a later chapter.
+- Unclear: Reference and endorsement evidence: They are named but not shown, so I can't tell how they are declared.
+- Asks: How do I write an invariant and a scenario?
+- Asks: What bounds does check-model use by default, and how do I raise them?
+- Asks: How big a state space can it handle in practice?
+- New words: CTL, LTL, AG EF, truncated, tactics, Helm chart (explained inline), WebAssembly (known vaguely)
 
 #### 4. A first system (confidence 4)
 
-Finally concrete, and it reads like a normal spec file with unit tests. I could write the Shelf and run it. The scenarios a-copy-comes-back and nothing-to-give-back were in the output but never shown, so my copy would only have lend-them-all unless I invent the others. The world file has a `<release>` placeholder I'd replace with my path. Things I'm shaky on: `use economics, synthesis` and the domain line (why `economics::exchange`?), and the "within" on domain.
+Finally a full file I could type in. The world YAML, package header, system with params/state/invariant/measure/operations, and scenarios all line up with what the earlier pages promised. It reads like a typed state machine with tests, and I follow it. A few things are skimmed over: the port line refers to a contract declared later, the `<release>` path has to be filled in, and the exact output of `check` on success isn't shown. I think I could write a shelf of my own now. This starts to look worth an afternoon.
 
-- Unclear: The two scenarios whose results are listed but whose code is not shown: My test run would print three scenarios only if I wrote them, and I'd have to guess their steps.
-- Unclear: How <release> in the world file is written: It's a placeholder, and I assume I put the absolute or relative path of my unpacked release there.
-- Unclear: Why economics::exchange is the parent domain: Nothing says what the domain is used for or what I'd pick for my own system.
-- Asks: Is the invariant failing in a scenario reported as a test failure with the step shown?
-- Asks: Do ES codes have a list to look them up?
-- Asks: Can I make a package without use at all?
-- New words: economics::exchange, synthesis (package), #[aggregate(last)], pillar (partially explained), refused(...) syntax details
+- Unclear: Contract 'lending' and the port: The shelf offers it, but its declaration is deferred to the next chapter, so I can't tell if the file compiles without it.
+- Unclear: Release path in the world file: The <release> placeholder is explained, but the actual layout of systems/specs inside the archive isn't shown, so I'd rely on trusting it.
+- Asks: What does the lending contract look like?
+- Asks: Is the port line needed for check to pass?
+- Asks: What does check print when there are no problems?
+- New words: pillar (explained briefly as a base package for one science), synthesis, ES101 (explained as a code), #[source(tuned)] other values
 
 #### 5. Contracts, ports and parts (confidence 4)
 
-This is where it gets interesting: two components wired by a link, and a real bug caught by a scenario. The mechanics (contract, port, event, deliver, carry) are clear enough to copy. The NOTE that a refused delivery doesn't roll back the sender is a surprising semantics, and I'd want to know more about it. I'm unsure about the contract attribute syntax `#[domain(lending), operations([...])]` and whether `free: 1` default matters. Also "Run it in your browser" is a link I can't use.
+This is where it gets interesting: a contract, a desk that needs it, and a link with deliver and carry, and a real bug found by a scenario and then by the search. I follow the idea, which is like message passing between two state machines with a shared invariant. Some details are unclear: the difference between deliver and carry, the "same instant" semantics, and why the search package is `library-search` when the system sits in `library`. The note about refused deliveries not undoing the sender's step is the kind of thing I'd want to know early. I'm more convinced it's worth an afternoon.
 
-- Unclear: Whether the contract's operations attribute is checked against the shelf: It lists lend and give-back but I don't see where that is verified or what happens if one is missing.
-- Unclear: Who stops the desk running with free: 1 alone: The default is 1 and the comment says a library carries it, so the desk's own scenarios use a made-up number.
-- Unclear: Order of events when a step triggers deliveries: I see events and delivery but nothing on order or on what happens if delivery chains.
-- Asks: Would the model checker have found the original desk/shelf flaw without me writing that scenario?
-- Asks: Can a link carry in both directions or have several delivers per event?
-- New words: operations([...]) attribute, emit (semantics of when it delivers), link desk.shelf -> shelf.loans, carry
+- Unclear: Package name library-search: The command uses library-search/LibrarySearched but the system is shown with no package line, and I don't know where it lives.
+- Unclear: carry timing: 'Settle in the same instant' is stated, but I can't tell if carries are recomputed after every step or in what order with deliveries.
+- Unclear: The 4 states and 10 transitions: I can't derive these numbers without knowing how the search treats the inputs.
+- Asks: Where does the library-search package come from?
+- Asks: What does atomic(true) do to the carry and deliver?
+- Asks: How do I mark an invariant as a property for the model checker?
+- New words: #[extends], FirstLibrary, atomic(true), explore block, carry (semantics), event vs operation delivery
 
 #### 6. Functions and unknowns (confidence 4)
 
-Short and clear. Functions with inline example tests are nice, like doctests. The unknown semantics is Kleene-style three-valued logic, which I know vaguely from SQL NULL, and the rule that unknown fails rather than passes is sensible. Provenance is mentioned but only gestured at. Where does unknown come from in practice? The page doesn't say how a value becomes unknown.
+Functions with examples are easy: pure functions with inline test cases. The unknown semantics is like three-valued logic with null propagation, and it's good that a guard on unknown refuses instead of passing. The table is clear. The source and provenance part is more abstract; I see what it counts but not why I'd care yet. The last paragraph name-drops derive-suite and mutants with only one-line descriptions. One thing I noticed: late_fee's example case(20,14,0.5,20) => 3 matches 6*0.5, so the examples are right.
 
-- Unclear: Where unknown values come from: The page explains how they behave but not how one gets created or read in a system.
-- Unclear: How sources are declared: It says a package declares them and a value names one, with no syntax.
-- Unclear: derive-suite and mutants: Named as audits but deferred to a later chapter.
-- Asks: Can a state field start as unknown?
-- Asks: Does an invariant that reads unknown fail the run?
-- New words: derive-suite, mutants, provenance, source declaration
+- Unclear: Source declarations: I see the shape of a named source, but the page only points at an existing one in a pillar, so I can't write my own without guessing the syntax.
+- Unclear: Primitive calls with via boundary-http::http: Mentioned as an example of calling the outside, but the syntax is deferred to another page.
+- Asks: How do I write a conditional and a match?
+- Asks: How does a scenario script the answer of an external call?
+- Asks: What does mutants do exactly?
+- New words: match (only briefly), primitive, boundary-http, derive-suite, mutants, provenance categories like recalled and imported
 
 #### 7. Scenarios and tests (confidence 4)
 
-Strong page. Mutation testing and test derivation from the declaration are things I recognise from my own world and they make the tool feel worth trying. The Branch example is a bit dense, and `let.room` plus the `let` binding at system level was only used, not explained. The invariant is `< total`, which sounds odd with keep 1, but fine. `#[extends]` and `accept` are mentioned in passing; accept writing into my source file makes me a bit wary.
+This page was the most useful so far for me as a tester: derive-suite generates the shortest runs for each operation/refusal/invariant, and mutants is mutation testing for the spec. I know mutation testing from Python, so that clicked fast. The Branch system with `let room` and `let.room` is readable. One snag: the invariant says total < total copies, and the keep param decides whether guards enforce it. Another is that I wasn't sure whether the 'inherited' scenarios and #[extends] are fully explained. I'm now fairly convinced I could write and test a small system.
 
-- Unclear: let room and let.room: A let line at system level is used in the guards as let.room but never explained.
-- Unclear: Whether derive-suite output is written to the package: It is printed as YAML steps and I don't know if I'm meant to paste it into scenarios.
-- Unclear: Why the invariant is strict < total: I assume it means at least one copy stays, but the page doesn't link it to keep explicitly.
-- Asks: Does derive-suite counting 11 states mean it already explores a state space?
-- Asks: Is accept safe to run on a file under version control, or does it reformat things?
-- New words: let.room, #[extends], declared properties, accept (command)
+- Unclear: Why the Branch invariant uses < total: It says one copy stays in the building, which I read as total out < total copies, fine, but the first draft's break with keep 0 was only claimed, not shown.
+- Unclear: Turning derive-suite YAML into spec scenarios: The output is YAML with do/refused/reason, while the file takes step lines, and I'd have to translate by hand.
+- Asks: How are properties declared with formulas?
+- Asks: Does accept risk writing a wrong expected value?
+- Asks: What does mutants do on a system with few guards?
+- New words: properties (declared formulas), witness (of an invariant), inherited obligations, events[0].event
 
 #### 8. The state space (confidence 4)
 
-This answers my earlier question: check-model has no depth bound but caps at states and memory and says when it was cut short, while explore has a depth bound and can falsely say holds. The grid example and the counterexample path are convincing. CTL is new to me; the page gives just enough (A/E, G/F) to read AG EF. I'm a little confused by the shelf numbers (6 moves vs 10 transitions, 4 stays) and the drawings are not visible. Overall this is the selling point.
+This is the page I was most curious about, and it explained AG EF well: A/E for paths, G/F for states along them. The idea of a property that holds on every path, such as "from every state all copies can still come back", is something no unit test of mine could say. The warning that explore's `holds` at depth 4 missed a bug at depth 5, with `truncated: false`, is a real trap and I'm glad it's spelled out. The numbers add up (6 moves + 4 idle = 10; 30 + 11 = 41). The drawings are only described, so I'm taking the graphs on trust. LTL and fairness get one paragraph, which isn't enough to use them.
 
-- Unclear: Fairness syntax and meaning: weak: [return-north] is explained only as leaving out paths that skip an operation forever, and I couldn't write one.
-- Unclear: Why the counts differ on the Shelf graph: I worked out 6 moves plus 4 stays gives 10 but the drawing caption says 6 and the text 10.
-- Asks: What happens with a state space too big for 100 000 states, and can I raise the bound?
-- Asks: Are float or large-int fields a problem for finite exploration?
-- New words: CTL, LTL, fairness: weak, AG / EF, check-model --graph
+- Unclear: LTL and fairness: G F p is shown once and fairness is one flag with a one-line explanation, so I couldn't write a real LTL property from this.
+- Unclear: breaking, sensitivity, optimize: Named in one sentence each without commands or output, so I don't know how to run them.
+- Asks: Does a very large state space fall over at 100 000 states in practice?
+- Asks: How do I write a useful LTL property with fairness?
+- Asks: How do breaking and sensitivity differ in use?
+- New words: LTL (only G F p shown), weak/strong fairness, breaking, sensitivity, optimize, --graph
 
 #### 9. What you can do with it (confidence 3)
 
-A map page. The advice for my own system is clear: check, test, explore/check-model. The realize half is wide and I only half follow it: plan, adapters, placements, units, code IR. Those words are thrown at me in table cells. The query example shows a graph query language I can't write from one example. I'd stay with the first loop for an afternoon and ignore the build side until a later page shows one.
+This is a catalogue page, a map of commands. The useful part for me is the first paragraph: check, test and explore/check-model are the whole loop for my own system, and the session at the bottom matches what I'd do. The realize section is dense (plan, run, synthesize, service, oci, kube, code IR, placement, adapters) and I skimmed it. I'd only need serve and maybe client. The query example is a graph query language I can't read yet: `<- offers <- port | select _key`. Mostly, this page tells me what to skip.
 
-- Unclear: Adapter and plan chain: I read them as conversions between system types but the example of an instance to a system type isn't shown.
-- Unclear: Query language: One example, with arrows and a pipe to select, doesn't tell me what else I can ask.
-- Unclear: Placement syntax: Described in prose only, so I don't know how I would write one.
-- Asks: Is a placement a declaration in the spec file?
-- Asks: Which of these commands are stable at version 0.3.0?
-- New words: adapter, plan (as command), placement, unit, code IR, OCI, rule book, kube apply, instance (entaxis sense)
+- Unclear: query language: The example uses a graph path with arrows and a pipe to select, and I'd need its grammar to write my own.
+- Unclear: Realize commands in bulk: About a dozen commands are listed in a single table, with terms such as code IR, adapter, placement, unit that this page only half defines.
+- Asks: Which of the realize commands do I need for just a web service?
+- Asks: What does a placement declaration look like?
+- Asks: How do observe and drift work against a real deployment?
+- New words: code IR, adapter, plan, placement (partly explained), unit (explained inline), OCI (explained inline), refines
 
 #### 10. Developer tools (confidence 3)
 
-Useful practical page for deciding on an afternoon: I'd want editor support. VS Code and Helix are covered, but the language server isn't in the 0.3.0 release and needs a newer build with a pinned deps dir and Taskfile, so it's not a quick install. The CLI path stands alone: -w flags, --json, fmt --check. The MCP part is mostly "planned", which I'll skip. Dogfooding (the LSP written in entaxis and model-checked) is a nice credibility point.
+This is a tooling tour: CLI facts, an LSP with editor support, MCP and a Claude plugin. For me the practical bits are -w versus the world file, fmt --check, --json, and VS Code or Helix support. The long list of LSP features is skimmable. The NOTE matters: the language server isn't in release 0.3.0, so I can't get it from the release I'd download, and I'd need a separate repo and a pinned newer build. That cuts into the "afternoon" plan. The agent benchmark numbers are the project marking its own homework, and the "149 of 150" figure doesn't change my decision. I was glad to see the ES301 diagnostic with a "did you mean".
 
-- Unclear: How to get the language server with only the 0.3.0 release: The note says it needs a newer core commit from deps/ and the launcher refuses mismatches, but the page doesn't say where I get it or what toolchain I need.
-- Unclear: Which of the 91 commands I can ignore: The count is stated but the grouping is deferred to the previous page.
-- Asks: What do I need installed for task deps?
-- Asks: Does the CLI check give the same error codes as the editor?
-- New words: Language Server Protocol (glossed), tree-sitter (glossed), task / Taskfile (glossed), semantic tokens (glossed), ES301, MCP (glossed)
+- Unclear: How to get the LSP working with my release: The page says the server needs a newer build than 0.3.0 pinned by entaxis-dev-tools and its launcher fetches it, but not how or where.
+- Unclear: Benchmarks: The agent comparison is graded by entaxis itself on ten tasks the project chose, so I can't tell what it says about my use.
+- Asks: Do I need entaxis-dev-tools and a task runner to get editor support?
+- Asks: Is the language the LSP runs on the same as 0.3.0?
+- Asks: What do metrics and metrics diff show?
+- New words: MCP (explained inline), tree-sitter (explained inline), Taskfile (partly explained), metrics, semantic tokens (explained inline)
 
 #### 11. Run it in your browser (confidence 3)
 
-A demo page. I can't see the panel, only its caption, so I take the claim on trust. What I learned that matters: a placement is declared in the spec as a system that extends another, and synthesize turns it into a JSON unit that the WASM interpreter runs. That makes placement concrete, which the last page didn't. But it's a showcase more than something I'd need for my first small system.
+This page is about the browser demo, which I can't see here since I only get a text description of the panel. Useful bits: the placement block shows how a composition gets assigned to a unit with a host and a view, and `synthesize --target browser` produces a unit.json. Two things bothered me. The wasm module isn't in the release and the source isn't published, so I can't build it myself. And the page admits its "same as command line" check only shows one interpreter agrees with itself. The second point is honest, but it means this demo doesn't establish much beyond "it runs." Not something I'd do in my afternoon.
 
-- Unclear: host: synthesis/BrowserPage: It names a host from the synthesis package but I don't know what a host is or how to pick one.
-- Unclear: The production and the runner-version rule: Used as if known; presumably the site build, but nothing so far says how it works.
-- Asks: How do I get a page for my own system, with just a placement and synthesize?
-- Asks: Is the whole interpreter shipped to each user, 6.7 MB, or is there a smaller path?
-- New words: host (in placement), unit, production (the site build), runner-version, web worker (glossed)
+- Unclear: Using the browser feature myself: The module isn't in the release archive and can't be built, so the page doesn't say how I'd run my own system in a browser.
+- Unclear: Interactive panel: I only have a text description of it, so I can't tell how it feels to use.
+- Asks: Is the source of the language ever going to be published?
+- Asks: Can I get the wasm module for my own site?
+- Asks: What other hosts exist besides BrowserPage?
+- New words: host (as a synthesis system), web worker (explained inline), runner-version rule, unit.json
 
 #### 12. Deploy the shelf as a web service (confidence 4)
 
-This is the page that most speaks to a Docker/HTTP person: an HTTP binding attribute, serve, a Dockerfile, curl session with restart persistence. I could do this. The persistence is a command log replayed on start, which I understand. I noticed ShelfService redeclares lend and give-back fully instead of just adding the http attribute, which is repetition and a bit odd. The record_findings function at the end is production plumbing and I skipped over it. Honest oddity: the 4 refused-commands replay count of 5 includes the refused one.
+This one I could run today with Docker. It binds operations to HTTP through #[http], serves, persists by replaying a command log, and packs it into a distroless image. It's a real result for a spec: the fourth POST gives 409 with the refusal name, and the state survives a restart. The awkward part is that ShelfService has to repeat the bodies of lend and give-back to bind them, and the page admits this, suggesting I put #[http] on Shelf itself. That hurts the "write each rule once" claim. The store being an event log replayed, with refused commands included, is easy to understand as a developer. I'm positive about it.
 
-- Unclear: Why ShelfService repeats the operation bodies: It extends Shelf yet restates lend and give-back in full; I can't tell whether that's an override that must repeat the body or just style.
-- Unclear: Operation input over HTTP: The shelf's operations take none, so I don't know how a body or parameters map to inputs.
-- Unclear: Which parts are specific to this site: task image, task session and the stale-record rule belong to the tutorial's production and I'm unsure what I'd need for my own project.
-- Asks: How would a request body map to an operation with a String input?
-- Asks: Is the single-threaded request handling a limit for real use?
-- New words: --closure, distroless (glossed by use), stale-record, provenance() function in the fn body
+- Unclear: Redeclaring bodies to bind HTTP: The page says a declaration without a body doesn't load in 0.3.0, so extends doesn't save the repetition, and it defeats the point of writing rules once.
+- Unclear: Replaying refused commands: The record says the log held 5 commands including the refused one, but I don't see why a refusal is kept.
+- Asks: Can the same system be served and extended without repeating operation bodies?
+- Asks: How slow is startup replay for a long log?
+- Asks: Is the glibc 2.34 requirement a problem for Alpine or musl images?
+- New words: distroless (explained inline), --closure, snapshot (of state, partly explained), query (as a member, explained)
 
 #### 13. A page, and the library in two containers (confidence 3)
 
-This is a long, dense page and the part that taxed me most. Splitting into two containers over HTTP is relatable, and the honest findings (carry can't cross units, ES414; link must name a failure op) read like real design constraints caught by the checker. But it brought in a lot at once: atomic links, failure mapping, JSX components, elements, `via boundary-http::http`, `answers`, `effects network`, `#[host]` scripted answers. I could probably copy it, not write something similar from scratch. The page also admits limits: a unit answers JSON only, no browser page crossing units.
+This is the longest page, and it is where the tutorial admits the most. The model with placements and the search finding a delay/break fault at a crossing is the strongest idea: the model checker explores network faults as well as operations. But in 0.3.0 the real containers are wired by hand and "do not use" the placement, so what is checked and what is run are two different things. That undercuts the "one text, checked and built" claim from page 1. The last paragraphs on lost answers and stale counts are honest about the gap. The code is dense: JSX components, an `element` declaration, `answers ... via`, `#[host]` scenarios. I skimmed most of it. For a one-afternoon try, I'd stop at page 12.
 
-- Unclear: atomic link semantics: It says the check-out and lend happen together or not at all, but earlier a refused delivery didn't undo the sender, so I can't tell what changed or how.
-- Unclear: The word 'host' used for several things: It appears as a unit host (synthesis/ProcessHost), in #[host] on scenarios, and earlier BrowserPage; I think they differ but nothing says so.
-- Unclear: Why the page is served by a different mechanism than the placement: The NOTE says units answer JSON only and the page isn't built across units, so placements and serve --page overlap confusingly.
-- Unclear: boundary-http and the files from domains: The image needs the release's domains files for it but I don't know how I would find them for another primitive.
-- Asks: How does atomic differ from the earlier rule that a refused delivery doesn't undo the step?
-- Asks: Is the compose and the container wiring generated by synthesize or hand written here?
-- New words: atomic link, failure({...}), binding (synthesis/NotifyOverHttp), component / element / JSX, boundary-http::http, answers ... via, effects network, #[host] on a scenario, ES410 / ES414, --closure
+- Unclear: Gap between placement and containers: The page says the model is checked and the containers are hand-wired and don't use the placement, so a check-model result about faults tells me nothing about what runs.
+- Unclear: Syntax load: Components, elements, answers/via, #[host] and failure maps arrive in one page, and I couldn't absorb them all.
+- Asks: Will a later release build the two containers from the placement?
+- Asks: How do I know the hand-written front matches the checked LibraryApart?
+- Asks: Do I need any of this for a single service?
+- New words: JSX (known vaguely), element and component, effects network, answers ... via, #[host], binding, unit endpoints, failure map
 
 #### 14. How this tutorial is made (confidence 3)
 
-This is the dogfooding page: the site builder is a state machine with staged operations and a long list of named refusals, and the build is just a scenario whose final state's field is written out as files. The idea is clear and impressive, and I like that a rule is a named refusal. But it is long and repetitive (the publish operation printed twice), and it's about their site, not my first system. The gap to my own interest: a small system of mine doesn't need this. I did learn #[cases], data-input and excerpt cutting, which would be handy for tests.
+This page is the project eating its own cooking: the site is built by a state machine of six stages with a publish operation that refuses on any open finding, with a test scenario that breaks each rule. As a developer I find that convincing and a bit funny, a static site generator written as a spec. It also shows the language handling real data work: functions, maps, filters, data-input, #[cases]. But it's more than I'd ever need for my own small system, and I skimmed most of the code. The honest note that the production has no model-checker property, only scenarios, is good. Nothing on this page changes whether I'd spend an afternoon, apart from showing the language scales to non-trivial programs.
 
-- Unclear: data-input: It's described as a declaration naming a file read as a value at load, but I never see one written, so I can't use it.
-- Unclear: How much of this I need: It's a showcase of a large system, and I can't tell which patterns (stages, findings, named rules) are general advice for my small system.
-- Unclear: Repeated publish listing: The same operation appears twice in full, which I take for a build mishap, so I wasn't sure whether the second differed.
-- Asks: Is staged-with-findings a pattern I can copy for a pipeline of my own, like a CI process?
-- Asks: Where is the eval walkthrough (spec/eval.spec) described?
-- New words: data-input, #[cases], decl(), pluck, find, flatten helpers, WCAG (glossed by use), region marks // excerpt
+- Unclear: decl() and rules(): rules() reads the production's own declaration and its refusals' summaries, but I don't know what else decl can return or how stable that is.
+- Unclear: Relevance to my small system: The page is a big case study and doesn't say which parts of it I'd copy for a small system.
+- Asks: Is there a smaller worked example than this for data processing?
+- Asks: What else can decl(name) read?
+- Asks: How do I write the // excerpt marks in my packages?
+- New words: decl(name), data-input (explained), #[cases], // excerpt marks, WCAG (explained inline), pluck, flatten, find (built-ins)
 
-#### 15. What changed in each release (confidence 3)
+#### 15. What changed in each release of this tutorial (confidence 4)
 
-The prose part is clear: a semantic diff command that classifies changes as interface, structure and behaviour, with widens/narrows and a version bump it asks for. That's neat, like an automatic semver check. The release list itself is a huge dump of library internals I couldn't digest and don't need. I skimmed it. One thing I noticed: 0.3.0 flips many scenarios from fails to passes, which the page doesn't comment on. That's the end of the tutorial, and I have a decent idea what an afternoon would be.
+This last page is a changelog of the tutorial itself, generated by `diff`. The useful part is the middle: diff compares interface, structure and behaviour, labels changes widens/narrows, and suggests a semver bump. That is a nice feature for a package of my own, and the git example (`diff library@HEAD~1 library`) is short and usable. The release list itself is an unreadable wall of generated text that matters only to the tutorial's authors. It doesn't change my decision. Overall I'd say yes to an afternoon, but I'd stop at page 12 and keep to a single system with serve.
 
-- Unclear: Fails to passes in 0.3.0: Dozens of scenarios are listed as changing from fails to passes with no explanation, so I can't tell if 0.2.0 shipped failing scenarios.
-- Unclear: Reading the dump: The release list is a wall of declaration-level changes without a summary of what matters for a user.
-- Asks: Is 0.3.0 stable given many major bumps and a day between releases?
-- Asks: Can I run diff on my own package between two git commits?
-- New words: widens / narrows (glossed), metaspec (still), contract names like computer-science/buildable
+- Unclear: The release record text: It is a long dump of changed functions and systems with terms like 'effect on record' or 'confine.homes' that I can't read without knowing the tutorial's internals.
+- Asks: Does diff catch behaviour changes in my own package between commits reliably, or only those my scenarios run?
+- Asks: What is the minimum I need from this to try my own small service?
+- New words: confine, effect on (as a diff term), release-pin

@@ -5,8 +5,7 @@
   "cues": [
     { "role": "link", "name": "The state space" },
     { "role": "link", "name": "Check" },
-    { "role": "button", "name": "Chapters" },
-    { "role": "link", "name": "Chapters" }
+    { "role": "button", "name": "Menu" }
   ],
   "limit": { "pointer": 3, "keyboard": 40 }
 }

@@ -10,7 +10,7 @@ vars:
   REALIZE: '{{.ER}} {{.WORLD}} simulate --system tutorial/Production --scenario publish --field files --as tree'
   SCRIPT: '{{.ER}} {{.WORLD}} simulate --system tutorial-eval/Script --scenario write --field pages --as json --out records/eval/script.json'
   REPORT: '{{.ER}} {{.WORLD}} simulate --system tutorial-eval/Report --scenario write --field markdown --as text --out records/eval/walkthrough.md'
-  CANONICAL: spec/tutorial-outline.spec spec/tutorial-outline/*.spec spec/markdown.spec spec/design.spec spec/tutorial.spec spec/tutorial/*.spec spec/runner.spec spec/charts.spec spec/releases.spec spec/eval.spec spec/tools.spec spec/vendors/claude-code.spec spec/vendors/entaxis-cli.spec spec/vendors/docker.spec spec/examples/library.spec spec/ux.spec
+  CANONICAL: spec/tutorial-outline.spec spec/tutorial-outline/*.spec spec/markdown.spec spec/design.spec spec/tutorial.spec spec/tutorial/*.spec spec/runner.spec spec/charts.spec spec/releases.spec spec/eval.spec spec/tools.spec spec/vendors/claude-code.spec spec/vendors/entaxis-cli.spec spec/vendors/docker.spec spec/examples/library.spec spec/examples/library-search.spec spec/ux.spec
   UNIT: '{{.ES}} {{.WORLD}} synthesize library/LibraryInBrowser --target browser'
   RUN: '{{.ES}} run --run-home build/run --logs build/run/.entaxis-run'
   IMAGE: entaxis-tutorial/shelf:0.3.0

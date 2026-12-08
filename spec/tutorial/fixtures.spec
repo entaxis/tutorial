@@ -68,7 +68,10 @@ fn breaking_texts(rule: String) -> Any {
 /// runtime, its records, its releases, its theme or its labels. By the rule's name, or by the
 /// book's own name when a rule has two (`pale-accent`: an accent no one sees on the page, a rule
 /// low-contrast; `nameless-menu`: a menu button with no name, a rule search-and-menu, beside a
-/// search field with no label).
+/// search field with no label). A label taken away breaks section-list (the disclosure of a
+/// chapter's sections, and the side column of its headings, lose their name), current-chapter (the
+/// line naming the chapter loses the word that says so) and named-aside (the side column of
+/// chapters loses its name).
 fn breaking_fields(name: String) -> Any {
     if name == "orphan-source" {
         {files: ["index.md", "a.md", "b.md", "c.md"]}
@@ -117,6 +120,12 @@ fn breaking_fields(name: String) -> Any {
         {site: put(tutorial_site(), "labels", put(tutorial_labels(), "search", ""))}
     } else if name == "nameless-menu" {
         {site: put(tutorial_site(), "labels", put(tutorial_labels(), "menu", ""))}
+    } else if name == "section-list" {
+        {site: put(tutorial_site(), "labels", put(tutorial_labels(), "on_this_page", ""))}
+    } else if name == "current-chapter" {
+        {site: put(tutorial_site(), "labels", put(tutorial_labels(), "here", ""))}
+    } else if name == "named-aside" {
+        {site: put(tutorial_site(), "labels", put(tutorial_labels(), "contents", ""))}
     } else {
         {}
     }

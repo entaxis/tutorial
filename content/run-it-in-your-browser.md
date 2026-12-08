@@ -18,7 +18,7 @@ The library is placed in a browser page by a system that extends it:
 ```spec excerpt=library#placement
 ```
 
-A placement says where each part of a composition runs; it changes where the parts run, not what they do. This one puts the shelf and the desk into one unit, a place where parts run together. A unit runs on a host, a system of `synthesis` that says what the unit may do: `synthesis/BrowserPage` is a browser page. The unit's `view` names the controls a reader gets and the parts the page shows. `synthesize` turns it into the request the page sends the interpreter:
+A placement says where each part of a composition runs; it changes where the parts run, not what they do. This one puts the shelf and the desk into one unit, a place where parts run together. A unit runs on a host, a system of `synthesis` that says what the unit may do: `synthesis/BrowserPage` is a browser page. The unit's kind is `browser`; a unit can also be a `process` or a `deployment`. Its `view` names the controls a reader gets, each a button with the operation it calls and its input, and the parts the page shows. `synthesize` turns it into the request the page sends the interpreter:
 
 ```sh
 entaxis-systems synthesize library/LibraryInBrowser --target browser --out unit
@@ -28,7 +28,7 @@ That writes `unit/unit.json`: the 35 declarations of 6 packages the library reac
 
 ## The interpreter as WebAssembly
 
-The module is the interpreter of release 0.3.0, built from the same commit as its binaries for the target `wasm32-unknown-unknown`: 6,679,380 bytes, and it imports nothing. It is not in the release archive; this site builds it from the release's source. The page calls four of its exports, `alloc`, `call`, `free` and `memory`; a request goes in as JSON and the answer comes back as JSON:
+The module is the interpreter of release 0.3.0, built from the same commit as its binaries for the target `wasm32-unknown-unknown`: 6,679,380 bytes, and it imports nothing. It is not in the release archive, and the language's source is not published, so a reader cannot build it: this site carries it, built from the release's commit. The page calls four of its exports, `alloc`, `call`, `free` and `memory`; a request goes in as JSON and the answer comes back as JSON:
 
 | Request | Answer |
 |---|---|

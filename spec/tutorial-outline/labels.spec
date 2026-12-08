@@ -62,6 +62,7 @@ fn tutorial_labels() -> Any {
             steps: "Steps",
             as_expected: "as expected",
             expected: "expected",
+            play: "Play the counterexample step by step",
         },
         releases: {
             released: "Released",
@@ -97,6 +98,7 @@ fn tutorial_labels() -> Any {
         },
         search: "Search the tutorial",
         menu: "Menu",
+        here: "Chapter",
         find: {
             hint: "Search",
             none: "No section matches",

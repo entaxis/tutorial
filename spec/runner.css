@@ -36,8 +36,8 @@
   height: .45rem;
   border-radius: 50%;
   background: var(--t-keyword);
-  animation: live 2.2s ease-out infinite;
 }
+.runner[data-busy="true"] .runner-live-badge::before { animation: live 1s ease-out infinite; }
 @keyframes live {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--t-keyword) 70%, transparent); }
   70%, 100% { box-shadow: 0 0 0 .45rem transparent; }

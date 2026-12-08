@@ -9,7 +9,7 @@ The examples of this chapter and the next use a second system of the library, a 
 ```spec excerpt=library#branch
 ```
 
-`let room = ...` names a value computed from the params: the copies the guards may lend, 4 with `keep` 1. The guards read it as `let.room`.
+`let room = ...` names a value computed from the params: the copies the guards may lend, 4 with `keep` 1. The guards read it as `let.room`. With `keep` 0, `let.room` is 5, the guards let the last copy out, and the invariant breaks. The first draft of the branch did that; [The state space](the-state-space.html) finds the run by search.
 
 One of its scenarios:
 
@@ -21,6 +21,8 @@ One of its scenarios:
 - `expect` at the end holds each expression in the state the run ends in. It can read `state`, `params`, the measures, and the events the run emitted.
 
 The second scenario, `empty-shelves`, asks both shelves to take a copy back while none is out (refused `none-out`), then lends the south shelf until it is empty (refused `none-left`).
+
+The next two examples use the desk of [Contracts, ports and parts](contracts-and-parts.html). Its `check-out(card)` is refused `no-card` without a card, and `none-free` when its state field `free` is 0. An accepted check-out sends the event `lent`, a message to whatever the desk is joined to.
 
 A step can carry its own `expect`, checked right after that step. `events` holds every event of the run so far, so the first check-out shows one event:
 
@@ -34,7 +36,7 @@ A step can carry its own `expect`, checked right after that step. `events` holds
 
 ## What a test run checks
 
-`test` runs every scenario of every system and every example of every function in the world. After each step it also checks every invariant of the system and every guarantee of a contract its ports offer: a run that passes through a broken state fails, even when it ends in a good one. It runs the declared properties of each system as well; the next chapter shows them.
+`test` runs every scenario of every system and every example of every function in the world. After each step it also checks every invariant of the system, and every guarantee (a rule over the state that a contract promises) of a contract its ports offer. A run that passes through a broken state fails, even when it ends in a good one. It also runs the properties a system declares: formulas that must hold on every path, which the next chapter shows.
 
 When a run differs, `test` says where and by how much. With the expectation of `lend-them-all` changed to two copies out, it prints:
 
@@ -43,7 +45,9 @@ FAIL library/Shelf / lend-them-all
        end: expected state.on_loan == 2 (left 3, right 2)
 ```
 
-`end` is the final `expect`; `left` and `right` are the values of the two sides. A step that is accepted where the scenario said refused reads `step 2 lend-south: accepted, expected refused`. A system declared `#[extends(Shelf)]` is a shelf with more: it has every param, state field, operation and scenario of `Shelf`, and adds or redeclares its own. It runs the inherited scenarios as obligations, so a change that breaks what a shelf promised fails there too; `test` counts them on its line `inherited:`. [Deploy the shelf as a web service](deploy-a-web-service.html) builds one.
+`end` is the final `expect`; `left` and `right` are the values of the two sides. A step that is accepted where the scenario said refused reads `step 2 lend-south: accepted, expected refused`.
+
+A system declared `#[extends(Shelf)]` is a shelf with more. It has every param, state field, operation and scenario of `Shelf`, and adds or redeclares its own. The scenarios it inherits run on it too, as obligations: a change that breaks what a shelf promised fails there. `test` counts them on its line `inherited:`. [Deploy the shelf as a web service](deploy-a-web-service.html) builds one.
 
 ## The scenarios a declaration obliges
 
@@ -66,11 +70,11 @@ entaxis-systems derive-suite library/Branch
     reason: keep-one
 ```
 
-For the branch it derived 11 scenarios over 11 states and reported `0 target(s) unreached`. It searches as `explore` does, to 6 steps and 2,000 states unless `--depth` and `--max-states` say otherwise; a target it does not reach within them is listed as unreached.
+For the branch it derived 11 scenarios over 11 states and reported `0 target(s) unreached`. It searches the way `explore` does, trying every sequence of operations from the start, to 6 steps and 2,000 states unless `--depth` and `--max-states` say otherwise. A target it does not reach within them is listed as unreached. It prints the scenarios as YAML and writes nothing into the package: copy the ones you want into the file, as steps.
 
 ## Which rules no scenario pins
 
-`mutants` changes one thing in an operation at a time: it drops a refusal or an effect, negates a guard, or emits another event in place of the declared one. It negates a guard whole; it does not change a comparison inside it, such as `<` into `<=`. Then it runs the passing scenarios against each change. A change that no scenario notices survives, and points at a rule nothing pins down. With the first two scenarios of the branch, `one-copy-stays` and `empty-shelves`, the audit printed:
+`mutants` changes one thing in an operation at a time: it drops a refusal or an effect, negates a guard, or emits another event in place of the declared one. It negates a guard whole; it does not change a comparison inside it, such as `<` into `<=`. A scenario at the edge pins those: `lend-them-all` asks for the fourth of three copies, which `<=` would lend. `mutants` then runs the passing scenarios against each change. A change that no scenario notices survives, and points at a rule nothing pins down. With the first two scenarios of the branch, `one-copy-stays` and `empty-shelves`, the audit printed:
 
 ```text
 survived: lend-north drop-refusal none-left

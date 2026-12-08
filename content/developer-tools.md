@@ -7,7 +7,7 @@ You write entaxis in a terminal and in an editor, and agents will use it too. Th
 A release holds two programs. `entaxis-systems` checks, tests, formats, explores, model-checks and compares a world: 91 commands in 0.3.0. `entaxis-realize` writes what systems render and serves them: 12 commands, among them `simulate`, `serve` and `client`. [What you can do with it](what-you-can-do.html) maps the commands by task.
 
 - **A world.** Each command loads the files the `-w` paths name, as in `entaxis-systems -w library.spec -w <release>/systems/specs/pillars -w <release>/systems/specs/std check`. Without `-w` it looks upward for `entaxis.world.yaml` and loads its `roots` ([A first system](a-first-system.html) shows one).
-- **Run records.** Every run writes its record under `.entaxis-run/`, or under the directory `ENTAXIS_RUN_HOME` names.
+- **Run records.** Every run writes its record under `.entaxis-run/`, or under the directory `ENTAXIS_RUN_HOME` names. They are for reading runs back (`metrics`, `metrics diff`); keep the directory out of version control.
 - **For other tools.** Many commands answer in JSON with `--json`. `entaxis-systems features` prints what the build offers as JSON: its commit, its 91 commands, its 206 built-in functions with their arity, and the 54 environment variables it reads. `tokens`, `spans` and `refs` give the tokens of a file, where each declaration is written, and every name with the declaration it resolves to. Editors and generators build on these.
 - **One layout.** `fmt` rewrites a `.spec` file in its canonical form, and `fmt --check` says whether a file is in it.
 
@@ -35,7 +35,7 @@ references          Shelf → library-web.spec, line 204; library.spec, lines 10
 completion          after params.copie: copies
 ```
 
-A folder with an `entaxis.world.yaml` is checked over the roots it names, like `entaxis-systems check` there. Any other folder is checked against the whole catalog the server was built with. `ENTAXIS_LSP_CATALOG` names another catalog.
+A folder with an `entaxis.world.yaml` is checked over the roots it names, like `entaxis-systems check` there. Any other folder is checked against the whole catalog the server was built with: the packages that come with a build of the language. `ENTAXIS_LSP_CATALOG` names another catalog.
 
 > [!NOTE]
 > The language server is not part of release 0.3.0. It runs on a newer build of the language that `entaxis-dev-tools` pins, and its launcher refuses a build of other commits, with the reason and the command that fetches the right one. Every command of the other chapters is one of release 0.3.0.

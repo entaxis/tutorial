@@ -77,11 +77,13 @@ fn tutorial_book() -> Any {
 }
 
 // end book
+// excerpt input
 /// The start page.
 data-input index_md {
     file: "../content/index.md";
 }
 
+// end input
 /// Chapter: what entaxis is.
 data-input what_is_entaxis_md {
     file: "../content/what-is-entaxis.md";

@@ -38,7 +38,7 @@ library/Shelf
 | `derive-suite` | writes the scenarios a declaration obliges, and lists what it could not reach |
 | `optimize` | searches the params and variants of an objective for its best value |
 | `sensitivity`, `breaking` | how much each measure moves with each param, and where a param starts to break a rule |
-| `equivalent` | whether two systems give the same answers to the same commands, up to a bound; or whether one refines another |
+| `equivalent` | whether two systems give the same answers to the same commands, up to a bound; or whether one refines another: every run of it is a run of the other |
 
 `derive-suite library/Shelf` writes five scenarios over the shelf's 4 states: `lend` accepted, `lend` refused with `none-left`, `give-back` accepted, `give-back` refused with `none-out`, and the invariant witnessed.
 
@@ -46,20 +46,20 @@ library/Shelf
 
 | Command | What it does |
 |---|---|
-| `plan` | finds realization paths from an instance to a system type: chains of adapters |
+| `plan` | finds a chain of adapters from a system you have to the kind of system you want |
 | `run` | runs a plan; without `--execute` it is a dry run |
 | `entaxis-realize simulate` | runs a scenario and writes one state field as a file, or as a tree of files |
 | `entaxis-realize validate` | checks a written document against its format's published schema and rules |
 | `entaxis-realize client` | writes a typed client library of a system's HTTP interface |
 | `entaxis-realize serve` | serves a system over its operations' HTTP bindings |
 | `synthesize` | turns a placed composition into its placement model, a program per unit (one place a placement puts parts: a process, a container, a browser page), or a page that runs in a browser |
-| `realize` | lowers a system to a program of the code IR (the form a system takes as a program before it becomes machine code) and emits it as WebAssembly |
+| `realize` | compiles a system into a WebAssembly program, through a form of its own in between, the code IR |
 | `service` | runs one unit of a placement as a long-running service |
 | `oci` | writes, pushes and pulls container images in the OCI format, the one Docker runs, with no container engine; `oci site` packs a static site |
-| `kube` | applies rendered objects to a cluster through its API and reads their status |
+| `kube` | applies files such as a Helm chart renders to a Kubernetes cluster, through its API, and reads their status |
 | `entaxis-realize write` | writes a linked program as a Rust package |
 
-An adapter turns a system of one type into one of another: building, importing, deploying and observing are adapters, and a plan is a path of them. The later chapters use `serve`, `synthesize`, `service` and `entaxis-realize simulate`; none of them needs a plan.
+An adapter is a declared step that turns a system of one kind into another, such as building a program from its source, importing, deploying or observing it. `plan` finds a path of adapters, and `run` takes it. The later chapters use `serve`, `synthesize`, `service` and `entaxis-realize simulate`; none of them needs a plan.
 
 A placement says where each part of a composition runs: a pod of a cluster, a machine, a browser, and how the parts reach each other. [Run it in your browser](run-it-in-your-browser.html) shows one placement, and [A page, and the library in two containers](a-page-and-two-containers.html) one of two units. From it the standard library's `synthesis` package writes a Helm chart (the package a Kubernetes cluster installs an application from: `Chart.yaml`, values and templates), a `compose.yaml`, and a `Containerfile` per unit that starts `FROM scratch`. A unit runs in the interpreter, as WebAssembly, or as a native Rust or Go program. Every scenario of the placed system runs again through the placement, and `synthesize --target drive` runs them against the built programs themselves. That ties a build to its specification by tests, not by a proof.
 
@@ -70,7 +70,7 @@ A placement says where each part of a composition runs: a pod of a cluster, a ma
 | Command | What it does |
 |---|---|
 | `observe`, `observe-world` | read declared instances from what runs and report where they differ from their declaration |
-| `score` | scores the world by the measures the kernel's rules declare |
+| `score` | scores the world by the measures its rules declare, and with `--against` judges a change |
 | `gaps` | reads the log of what the language cannot say yet |
 | `provenance` | where a declaration and each of its values come from |
 

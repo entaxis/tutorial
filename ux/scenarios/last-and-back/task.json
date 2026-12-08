@@ -6,9 +6,7 @@
       "target": { "page": "what-changed.html", "role": "heading", "level": 1 },
       "cues": [
         { "role": "link", "name": "What changed in each release of this tutorial" },
-        { "role": "link", "name": "Use" },
-        { "role": "button", "name": "Chapters" },
-        { "role": "link", "name": "Chapters" }
+        { "role": "button", "name": "Menu" }
       ]
     },
     {

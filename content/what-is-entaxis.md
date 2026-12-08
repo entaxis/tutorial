@@ -36,7 +36,7 @@ Packages are loaded together into a world, and every command works on one world.
 
 A package uses only its own layer or a lower one. The kernel is a package of the language too: it declares what every package, system and scenario must hold, and it is held to those rules itself.
 
-`entaxis-systems check` reads the whole world without running it. Every name must resolve, every declaration must hold the kernel's rules (a system needs a domain, for one), and every link must join ports whose contracts fit. It reports every problem it finds, and a world with a problem runs nothing. Running a system is `test`; searching its states is `explore` and `check-model`.
+`entaxis-systems check` reads the whole world without running it. Every name must resolve, and every link must join ports whose contracts fit. Every declaration must hold the kernel's rules: a system needs a domain, the area of work it is filed under, for one. It reports every problem it finds, and a world with a problem runs nothing. Running a system is `test`; searching its states is `explore` and `check-model`.
 
 Release 0.3.0 ships 638 package files beside its binaries: 24 pillars, 64 packages of the standard library, 325 domains, 113 vendors, 111 examples, and one package of the project's logo and colours. A package of your own names the few it uses.
 
@@ -49,14 +49,14 @@ The project describes its work as one loop of seven phases:
 3. **Simulate**: scenarios and measures with expected ranges, run on the model.
 4. **Validate**: evidence, every check passed or failed.
 5. **Execute**: the running system, realized from the specification.
-6. **Observe**: measured behaviour, and the drift: where what runs no longer matches its specification. `observe-world` reads the declared instances from what runs and reports each as matched or drifting.
+6. **Observe**: measured behaviour, and the drift: where what runs no longer matches its specification.
 7. **Evolve**: a deliberate change to the specification, and the loop again.
 
 ## Two programs
 
 `entaxis-systems` is the command line of the language. It checks, tests, searches and compares a world: `check`, `test`, `explore`, `check-model` and more. [What you can do with it](what-you-can-do.html) maps them.
 
-`entaxis-realize` realizes systems: it turns them into something that runs or is read outside the language. It writes a state field of a system as one file or a tree of them, writes a client library, and serves a system over HTTP. [Deploy the shelf as a web service](deploy-a-web-service.html) puts one in a container.
+`entaxis-realize` realizes systems: it turns them into something that runs or is read outside the language. It writes a state field of a system as one file or a tree of them, writes a client library, and serves a system over HTTP. `serve` needs no generated code: it reads the package and runs it, so a container of it holds the binary and the package files. [Deploy the shelf as a web service](deploy-a-web-service.html) puts one in a container.
 
 > [!NOTE]
 > Entaxis checks; it does not prove. A scenario holds for the steps it runs. A search holds for the states it reaches within its bounds: a number of steps from the start, a number of states, a size in memory. The next chapter puts that next to a proof assistant.

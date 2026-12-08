@@ -10,7 +10,8 @@
   if (!bar) return;
   const outside = (el, ...boxes) => !el || !boxes.some((b) => b && b.contains(el));
 
-  // the menu: the button opens it and focus goes to its first link; Escape, the button again, or a
+  // the menu: the button opens it at the chapter the reader is in, scrolled to the middle of the
+  // menu with focus on it (on the start page: the first link); Escape, the button again, or a
   // click or focus outside it close it; Escape brings focus back to the button
   const button = bar.querySelector('.menu-button');
   const menu = button && document.getElementById(button.getAttribute('aria-controls'));
@@ -20,8 +21,12 @@
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
       menu.hidden = !open;
       if (open) {
-        const first = menu.querySelector('a[href]');
-        if (first) first.focus();
+        const here = menu.querySelector('a[aria-current="page"]');
+        const first = here || menu.querySelector('a[href]');
+        if (first) first.focus({ preventScroll: true });
+        menu.scrollTop = here && here.offsetParent === menu
+          ? Math.max(0, here.offsetTop - (menu.clientHeight - here.offsetHeight) / 2)
+          : 0;
       } else if (back) button.focus();
     };
     button.addEventListener('click', () => show(!isOpen(), false));
@@ -43,7 +48,8 @@
   }
 
   // the search: every section of every page, found by the words of its heading, its text and its
-  // page; the best first, at most `most`
+  // page; the best first, at most `most`. It answers as search_find of the production does
+  // (spec/tutorial/search.spec), which holds the examples.
   const box = bar.querySelector('.search');
   const field = box && box.querySelector('input[type="search"]');
   const panel = field && document.getElementById(field.getAttribute('aria-controls'));
@@ -67,33 +73,51 @@
   }).then(() => {
     sections = [];
     for (const [href, page, parts] of self.TUTORIAL_SEARCH || []) {
-      for (const [id, heading, text] of parts) {
+      for (const [id, heading, text, subjects = '', defines = [], also = ''] of parts) {
         sections.push({
           href: id ? href + '#' + id : href,
           page,
           heading,
           top: !id,
-          title: heading.toLowerCase(),
+          name: (heading + ' ' + also).toLowerCase(),
+          subjects: ' ' + subjects + ' ',
+          text: ' ' + text + ' ' + subjects + ' ',
           within: page.toLowerCase(),
-          text: ' ' + text + ' ',
+          defines,
         });
       }
     }
   }));
 
-  // a section's score for the words asked: each word in its heading, as a word of its text, inside
-  // a word of its text, or in its page's title; 0 when one word is in none
+  // a section's score for the words asked: each word in its heading or the words the outline gives
+  // it (8), as a code term one of its paragraphs opens with (6), as a word of its text (4), inside a
+  // word of its text (2), in its page's title (1); 0 when one word is in none. The section that
+  // defines the term asked, by the glossary, goes ahead of every other (32).
   const score = (s, asked) => {
     let n = s.top ? 1 : 0;
     for (const w of asked) {
-      if (s.title.includes(w)) n += 8;
+      if (s.name.includes(w)) n += 8;
+      else if (s.subjects.includes(' ' + w + ' ')) n += 6;
       else if (s.text.includes(' ' + w + ' ')) n += 4;
       else if (s.text.includes(w)) n += 2;
       else if (s.within.includes(w)) n += 1;
       else return 0;
     }
+    const phrase = asked.join(' ');
+    if (s.defines.some((t) => phrase === t || phrase === t + 's')) n += 32;
     return n;
   };
+
+  // the query stays with the page's entry in the history: Back to the page puts it in the field
+  // again (the field is autocomplete=off, so the browser does not), and focus shows its hits
+  const keep = (q) => {
+    try {
+      const was = history.state && typeof history.state === 'object' ? history.state : {};
+      history.replaceState(Object.assign({}, was, { search: q }), '');
+    } catch (err) { /* a history the page may not write: the query is not kept */ }
+  };
+  const kept = history.state && typeof history.state === 'object' ? history.state.search : '';
+  if (typeof kept === 'string' && kept && !field.value) field.value = kept;
 
   let sayLater = 0;
   const say = (t) => {
@@ -110,7 +134,7 @@
   };
 
   const show = (q) => {
-    const asked = q.toLowerCase().split(/[^\p{L}\p{N}_./'’-]+/u).filter((w) => w.length > 1);
+    const asked = (q.toLowerCase().match(/[a-z0-9_./'’-]+/g) || []).filter((w) => w.length > 1);
     panel.replaceChildren();
     if (!asked.length) {
       close();
@@ -141,11 +165,16 @@
   };
 
   field.addEventListener('focus', (e) => {
-    load();
-    if (outside(e.relatedTarget, box) && field.value.trim() && panel.childElementCount) panel.hidden = false;
+    const from = e.relatedTarget;
+    load().then(() => {
+      if (document.activeElement !== field || !outside(from, box) || !field.value.trim()) return;
+      if (panel.childElementCount) panel.hidden = false;
+      else show(field.value);
+    });
   });
   field.addEventListener('input', () => {
     const q = field.value;
+    keep(q);
     load().then(() => { if (field.value === q) show(q); });
   });
   field.addEventListener('keydown', (e) => {

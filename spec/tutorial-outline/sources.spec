@@ -7,6 +7,7 @@ fn tutorial_specs() -> Any {
             [
                 "library",
                 "library-web",
+                "library-search",
                 "tutorial",
                 "tutorial-outline",
                 "tutorial-markdown",

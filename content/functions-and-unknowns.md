@@ -9,7 +9,7 @@ Not every rule is a system. A rule that computes one value from others is a func
 ```spec excerpt=library#fee
 ```
 
-Expressions have conditionals, `match` (one branch per form a value can take), lambdas over lists and maps (`map`, `filter`, `all`, `fold`), strings and patterns, and arithmetic. A function reads nothing but its arguments.
+Expressions have conditionals, `match` (one branch per form a value can take), strings and patterns, and arithmetic. A lambda is a small function written in place, `|x| x * 2`; `map`, `filter`, `all` and `fold` take one and apply it over a list or a map, so `map([1, 2], |x| x * 2)` gives `[2, 4]`. A function reads nothing but its arguments.
 
 ## Unknown is not true
 
@@ -26,8 +26,8 @@ A value is known or unknown. Unknown spreads through every operator, except wher
 
 A rule that gives unknown fails; it does not pass. A guard that reads unknown refuses the operation. So a scenario cannot go green on a value nobody knows.
 
-Unknown comes in from outside the model. When a system served over HTTP ([Deploy the shelf as a web service](deploy-a-web-service.html)) gets a request without a field its operation takes, that field is unknown, and a guard that reads it refuses. Under `test`, a call to the outside world that the scenario gives no answer for answers unknown.
+Unknown comes in from outside the model. When a system served over HTTP ([Deploy the shelf as a web service](deploy-a-web-service.html)) gets a request without a field its operation takes, that field is unknown, and a guard that reads it refuses. An operation can also call the outside world through a primitive, such as an HTTP request: `via boundary-http::http` in [A page, and the library in two containers](a-page-and-two-containers.html) is one. Under `test`, such a call that the scenario gives no answer for answers unknown.
 
-Values also say where they come from. `#[source(tuned)]` on the shelf's `copies` marks a number someone chose. `entaxis-systems provenance` counts the values of the world by their source: tuned, measured, cited, derived, unknown and more.
+Values also say where they come from. `#[source(tuned)]` on the shelf's `copies` marks a number someone chose, and `#[source(measured)]` one that was measured. `#[source(<name>)]` cites a document: the name is a `source` the package declares, with a reference and a citation, as the pillar `computer-science` declares `source comparison-wiki { ref: ...; cite: ...; }`. `entaxis-systems provenance` counts the values of the world by their source: authored, imported, derived, measured, cited, recalled, tuned and unknown.
 
-A function is checked by its examples. A system is checked by its scenarios, and past them by the two audits of [Scenarios and tests](scenarios-and-tests.html), `derive-suite` and `mutants`, and the model checker of [The state space](the-state-space.html).
+A function is checked by its examples. A system is checked by its scenarios, and past them by the two audits of [Scenarios and tests](scenarios-and-tests.html). `derive-suite` writes the runs a declaration asks for; `mutants` finds the rules no scenario would miss. The model checker of [The state space](the-state-space.html) searches every state a system can reach, within its bounds.

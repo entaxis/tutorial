@@ -1,0 +1,7 @@
+# Screener: typography (haiku), R-03
+
+- [S3] At 390 a comma opens a line after the `state` chip: the chip closes the line and ", with the params fixed." starts the next, so a mark stands alone at a line start; same root as UXF-020's gap before punctuation after code (h15) — the-state-space, 390x844 light — the-state-space--390x844--light.png — fix: bind a mark that follows a code chip to the chip, so no break falls between them.
+- [S3] At 1440 a command chip of about 100 characters in the "A world." bullet breaks over three lines, because list items take the 32em prose measure, so one command reads as three boxes (h15) — developer-tools, 1440x900 light — developer-tools--1440x900--light.png — fix: give list items the 44rem measure, or move a command longer than one line into a code block.
+- [S3] At 1440 the prose column ends near 914 px and the code block near 1084 px, so the text column has two right edges: paragraphs and lists take 32em, code keeps 44rem (h15) — a-first-system, 1440x900 light — a-first-system--1440x900--light.png — fix: give code blocks and prose one right edge at 1440.
+
+Holds: heading hierarchy reads clearly (h1 about 50 px serif, h2 about 30 px with a rule, 14 px uppercase kickers and part labels); prose lines at 1280 and 1440 run about 65 to 70 characters; chips break only at spaces (task release / VERSION=…, what-changed, 1280x800 light); body and chips at 390 read with no sideways scroll; the sidebar's wrapped items hang under their titles (a-first-system, 1280x800 light).

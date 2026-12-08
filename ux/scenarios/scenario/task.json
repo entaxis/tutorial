@@ -6,8 +6,7 @@
     { "role": "link", "name": "A scenario, step by step" },
     { "role": "link", "name": "Scenarios and tests" },
     { "role": "link", "name": "Check" },
-    { "role": "button", "name": "Chapters" },
-    { "role": "link", "name": "Chapters" }
+    { "role": "button", "name": "Menu" }
   ],
   "limit": { "pointer": 3, "keyboard": 40 }
 }
