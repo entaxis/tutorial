@@ -58,14 +58,14 @@ system Production {
 
     state {
         stage: Stage = "planned";
-        book: Any = {};
-        home: Any = {};
-        chapters: List<Any> = [];
-        nav: Any = {};
-        pages: List<Any> = [];
-        drafts: Any = {};
-        findings: List<Any> = [];
-        files: Any = {};
+        book: tutorial-outline::Book? = null;
+        home: ReadPage? = null;
+        chapters: List<ReadPage> = [];
+        nav: tutorial-pages::Nav? = null;
+        pages: List<tutorial-pages::Page> = [];
+        drafts: Map<String> = {};
+        findings: List<tutorial-design::Finding> = [];
+        files: Map<String> = {};
     }
 
     invariant len(keys(state.files)) == 0 || state.stage == "published";
@@ -88,7 +88,7 @@ system Production {
 
     // excerpt stages
     /// Take the book: the outline with the text of every file it names.
-    operation gather(book: Any) {
+    operation gather(book: tutorial-outline::Book) {
         require state.stage == "planned" else out-of-order;
         update {
             book: book,

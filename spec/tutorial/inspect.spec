@@ -1,5 +1,32 @@
 part tutorial;
 
+/// A declaration of the style sheet a fix of the UI rounds rests on (layout_guards): its name, what
+/// it keeps true, and the pattern that finds it.
+struct LayoutGuard {
+    guard: String,
+    keeps: String,
+    pattern: String,
+}
+
+/// A rule of a style sheet (css_rules): its selector and its declarations.
+struct CssRule {
+    selector: String,
+    body: String,
+}
+
+/// A state a page is in only after the reader acted (reader_states), and what sets it.
+struct ReaderState {
+    state: String,
+    set_by: String,
+}
+
+/// What the style sheet does with a state graph's canvas (drawing_findings): whether the drawing
+/// shrinks to it, and whether a canvas that scrolls shows where it goes on.
+struct CanvasSheet {
+    shrinks: Bool,
+    cue: Bool,
+}
+
 /// Whether a link leaves the site: it names a scheme (`https:`, `mailto:`) or another host (`//`).
 fn leaves_site(l: String) -> Bool {
     matches_regex(l, "(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//).*")
@@ -7,7 +34,7 @@ fn leaves_site(l: String) -> Bool {
 
 /// Whether a link of page `p` reaches a file of the drafts and, with a fragment, an element of that
 /// id there. A link that leaves the site is not followed (rule external-link).
-fn link_reaches(l: String, p: String, drafts: Any) -> Bool {
+fn link_reaches(l: String, p: String, drafts: Map<String>) -> Bool {
     let file = if startswith(l, "#") { p } else { split(l, "#")[0] };
     let frag = if contains(l, "#") { slice(l, index_of(l, "#") + 1, len(l)) } else { "" };
     leaves_site(l)
@@ -15,13 +42,13 @@ fn link_reaches(l: String, p: String, drafts: Any) -> Bool {
 }
 
 /// Whether a script element is a file of the drafts: it names a `src` the drafts hold.
-fn script_is_site_file(attrs: String, drafts: Any) -> Bool {
+fn script_is_site_file(attrs: String, drafts: Map<String>) -> Bool {
     regex_captures(attrs, ".*src=\"([^\"]*)\".*") != null
         && has(drafts, regex_captures(attrs, ".*src=\"([^\"]*)\".*")[1])
 }
 
 /// What the links of a drawn page break: a link that reaches nothing, a link to another host.
-fn link_findings(p: String, drafts: Any) -> List<Any> {
+fn link_findings(p: String, drafts: Map<String>) -> List<tutorial-design::Finding> {
     map(
         filter(
             map(regex_find_all(drafts[p], "href=\"([^\"]*)\""), |m| m[1]),
@@ -41,7 +68,7 @@ fn link_findings(p: String, drafts: Any) -> List<Any> {
 /// What a drawn page breaks: what its links break, a load from another host, script text (a script
 /// element not closed right after its tag) or a script that is no file of the site, a count of
 /// titles other than one.
-fn page_findings(p: String, drafts: Any) -> List<Any> {
+fn page_findings(p: String, drafts: Map<String>) -> List<tutorial-design::Finding> {
     let html = drafts[p];
     let titles = len(regex_find_all(html, "<h1[ >]"));
     link_findings(p, drafts) + map(
@@ -111,7 +138,7 @@ examples page_findings {
 /// What a page's tables lack to stand on a phone (rule table-labels, UXF-018): a cell of a table
 /// without a `data-label` that names its column, which the style sheet shows above the cell when
 /// the row stands as its cells (layout guard table-stack).
-fn table_label_findings(p: String, html: String) -> List<Any> {
+fn table_label_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     map(
         filter(
             regex_find_all(html, "<td(\\s[^>]*)?>"),
@@ -141,8 +168,8 @@ examples table_label_findings {
 /// What inspecting the drafts finds: what each page breaks, a style sheet that loads from another
 /// host, every pair of the theme below its least contrast: `text` for text, `mark` for any other
 /// mark, and every font size of the style sheet that can set text under `size` CSS pixels.
-fn inspect_findings(drafts: Any, theme: Any, text: Number, mark: Number,
-    size: Number) -> List<Any> {
+fn inspect_findings(drafts: Map<String>, theme: tutorial-design::Theme, text: Number, mark: Number,
+    size: Number) -> List<tutorial-design::Finding> {
     flatten(map(filter(keys(drafts), |p| endswith(p, ".html")), |p| page_findings(p, drafts)))
         + flatten(
             map(filter(keys(drafts), |p| endswith(p, ".html")), |p| bar_findings(p, drafts[p])),
@@ -244,7 +271,7 @@ fn bar_has_menu(bar: String, html: String) -> Bool {
 
 /// What the bar on top of a drawn page lacks (UXF-008): a labelled search field, at every width,
 /// and the menu button that opens the parts and the chapters on a narrow screen.
-fn bar_findings(p: String, html: String) -> List<Any> {
+fn bar_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     let top = split(html, "<header class=\"top\">");
     let bar = if len(top) > 1 { split(top[1], "</header>")[0] } else { "" };
     (if bar_has_search(bar) {
@@ -303,7 +330,7 @@ examples bar_findings {
 /// The declarations of the style sheet that fixes of the UI rounds rest on (ux/findings), each with
 /// what it keeps true: a later edit that drops one brings the defect back, so the production
 /// refuses it.
-fn layout_guards() -> List<Any> {
+fn layout_guards() -> List<LayoutGuard> {
     [
         {
             guard: "page-scroll",
@@ -423,7 +450,7 @@ fn layout_guards() -> List<Any> {
 }
 
 /// What a style sheet lacks of the layout guards.
-fn layout_findings(css: String) -> List<Any> {
+fn layout_findings(css: String) -> List<tutorial-design::Finding> {
     map(
         filter(layout_guards(), |g| regex_find(css, g.pattern) == null),
         |g| finding("layout", "style.css", g.guard + ": " + g.keeps),
@@ -692,7 +719,7 @@ fn copy_control_ok(head: String) -> Bool {
 
 /// What the code blocks of a drawn page break (rule copy-control): a block without its Copy button
 /// (copy_control_ok), and a page with a Copy button that does not load copy.js.
-fn copy_findings(p: String, html: String) -> List<Any> {
+fn copy_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     let figures = split(html, "<figure class=\"code\"");
     map(
         filter(
@@ -745,7 +772,7 @@ examples copy_findings {
 /// primary link to the first chapter (rule one-action, UXF-012). The start page offers that one
 /// step and puts every other text after the chapters; a page without the list, a second primary
 /// link or none breaks it too.
-fn action_findings(p: String, html: String) -> List<Any> {
+fn action_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     let start = max(0, index_of(html, "<main id=\"content\" class=\"home\">"));
     let end = index_of(html, "id=\"chapters\"");
     let head = if end < start { slice(html, start, len(html)) } else { slice(html, start, end) };
@@ -806,7 +833,7 @@ fn whole_summary(t: String) -> Bool {
 
 /// What the cards of the start page break (rule card-summary, UXF-011): a summary that is no whole
 /// sentence or longer than a card shows, and a style sheet that cuts a summary off.
-fn summary_findings(p: String, html: String, css: String) -> List<Any> {
+fn summary_findings(p: String, html: String, css: String) -> List<tutorial-design::Finding> {
     map(
         filter(
             map(regex_find_all(html, "<span class=\"card-lead\">([^<]*)</span>"), |m| m[1]),
@@ -848,7 +875,7 @@ examples summary_findings {
 
 /// What the start page breaks: rule one-action (action_findings) and rule card-summary
 /// (summary_findings). Any other page breaks neither.
-fn home_findings(p: String, html: String, css: String) -> List<Any> {
+fn home_findings(p: String, html: String, css: String) -> List<tutorial-design::Finding> {
     if contains(html, "<main id=\"content\" class=\"home\">") {
         action_findings(p, html) + summary_findings(p, html, css)
     } else {
@@ -861,7 +888,7 @@ fn home_findings(p: String, html: String, css: String) -> List<Any> {
 /// the chapter named in the bar on top (rule current-chapter, UXF-030), a name for every side
 /// landmark (rule named-aside, UXF-031), and the declarations of the style sheet that show the
 /// first two on a narrow screen.
-fn nav_findings(drafts: Any) -> List<Any> {
+fn nav_findings(drafts: Map<String>) -> List<tutorial-design::Finding> {
     flatten(
         map(filter(keys(drafts), |p| endswith(p, ".html")), |p| page_nav_findings(p, drafts[p])),
     )
@@ -870,7 +897,7 @@ fn nav_findings(drafts: Any) -> List<Any> {
 
 /// What the navigation of one drawn page lacks: on a chapter page its sections in a disclosure and
 /// its name in the bar on top; on any page a name for each side landmark.
-fn page_nav_findings(p: String, html: String) -> List<Any> {
+fn page_nav_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     (if contains(html, "<main id=\"content\" class=\"main\">") {
         section_findings(p, html) + here_findings(p, html)
     } else {
@@ -882,7 +909,7 @@ fn page_nav_findings(p: String, html: String) -> List<Any> {
 /// What a chapter page lacks of its sections in a disclosure (rule section-list, UXF-029): a
 /// `details` of class page-toc before its first section, with a summary that names it and a link to
 /// every section (a heading h2 or h3 with an anchor). A chapter without sections needs none.
-fn section_findings(p: String, html: String) -> List<Any> {
+fn section_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     let ids = map(regex_find_all(html, "<h[23] id=\"([^\"]+)\""), |m| m[1]);
     let at = index_of(html, "<details class=\"page-toc\"");
     let box = if at < 0 { "" } else { split(slice(html, at, len(html)), "</details>")[0] };
@@ -940,7 +967,7 @@ examples section_findings {
 /// under the current chapter's item, a list of class contents-sections with a link to every section
 /// of level two, so the sections are one click away wherever the reader is (the side column, and
 /// the menu on a narrow screen). A page without the side column needs none.
-fn listed_findings(p: String, html: String) -> List<Any> {
+fn listed_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     let sides = split(html, "<aside class=\"side\"");
     let side = if len(sides) > 1 { split(sides[1], "</aside>")[0] } else { "" };
     let here = split(side, "aria-current=\"page\"");
@@ -992,7 +1019,7 @@ examples listed_findings {
 /// What the bar on top of a chapter page lacks (rule current-chapter, UXF-030): a line of class
 /// top-here that names the chapter, with a word that says what it names, the chapter's number (of
 /// the current item of the list of chapters) and its title (the page's h1).
-fn here_findings(p: String, html: String) -> List<Any> {
+fn here_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     let top = split(html, "<header class=\"top\">");
     let bar = if len(top) > 1 { split(top[1], "</header>")[0] } else { "" };
     let lines = split(bar, "<p class=\"top-here\">");
@@ -1046,7 +1073,7 @@ examples here_findings {
 
 /// The side landmarks of a page without a name (rule named-aside, UXF-031): an `aside` outside the
 /// page's main (inside it an aside is no landmark) with no `aria-label` that says something.
-fn aside_findings(p: String, html: String) -> List<Any> {
+fn aside_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     let outside = split(html, "<main")[0]
         + (if contains(html, "</main>") { split(html, "</main>")[1] } else { "" });
     map(
@@ -1073,7 +1100,7 @@ examples aside_findings {
 /// What the style sheet lacks to show a chapter's place on a narrow screen: the disclosure of its
 /// sections below 76rem, where the column of its headings goes (rule section-list), and the line
 /// naming it below 64rem, where the list of chapters goes into the menu (rule current-chapter).
-fn narrow_findings(css: String) -> List<Any> {
+fn narrow_findings(css: String) -> List<tutorial-design::Finding> {
     (if regex_find(css, "@media \\(max-width: 76rem\\) \\{\\s*\\.page-toc \\{ display: block")
         == null {
         [finding("section-list", "style.css", "no disclosure of the sections below 76rem")]
@@ -1113,7 +1140,7 @@ examples narrow_findings {
 }
 
 /// The rules of a style sheet, comments dropped: each its selector and its declarations.
-fn css_rules(css: String) -> List<Any> {
+fn css_rules(css: String) -> List<CssRule> {
     map(
         regex_find_all(
             regex_replace(css, "/\\*[^*]*\\*+(?:[^/*][^*]*\\*+)*/", ""),
@@ -1142,7 +1169,7 @@ fn css_values(css: String, selectors: List<String>, property: String) -> List<St
 
 /// The states a page's script or control is in only after the reader acted, each with what sets it.
 /// An animation without end runs only under one of them (rule endless-motion).
-fn reader_states() -> List<Any> {
+fn reader_states() -> List<ReaderState> {
     [
         {state: ":checked", set_by: "the reader turns a control on (a state graph's Play)"},
         {state: "[data-busy=\"true\"]", set_by: "runner.js, while a run the reader started goes"},
@@ -1157,7 +1184,7 @@ fn reader_states() -> List<Any> {
 /// animation without end (`infinite`) under a selector that names none of the reader's states
 /// (reader_states), so it starts by itself and nothing on the page stops it. Each finding names the
 /// selector.
-fn motion_findings(css: String) -> List<Any> {
+fn motion_findings(css: String) -> List<tutorial-design::Finding> {
     map(
         filter(
             css_rules(css),
@@ -1220,7 +1247,7 @@ fn shown_on_focus(css: String, c: String) -> Bool {
 /// What the style sheet hides of the keyboard's focus (rule focus-visible, UXF-045): a class the
 /// pages `html` put on a link or a button that a rule draws at opacity 0, with no rule that draws
 /// it again under focus. Its focus ring would be drawn at opacity 0: WCAG 2.4.7.
-fn focus_findings(css: String, html: String) -> List<Any> {
+fn focus_findings(css: String, html: String) -> List<tutorial-design::Finding> {
     map(
         filter(
             faded_classes(css),
@@ -1266,7 +1293,7 @@ examples focus_findings {
 /// UXF-055): for each of a button and a field (`input`) the pages hold, no rule of the style sheet
 /// for `button:focus-visible` or `input:focus-visible` that draws a solid outline. The browser's
 /// own ring is 1 px at no offset and can vanish into a button's fill.
-fn ring_findings(css: String, html: String) -> List<Any> {
+fn ring_findings(css: String, html: String) -> List<tutorial-design::Finding> {
     map(
         filter(
             ["button", "input"],
@@ -1331,7 +1358,8 @@ fn edge_opacity(css: String) -> Number {
 /// What a state graph's edges break of the contrast of a mark (rule low-contrast, UXF-046): each
 /// colour of a move (act_1 to act_4), laid over the graph's ground (surface) at the opacity the
 /// style sheet draws edges at, against that ground, below `mark`, in both schemes.
-fn edge_findings(css: String, theme: Any, mark: Number) -> List<Any> {
+fn edge_findings(css: String, theme: tutorial-design::Theme,
+    mark: Number) -> List<tutorial-design::Finding> {
     let a = edge_opacity(css);
     flatten(
         map(
@@ -1419,8 +1447,8 @@ fn narrow_canvas() -> Number {
 /// are `label` units; `sheet` says whether the style sheet lets it shrink to its canvas (`shrinks`)
 /// and whether a canvas that scrolls shows where it goes on (`cue`); its canvas's attributes are
 /// `attrs`.
-fn drawing_findings(p: String, attrs: String, w: Number, label: Number, sheet: Any,
-    least: Number) -> List<Any> {
+fn drawing_findings(p: String, attrs: String, w: Number, label: Number, sheet: CanvasSheet,
+    least: Number) -> List<tutorial-design::Finding> {
     let wide = w > narrow_canvas();
     let shown = if sheet.shrinks && wide { label * narrow_canvas() / w } else { label };
     let scrolls = !sheet.shrinks && wide;
@@ -1472,7 +1500,8 @@ fn drawing_findings(p: String, attrs: String, w: Number, label: Number, sheet: A
 /// 16 when none is in `px`) shrink with it. A drawing that does not shrink scrolls: its canvas
 /// takes the keyboard's focus and shows shadows where it goes on (`background-attachment: local` on
 /// `.sg-canvas`, as a code block does).
-fn graph_label_findings(p: String, html: String, css: String, least: Number) -> List<Any> {
+fn graph_label_findings(p: String, html: String, css: String,
+    least: Number) -> List<tutorial-design::Finding> {
     let sizes = map(
         filter(
             map(

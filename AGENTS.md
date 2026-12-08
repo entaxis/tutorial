@@ -177,6 +177,14 @@ markdown documents. content + structure must be seperated".
   (`docker`): `build`, `run`, `port`, `restart`, `logs`, `remove`, `remove-volume`, `follow` (a
   `spawn` of `docker logs --follow --since` that returns at a line), `unfollow`, `compose`,
   `compose-port`, `compose-follow`, `label-services`; `label` is the label every container gets.
+- No bare `Any` (the owner, 2026-12-08: "once I was asking for not using Any type"): every
+  function, state field and input takes and gives declared types, each a `struct` in the package
+  that uses it (`#[open(true)]` for a document another tool writes: the graph record, `diff
+  --json`, the browser unit). `Any` stays only where the type is the caller's or the record's
+  (a param or field value of the system shown, a JSON Schema, the model's answer, the search
+  index's rows of mixed kinds, `exec_all`'s answer: ES408 on any other) and the `///` summary
+  says so; 23 such on 2026-12-08, and `library/ShelfService.shelf`, whose `-> Any` the 0.3.0
+  printer writes.
 - No script files (`.sh`, `.py`, ...; the repository's organization refuses them): a step of a
   workflow is an operation of a specification run by `entaxis-systems run --system <S> --scenario
   <s> -p name=value --execute`. The Taskfile keeps one-line shell only (`rm`, `mkdir`, `cp`,
@@ -311,6 +319,9 @@ New rule, so `task check` passes:
 
 ## Language facts met here (0.3.0)
 
+- `fmt` prints every query's result type as `Any`: `query shelf() -> ShelfStock`, `->
+  library::ShelfStock` and `-> Int` all came out `-> Any`, though `check` takes the type. A query
+  in a `CANONICAL` file keeps `-> Any`.
 - `spec_source(p)` reads a file only when the scenario's own expressions call it (directly or
   through declared functions); inside an operation it fails. So the book carries the texts.
 - A package over several files: the root file `<p>.spec` beside a directory `<p>/` of parts, each

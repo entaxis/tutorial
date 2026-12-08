@@ -1,9 +1,61 @@
 part tutorial-outline;
 
+/// The words the pages put around the text (tutorial_labels). An alert's label is read by its tone
+/// (`note`, `tip`, `important`, `warning`, `caution`).
+struct Labels {
+    skip: String,
+    parts: String,
+    contents: String,
+    chapters: String,
+    on_this_page: String,
+    pager: String,
+    previous: String,
+    next: String,
+    start: String,
+    part: String,
+    minutes: String,
+    words: String,
+    written_in: String,
+    produced_by: String,
+    note: String,
+    tip: String,
+    important: String,
+    warning: String,
+    caution: String,
+    runner: tutorial-runner::RunnerLabels,
+    graph: tutorial-charts::GraphLabels,
+    releases: tutorial-releases::ReleaseLabels,
+    copy: CopyLabels,
+    search: String,
+    menu: String,
+    here: String,
+    find: FindLabels,
+}
+
+/// The words of a code block's Copy button: the button, what it says once it copied or could not,
+/// and what it copies, by the block's language (`code` for any other).
+struct CopyLabels {
+    button: String,
+    done: String,
+    failed: String,
+    what: Map<String>,
+}
+
+/// The words of the search's answers (nav.js): the field's hint, none found, one or many, the first
+/// shown, and some words found where no section holds every one.
+struct FindLabels {
+    hint: String,
+    none: String,
+    one: String,
+    many: String,
+    first: String,
+    some: String,
+}
+
 /// The words the pages put around the text: the bar, the lists of chapters, the pager, the head and
 /// foot of a chapter, the labels of alerts, and the words of a runner, a state graph and the list
 /// of releases. A component holds no word of its own.
-fn tutorial_labels() -> Any {
+fn tutorial_labels() -> Labels {
     {
         skip: "Skip to the text",
         parts: "Parts",

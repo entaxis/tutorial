@@ -6,10 +6,57 @@
 /// call is made; the scenarios whose steps carry recorded answers replay each tool offline.
 package tutorial-tools;
 layer world;
-use design-science, boundary, boundary-http, http, tutorial-charts, entaxis-cli, docker;
+use design-science, boundary, boundary-http, http, tutorial-charts, tutorial-releases, entaxis-cli,
+    docker;
 
 /// Keeping the records the tutorial shows current with the things they record.
 domain tutorial-upkeep within design-science::design-process;
+
+/// A package file of one side of a release record: the side (`a` the release before, `b` the
+/// release), its path under the repository, and where it lies in the side's tree.
+struct SpecFile {
+    side: String,
+    file: String,
+    path: String,
+}
+
+/// A package file read: its side, path and place in the tree, the package it declares (empty for a
+/// part), the package it adds a part to (empty for a root file), and its text on the side before
+/// (empty on the release's side, which the world loads by name).
+struct IndexEntry {
+    side: String,
+    file: String,
+    path: String,
+    package: String,
+    part: String,
+    text: String,
+}
+
+/// A page of one side of a release record: its side, its file under `content/`, where it lies in
+/// the side's tree, and the digest of its text.
+struct PageFile {
+    side: String,
+    file: String,
+    path: String,
+    digest: String,
+}
+
+/// A package a record compares (rr_pairs): its name, the file of its root, the operand of the side
+/// before (its root file, or a stub) and of the release (its name, or a stub), and whether a stub
+/// stands in for a side.
+struct PackagePair {
+    name: String,
+    file: String,
+    a: String,
+    b: String,
+    stub: Bool,
+}
+
+/// A file written before the differences run (rr_joins): its path and its text.
+struct JoinedFile {
+    path: String,
+    content: String,
+}
 
 /// The tree a side of a release record is read from: `b` the release, `a` the release before it.
 /// Empty: the working tree.
@@ -76,7 +123,7 @@ examples rr_joined {
 }
 
 /// The root file of a package on one side, null when that side has none.
-fn rr_root(index: List<Any>, side: String, name: String) -> Any {
+fn rr_root(index: List<IndexEntry>, side: String, name: String) -> IndexEntry? {
     find(index, |e| e.side == side && e.package == name)
 }
 
@@ -84,7 +131,7 @@ fn rr_root(index: List<Any>, side: String, name: String) -> Any {
 /// else the one before), the release's side as the package of the world by its name, the side
 /// before as its root file (its parts joined to it, rr_joins), and a stub of the name in `none`
 /// where a side has none.
-fn rr_pairs(index: List<Any>, none: String) -> List<Any> {
+fn rr_pairs(index: List<IndexEntry>, none: String) -> List<PackagePair> {
     map(
         sorted(set(filter(pluck(index, "package"), |n| n != ""))),
         |n| {
@@ -118,7 +165,7 @@ examples rr_pairs {
 
 /// The files written before the differences run: the root file of each package of the release
 /// before that has parts, as the whole package (rr_joined), in its place.
-fn rr_joins(index: List<Any>) -> List<Any> {
+fn rr_joins(index: List<IndexEntry>) -> List<JoinedFile> {
     map(
         filter(
             index,
@@ -151,13 +198,13 @@ examples rr_title {
 
 /// The pages whose title a record takes: every page of the release, and each page of the release
 /// before that the release no longer has.
-fn rr_reads(pages: List<Any>) -> List<Any> {
+fn rr_reads(pages: List<PageFile>) -> List<PageFile> {
     filter(pages, |p| p.side == "b" || !any(pages, |q| q.side == "b" && q.file == p.file))
 }
 
 /// What became of a page: added (nothing before it), removed (nothing after it), changed (its text
 /// differs) or the same.
-fn rr_page_status(a: Any, b: Any) -> String {
+fn rr_page_status(a: PageFile?, b: PageFile?) -> String {
     if a == null {
         "added"
     } else if b == null {
@@ -170,7 +217,7 @@ fn rr_page_status(a: Any, b: Any) -> String {
 }
 
 /// Every page of either side by file name, with its title and what became of it.
-fn rr_pages(pages: List<Any>, titles: Map<String>) -> List<Any> {
+fn rr_pages(pages: List<PageFile>, titles: Map<String>) -> List<tutorial-releases::PageRecord> {
     map(
         sorted(set(pluck(pages, "file"))),
         |f| {
@@ -251,7 +298,7 @@ fn rr_json_or_null(text: String) -> String {
 /// A behaviour note of a difference as the record keeps it: whole for a scenario's verdict, without
 /// `before` and `after` otherwise. Those are the values a scenario ends with, up to a production's
 /// whole state; the chapter counts them and lists only the verdicts (releases.spec).
-fn rr_note(i: Any) -> Any {
+fn rr_note(i: tutorial-releases::DiffItem) -> tutorial-releases::DiffItem {
     if endswith(default(i.what, ""), ": verdict") {
         i
     } else {
@@ -306,8 +353,9 @@ examples rr_trimmed {
 /// its day, the tool that compared, every page with its title and what became of it, and for each
 /// package the file of its root and its difference as `diff --json` printed it, its behaviour notes
 /// trimmed (`rr_trimmed`).
-fn rr_record(version: String, previous: String, date: String, tool: String, pages: List<Any>,
-    pairs: List<Any>, diffs: List<String>) -> String {
+fn rr_record(version: String, previous: String, date: String, tool: String,
+    pages: List<tutorial-releases::PageRecord>, pairs: List<PackagePair>,
+    diffs: List<String>) -> String {
     "{\n\"version\": " + to_json(version) + ",\n\"previous\": " + rr_json_or_null(previous)
         + ",\n\"date\": "
         + rr_json_or_null(date)
@@ -500,18 +548,18 @@ system ReleaseFiles {
         /// The roots of the release's world file.
         roots: List<String> = [];
         /// The package files found, to read.
-        files: List<Any> = [];
+        files: List<SpecFile> = [];
         at: Int = 0;
         /// Each file with the package it declares or adds a part to; the text of the side before.
-        index: List<Any> = [];
+        index: List<IndexEntry> = [];
         /// The pages found on each side, with the digest of their text.
-        pages: List<Any> = [];
+        pages: List<PageFile> = [];
         /// The pages whose title is read.
-        reads: List<Any> = [];
+        reads: List<PageFile> = [];
         read: Int = 0;
         titles: Map<String> = {};
-        pairs: List<Any> = [];
-        joins: List<Any> = [];
+        pairs: List<PackagePair> = [];
+        joins: List<JoinedFile> = [];
         joined: Int = 0;
         stubs: List<String> = [];
         stubbed: Int = 0;

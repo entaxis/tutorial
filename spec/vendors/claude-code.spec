@@ -8,9 +8,21 @@ use computer-science, boundary;
 /// Programs that answer in natural language, driven from the command line.
 domain language-model-cli within computer-science::program;
 
+/// What one turn answered (cc_reply): the answer, of the shape the schema the caller gives asks for
+/// (so any; null when there is none), the session, the cost in US dollars of the session so far,
+/// and the failure, empty when there is none.
+struct Reply {
+    answer: Any,
+    session: String,
+    cost: Number,
+    failure: String,
+}
+
 /// The arguments of one headless turn: print mode, JSON out, no tools, no setting sources (so no
 /// instructions and no hooks of the machine), the system prompt, the schema the answer must fit,
-/// the session to resume (none on the first turn), and the model when one is named.
+/// the session to resume (none on the first turn), and the model when one is named. A JSON schema
+/// is a document of the JSON Schema standard, its members by keyword, each of the type its keyword
+/// gives it, so any.
 fn cc_argv(system: String, schema: Any, session: String, model: String) -> List<String> {
     [
         "claude",
@@ -78,7 +90,7 @@ examples cc_argv {
 /// What one turn answered, read from what `claude -p --output-format json` printed: the answer that
 /// fits the schema, the session, the cost in US dollars of the session so far (a resumed session
 /// reports its running total, not the cost of the turn), and the failure, empty when there is none.
-fn cc_reply(stdout: String) -> Any {
+fn cc_reply(stdout: String) -> Reply {
     let d = if trim(stdout) == "" { {} } else { parse_document(stdout) };
     let answer = if type_of(d) == "map" && has(d, "structured_output") {
         d.structured_output
@@ -124,7 +136,8 @@ system ClaudeCode {
         /// The system prompt of every turn.
         #[source(tuned)]
         system: String = "";
-        /// The JSON schema every answer must fit.
+        /// The JSON schema every answer must fit: a document of the JSON Schema standard, its
+        /// members by keyword, each of the type its keyword gives it, so any.
         #[source(tuned)]
         schema: Any = {type: "object"};
         /// The model; empty: the command's default.
@@ -140,6 +153,8 @@ system ClaudeCode {
         failure: String = "";
     }
 
+    /// The answer of a turn, of the shape the schema asks for (so any), and the cost of the session
+    /// so far.
     event answered { answer: Any, cost: Number }
 
     port turns: offers headless-turns;

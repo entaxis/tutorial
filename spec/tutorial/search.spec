@@ -1,5 +1,27 @@
 part tutorial;
 
+/// A section of a page as the search index is made (search_page): its anchor ("" for the top of the
+/// page), its heading, its text, and the code terms its paragraphs open with.
+struct SectionText {
+    id: String,
+    title: String,
+    text: String,
+    subjects: String,
+}
+
+/// A section of the index as the bar's script reads it (search_sections): its link, whether it is
+/// the top of its page, its heading with the words the outline gives it, its subjects, its text
+/// with its subjects, its page's title, and the terms it defines.
+struct SearchSection {
+    href: String,
+    top: Bool,
+    name: String,
+    subjects: String,
+    text: String,
+    within: String,
+    defines: List<String>,
+}
+
 /// The words the search index leaves out, and a query asked as a question drops (UXF-043): the
 /// common words of English, found in nearly every section.
 fn search_stopwords() -> List<String> {
@@ -44,7 +66,7 @@ examples search_words {
 /// span of one word explains what the span names (`derive-suite` reads the declaration ...). A
 /// longer span (a command line, a line of a spec) names more than its subject, and gives none. The
 /// text of each such span.
-fn search_subjects(b: Any) -> String {
+fn search_subjects(b: tutorial-markdown::Drawn) -> String {
     let opens = if b.kind == "para" { [b.runs] } else if b.kind == "list" { b.items } else { [] };
     join_with(
         map(
@@ -107,8 +129,9 @@ examples search_uses {
 /// A section as the search index holds it: `[anchor, heading, words, subjects, defines, also]`. The
 /// words of its text but its subjects; its subjects, the words of the code spans its paragraphs
 /// open with; the terms of the glossary it is the section to read for; the words a reader searches
-/// it by that its text does not hold. The last three are left out from the end while empty.
-fn search_section(s: Any, defines: List<String>, also: String) -> List<Any> {
+/// it by that its text does not hold. The last three are left out from the end while empty. A list,
+/// as the bar's script reads it, so each element is of the type its place gives it.
+fn search_section(s: SectionText, defines: List<String>, also: String) -> List<Any> {
     let subjects = search_word_list(s.subjects);
     let entry = [
         s.id,
@@ -137,8 +160,10 @@ fn search_section(s: Any, defines: List<String>, also: String) -> List<Any> {
 /// that uses it, but on the start page: it names params, contracts, scenarios and the world in one
 /// line, and the chapter that explains a term is the section to read for it, so the start page
 /// defines none and the search ranks those terms by heading and text alone. `also` gives sections
-/// of the book words their text does not hold.
-fn search_page(p: Any, also: List<Any>, glossary: List<Any>) -> List<Any> {
+/// of the book words their text does not hold. A list `[file, title, sections]`, as the bar's
+/// script reads it, so each element is of the type its place gives it.
+fn search_page(p: tutorial-pages::Page, also: List<tutorial-outline::SearchWords>,
+    glossary: List<tutorial-outline::Term>) -> List<Any> {
     let sections = fold(
         p.blocks,
         [{id: "", title: p.title, text: p.title + " " + p.description, subjects: ""}],
@@ -229,15 +254,17 @@ examples search_page {
 }
 
 /// The search index of the book's pages: each page with its sections, by the words the outline
-/// gives sections (`tutorial_search_words`) and the glossary (`tutorial_glossary`).
-fn search_index(pages: List<Any>, also: List<Any>, glossary: List<Any>) -> List<Any> {
+/// gives sections (`tutorial_search_words`) and the glossary (`tutorial_glossary`); each page a
+/// list whose elements are of the type their place gives them (search_page).
+fn search_index(pages: List<tutorial-pages::Page>, also: List<tutorial-outline::SearchWords>,
+    glossary: List<tutorial-outline::Term>) -> List<List<Any>> {
     map(pages, |p| search_page(p, also, glossary))
 }
 
 /// The search index of the site: every page with its sections, as a script that sets one value; a
 /// page from the file system can load a script, not fetch. The bar's script (nav.js) loads it the
 /// first time a reader turns to the search.
-fn search_index_js(pages: List<Any>) -> String {
+fn search_index_js(pages: List<tutorial-pages::Page>) -> String {
     "self.TUTORIAL_SEARCH = " + to_json(
         search_index(pages, tutorial_search_words(), tutorial_glossary()),
     )
@@ -246,15 +273,17 @@ fn search_index_js(pages: List<Any>) -> String {
         + ";\n"
 }
 
-/// A field of a section of the index, or `none` where the index leaves it out.
+/// A field of a section of the index, or `none` where the index leaves it out. A section is a list
+/// whose elements are of the type their place gives them (search_section), so a field is any.
 fn search_field(s: List<Any>, i: Int, none: Any) -> Any {
     if len(s) > i { s[i] } else { none }
 }
 
 /// The sections of an index as the bar's script reads them: the anchor, whether it is the top of
 /// its page, the heading with the words the outline gives it, the subjects, the text (its words and
-/// its subjects), the page's title, the terms it defines.
-fn search_sections(index: List<Any>) -> List<Any> {
+/// its subjects), the page's title, the terms it defines. Each page of the index is a list whose
+/// elements are of the type their place gives them (search_page).
+fn search_sections(index: List<List<Any>>) -> List<SearchSection> {
     flatten(
         map(
             index,
@@ -278,7 +307,7 @@ fn search_sections(index: List<Any>) -> List<Any> {
 /// it (8), as a code term one of its paragraphs opens with (6), as a word of its text (4), inside a
 /// word of its text (2), in its page's title (1); 0 when one word is in none. The section that
 /// defines the term asked, by the glossary, goes ahead of every other (32).
-fn search_score(s: Any, asked: List<String>) -> Int {
+fn search_score(s: SearchSection, asked: List<String>) -> Int {
     let ns = map(asked, |w| search_word_score(s, w));
     let phrase = join_with(asked, " ");
     if len(asked) == 0 || any(ns, |n| n == 0) {
@@ -292,7 +321,7 @@ fn search_score(s: Any, asked: List<String>) -> Int {
 /// A word's part of a section's score (search_score): in its heading or the words the outline gives
 /// it 8, an opening code term 6, a word of its text 4, inside a word of its text 2, in its page's
 /// title 1, else 0.
-fn search_word_score(s: Any, w: String) -> Int {
+fn search_word_score(s: SearchSection, w: String) -> Int {
     if contains(s.name, w) {
         8
     } else if contains(s.subjects, " " + w + " ") {
@@ -311,7 +340,7 @@ fn search_word_score(s: Any, w: String) -> Int {
 /// A section's score when no section holds every word asked (UXF-059): 100 for each word it holds,
 /// then the words' parts of the score; 0 when it holds none. A question with one word the tutorial
 /// never uses ("how does the model checker work") still finds the sections that hold the others.
-fn search_part_score(s: Any, asked: List<String>) -> Int {
+fn search_part_score(s: SearchSection, asked: List<String>) -> Int {
     let ns = map(asked, |w| search_word_score(s, w));
     100 * len(filter(ns, |n| n > 0)) + sum(ns)
 }
@@ -321,8 +350,9 @@ fn search_part_score(s: Any, asked: List<String>) -> Int {
 /// two characters or more, the common words left out unless the query holds nothing else (a
 /// question: "what is a scenario" asks "scenario", UXF-043). When no section holds every word, the
 /// sections that hold the most of them, by search_part_score (UXF-059). The bar's script (nav.js)
-/// answers the same way, with the common words the index script carries.
-fn search_find(index: List<Any>, q: String) -> List<String> {
+/// answers the same way, with the common words the index script carries. The index as search_index
+/// gives it, each page a list whose elements are of the type their place gives them.
+fn search_find(index: List<List<Any>>, q: String) -> List<String> {
     let all = filter(map(regex_find_all(lower(q), "[a-z0-9_./'’-]+"), |m| m[0]), |w| len(w) > 1);
     let meant = filter(all, |w| !contains(search_stopwords(), w));
     let asked = if len(meant) > 0 { meant } else { all };
@@ -344,7 +374,7 @@ fn search_find(index: List<Any>, q: String) -> List<String> {
 
 /// The first hit of each search of the pages, "" where nothing is found, with the words of the
 /// outline and the glossary of the site: what Enter in the bar's search opens.
-fn search_firsts(pages: List<Any>, qs: List<String>) -> List<String> {
+fn search_firsts(pages: List<tutorial-pages::Page>, qs: List<String>) -> List<String> {
     let index = search_index(pages, tutorial_search_words(), tutorial_glossary());
     map(qs, |q| default(first(search_find(index, q)), ""))
 }

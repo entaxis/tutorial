@@ -15,7 +15,7 @@ fn dk_label(label: String) -> List<String> {
 }
 
 /// The label as compose writes labels: a mapping of its key to its value.
-fn dk_labels(label: String) -> Any {
+fn dk_labels(label: String) -> Map<String> {
     if label == "" {
         {}
     } else {

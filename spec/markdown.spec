@@ -12,6 +12,72 @@ source commonmark = "CommonMark Spec 0.31.2, 2024-01-28, https://spec.commonmark
     5.2 list items, § 6.1 code spans, § 6.2 emphasis, § 6.3 links, § 6.4 images. The pipe \
     table is the widely implemented extension, not part of it.";
 
+/// A run of inline text: its kind (`text`, `code`, `strong`, `em`, `link`, `img`) and its text, and
+/// for a link or an image where it points (`href`). A token of a highlighted code block is a run
+/// too, its kind the token's class (highlight).
+struct Run {
+    kind: String,
+    text: String,
+    href: String?,
+}
+
+/// A word of a code span and the gap before it (code_words).
+struct CodeWord {
+    gap: String,
+    word: String,
+}
+
+/// A block of a text as read, by its kind: `heading` (level, text, id, runs), `para` (runs), `code`
+/// (lang, attrs: the `key=value` words of its info string, text), `list` (ordered, items: the runs
+/// of each item), `quote` (tone: the alert's, else empty; paras: the runs of each paragraph),
+/// `table` (head: the runs of each cell of the header row; rows: of each cell of each row) and
+/// `break` (no more). A member another kind has is left out.
+struct Block {
+    kind: String,
+    level: Int?,
+    text: String?,
+    id: String?,
+    runs: List<Run>?,
+    lang: String?,
+    attrs: Map<String>?,
+    ordered: Bool?,
+    items: List<List<Run>>?,
+    tone: String?,
+    paras: List<List<Run>>?,
+    head: List<List<Run>>?,
+    rows: List<List<List<Run>>>?,
+}
+
+/// A block as a page draws it: a block of a text as read (Block), or what a code block of a
+/// language of its own became: a runner (`runner`, tutorial-runner::RunnerBlock), a state graph
+/// (`graph`, tutorial-charts::Drawing) or the list of releases (`releases`,
+/// tutorial-releases::ReleaseList). Its kind says which record it is; the members past `kind` are
+/// that record's, so it is open.
+#[open(true)]
+struct Drawn {
+    kind: String,
+}
+
+/// A block still open while a text is read: its kind as its first line started it (line_kind), its
+/// lines so far, and the info string of a code fence.
+struct OpenBlock {
+    kind: String,
+    lines: List<String>,
+    info: String,
+}
+
+/// A text read up to a line: the blocks closed so far and the one still open, if any.
+struct SoFar {
+    blocks: List<Block>,
+    open: OpenBlock?,
+}
+
+/// A text read whole: its blocks, and whether a code fence was left open at its end.
+struct Markdown {
+    blocks: List<Block>,
+    open_fence: Bool,
+}
+
 /// The anchor of a heading: its text in lower case, every run of characters other than ASCII
 /// letters and digits one dash, no dash at either end.
 fn slug(t: String) -> String {
@@ -24,12 +90,12 @@ examples slug {
 }
 
 /// The text of runs, their marks taken off.
-fn plain_text(rs: List<Any>) -> String {
+fn plain_text(rs: List<Run>) -> String {
     join_with(map(rs, |r| r.text), "")
 }
 
 /// Runs with every two neighbours of the kind `kind` joined into one.
-fn merge_runs(rs: List<Any>, kind: String) -> List<Any> {
+fn merge_runs(rs: List<Run>, kind: String) -> List<Run> {
     fold(
         rs,
         [],
@@ -43,7 +109,7 @@ fn merge_runs(rs: List<Any>, kind: String) -> List<Any> {
 
 /// One token of inline text as its run: strong (`**t**`), emphasis (`*t*`), an image
 /// (`![alt](src)`), a link (`[text](href)`), else text.
-fn token_run(m: String) -> Any {
+fn token_run(m: String) -> Run {
     let img = regex_captures(m, "!\\[([^\\]]*)\\]\\(([^)\\s]+)\\)");
     let link = regex_captures(m, "\\[([^\\]]+)\\]\\(([^)\\s]+)\\)");
     if len(m) > 4 && startswith(m, "**") && endswith(m, "**") {
@@ -60,7 +126,7 @@ fn token_run(m: String) -> Any {
 }
 
 /// The runs of text that holds no code span.
-fn text_runs(s: String) -> List<Any> {
+fn text_runs(s: String) -> List<Run> {
     map(
         regex_find_all(
             s,
@@ -73,7 +139,7 @@ fn text_runs(s: String) -> List<Any> {
 
 /// The runs of the piece `i` of a text cut at its backticks: an odd piece with a backtick after it
 /// is a code span; the last piece after an unmatched backtick is text, the backtick kept.
-fn piece_runs(parts: List<String>, i: Int) -> List<Any> {
+fn piece_runs(parts: List<String>, i: Int) -> List<Run> {
     if mod(i, 2) == 1 && i < len(parts) - 1 {
         [{kind: "code", text: parts[i]}]
     } else if mod(i, 2) == 1 {
@@ -84,7 +150,7 @@ fn piece_runs(parts: List<String>, i: Int) -> List<Any> {
 }
 
 /// Inline text as runs (commonmark § 6.1 to § 6.4, without nesting).
-fn inline_runs(s: String) -> List<Any> {
+fn inline_runs(s: String) -> List<Run> {
     let parts = split(s, "`");
     merge_runs(flatten(map(range(len(parts)), |i| piece_runs(parts, i))), "text")
 }
@@ -113,7 +179,7 @@ examples inline_runs {
 
 /// The words of a code span, each with the gap before it: none before the first, a space before
 /// every other. A page draws each word whole, so a code span breaks at its spaces only.
-fn code_words(text: String) -> List<Any> {
+fn code_words(text: String) -> List<CodeWord> {
     let w = split(text, " ");
     map(range(len(w)), |i| {gap: if i == 0 { "" } else { " " }, word: w[i]})
 }
@@ -161,7 +227,7 @@ examples line_kind {
 }
 
 /// A heading line as its block: level, text, anchor and runs (commonmark § 4.2).
-fn heading_block(l: String) -> Any {
+fn heading_block(l: String) -> Block {
     let c = regex_captures(l, " {0,3}(#{1,6})(?:[ \\t]+(.*))?");
     let t = trim(regex_replace(default(c[2], ""), "(?:^|[ \\t]+)#+[ \\t]*$", ""));
     {kind: "heading", level: len(c[1]), text: t, id: slug(t), runs: inline_runs(t)}
@@ -197,13 +263,13 @@ fn paragraphs(ls: List<String>) -> List<String> {
 }
 
 /// A paragraph's lines as its block.
-fn para_block(lines: List<String>) -> Any {
+fn para_block(lines: List<String>) -> Block {
     {kind: "para", runs: inline_runs(join_with(paragraphs(lines), " "))}
 }
 
 /// A fenced code block: its language (the info string's first word), the `key=value` words of the
 /// info string as attributes, and its text (commonmark § 4.5).
-fn code_block(info: String, lines: List<String>) -> Any {
+fn code_block(info: String, lines: List<String>) -> Block {
     let words = filter(split(trim(info), " "), |w| w != "");
     {
         kind: "code",
@@ -223,7 +289,7 @@ fn code_block(info: String, lines: List<String>) -> Any {
 
 /// The lines of a list as its block: a line with a marker starts an item, any other line goes on
 /// with the item before it (commonmark § 5.2, one level).
-fn list_block(kind: String, lines: List<String>) -> Any {
+fn list_block(kind: String, lines: List<String>) -> Block {
     let items = fold(
         lines,
         [],
@@ -238,7 +304,7 @@ fn list_block(kind: String, lines: List<String>) -> Any {
 
 /// The lines of a quote as its block: the `>` taken off, an alert's label read from the first line,
 /// the rest as paragraphs (commonmark § 5.1).
-fn quote_block(lines: List<String>) -> Any {
+fn quote_block(lines: List<String>) -> Block {
     let ls = map(lines, |l| regex_replace(l, "^ {0,3}> ?", ""));
     let alert = regex_captures(trim(ls[0]), "\\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\\]");
     {
@@ -289,7 +355,7 @@ examples table_cells {
 
 /// The lines of a pipe table as its block: the header row, a delimiter row, the body rows. Without
 /// the delimiter row the lines are a paragraph.
-fn table_block(lines: List<String>) -> Any {
+fn table_block(lines: List<String>) -> Block {
     let rows = map(lines, |l| table_cells(l));
     if len(rows) >= 2 && all(rows[1], |c| matches_regex(c, ":?-{3,}:?")) {
         {
@@ -313,7 +379,7 @@ examples table_block {
 }
 
 /// An open block, once it ends, as its block.
-fn close_block(o: Any) -> Any {
+fn close_block(o: OpenBlock) -> Block {
     if o.kind == "code" {
         code_block(o.info, o.lines)
     } else if o.kind == "ul" || o.kind == "ol" {
@@ -328,13 +394,13 @@ fn close_block(o: Any) -> Any {
 }
 
 /// The blocks read so far, the open one closed.
-fn blocks_so_far(a: Any) -> List<Any> {
+fn blocks_so_far(a: SoFar) -> List<Block> {
     if a.open == null { a.blocks } else { a.blocks + [close_block(a.open)] }
 }
 
 /// A line outside a code fence: it opens, extends or ends a block. Paragraph text goes on with an
 /// open paragraph, quote or list (a lazy continuation).
-fn line_outside_fence(a: Any, l: String) -> Any {
+fn line_outside_fence(a: SoFar, l: String) -> SoFar {
     let k = line_kind(l);
     if k == "fence" {
         {
@@ -358,7 +424,7 @@ fn line_outside_fence(a: Any, l: String) -> Any {
 
 /// One line read into the blocks so far: inside a code fence every line is taken as it stands until
 /// a line of backticks alone closes it.
-fn read_line(a: Any, l: String) -> Any {
+fn read_line(a: SoFar, l: String) -> SoFar {
     if a.open != null && a.open.kind == "code" {
         if matches_regex(l, " {0,3}```+[ \\t]*") {
             {blocks: a.blocks + [close_block(a.open)], open: null}
@@ -372,7 +438,7 @@ fn read_line(a: Any, l: String) -> Any {
 
 /// A markdown text read line by line: its blocks, and whether a code fence was left open at its end
 /// (that block runs to the end, commonmark § 4.5).
-fn read_markdown(text: String) -> Any {
+fn read_markdown(text: String) -> Markdown {
     let a = fold(
         split(replace(replace(text, "\r\n", "\n"), "\t", "    "), "\n"),
         {blocks: [], open: null},
@@ -408,8 +474,9 @@ examples read_markdown {
     ) => {blocks: [{kind: "code", lang: "", attrs: {}, text: "never closed"}], open_fence: true};
 }
 
-/// The plain text of a block, for counting its words; a code block counts none.
-fn block_text(b: Any) -> String {
+/// The plain text of a block of any kind, for counting its words; a code block, a runner, a graph
+/// and the list of releases count none.
+fn block_text(b: Drawn) -> String {
     if b.kind == "heading" || b.kind == "para" {
         plain_text(b.runs)
     } else if b.kind == "list" {
@@ -467,7 +534,7 @@ fn spec_token_class(m: String) -> String {
 
 /// A `spec` code block as runs of classed tokens: doc lines, comments, strings, attributes,
 /// keywords, type names, numbers, the rest plain.
-fn highlight_spec(text: String) -> List<Any> {
+fn highlight_spec(text: String) -> List<Run> {
     merge_runs(
         map(
             regex_find_all(
@@ -501,7 +568,7 @@ examples highlight_spec {
 
 /// A shell code block as runs: comments, quoted strings, flags, the first word of a line as its
 /// command, the rest plain.
-fn highlight_sh(text: String) -> List<Any> {
+fn highlight_sh(text: String) -> List<Run> {
     merge_runs(
         fold(
             regex_find_all(text, "#[^\\n]*|\"[^\"\\n]*\"|'[^'\\n]*'|\\s+|[^\\s\"'#]+|."),
@@ -543,7 +610,7 @@ examples highlight_sh {
 
 /// A code block's text as runs for its language: `spec` and `sh` are highlighted, any other is one
 /// plain run.
-fn highlight(lang: String, text: String) -> List<Any> {
+fn highlight(lang: String, text: String) -> List<Run> {
     if lang == "spec" {
         highlight_spec(text)
     } else if lang == "sh" {

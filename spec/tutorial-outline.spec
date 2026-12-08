@@ -5,11 +5,54 @@
 /// examples are cut from, the state graphs, the runner's runtime, the recorded sessions and the
 /// releases.
 package tutorial-outline;
-use tutorial-design;
+use tutorial-design, tutorial-runner, tutorial-charts, tutorial-releases;
+
+/// What the site is called (its name, the word of its mark and the label beside it), its language,
+/// the system that produces it, the page of the chapter that explains how it is made, and the words
+/// its pages put around the text.
+struct Site {
+    name: String,
+    wordmark: String,
+    label: String,
+    lang: String,
+    producer: String,
+    making: String,
+    labels: Labels,
+}
+
+/// A text of the book: its markdown file and the file's text (null when the file is not there).
+struct Source {
+    file: String,
+    text: String?,
+}
+
+/// A part of the book: its title and its chapters in reading order.
+struct BookPart {
+    title: String,
+    chapters: List<Source>,
+}
+
+/// The tutorial as a book (tutorial_book): the site, the start page, the parts, every markdown file
+/// there is, the look, the text of each package examples are cut from, the runtime of the runner,
+/// the state graphs by name, the releases oldest first, the record of every release there is, and
+/// the shown files by path.
+struct Book {
+    site: Site,
+    home: Source,
+    parts: List<BookPart>,
+    files: List<String>,
+    theme: tutorial-design::Theme,
+    specs: Map<String>,
+    runtime: tutorial-runner::Runtime,
+    graphs: Map<tutorial-charts::GraphDoc>,
+    releases: List<tutorial-releases::ReleaseRecord>,
+    release_files: List<String>?,
+    texts: Map<String>,
+}
 
 /// What the site is called, the chapter that explains how it is made, and the words its pages put
 /// around the text (tutorial_labels).
-fn tutorial_site() -> Any {
+fn tutorial_site() -> Site {
     {
         name: "Entaxis tutorial",
         wordmark: "entaxis",
@@ -26,7 +69,7 @@ fn tutorial_site() -> Any {
 /// each chapter and its text, every markdown file there is, the look, the packages its examples are
 /// cut from, the runtime of its runner, its state graphs and its releases. A chapter's page is
 /// named after its file.
-fn tutorial_book() -> Any {
+fn tutorial_book() -> Book {
     {
         site: tutorial_site(),
         home: {file: "index.md", text: index_md()},

@@ -19,7 +19,7 @@ fn ux_header(text: String) -> List<String> {
 
 /// A field of a finding record's header: what follows `<key>:` on its line, trimmed, its quotes
 /// taken off; null when the header has no such line.
-fn ux_field(text: String, key: String) -> Any {
+fn ux_field(text: String, key: String) -> String? {
     let line = find(ux_header(text), |l| startswith(l, key + ":"));
     let value = if line == null { "" } else { trim(slice(line, len(key) + 1, len(line))) };
     if line == null {
@@ -43,7 +43,7 @@ examples ux_field {
 
 /// Whether a regression asset is named: a text that is not empty and not `none` (`none yet` and any
 /// other `none ...` included).
-fn ux_asset_named(asset: Any) -> Bool {
+fn ux_asset_named(asset: String?) -> Bool {
     let a = lower(trim(default(asset, "")));
     a != "" && a != "none" && !startswith(a, "none ")
 }

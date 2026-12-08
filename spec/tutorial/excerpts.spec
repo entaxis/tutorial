@@ -41,7 +41,7 @@ examples close_braces {
 /// The lines of a region: those between `// excerpt <name>` and `// end <name>`, or every line when
 /// the name is empty; the marks of other regions left out, the braces it leaves open closed. Null
 /// when the region is not there.
-fn region(lines: List<String>, name: String) -> Any {
+fn region(lines: List<String>, name: String) -> String? {
     let s = if name == "" {
         -1
     } else {
@@ -71,7 +71,7 @@ examples region {
 // excerpt excerpt
 /// The text an excerpt names, `<package>#<region>` or `<package>`, cut from the package's own files
 /// as the world loaded them. Null when the package or the region is not there.
-fn excerpt(ref: String, specs: Any) -> Any {
+fn excerpt(ref: String, specs: Map<String>) -> String? {
     let src = default(specs[split(ref, "#")[0]], null);
     if src == null {
         null

@@ -66,8 +66,11 @@ examples card_summary {
 }
 
 /// The list of chapters every page shows: the parts with their chapters as cards, the first
-/// chapter, and the chapter the footer names.
-fn navigation(book: Any, chapters: List<Any>, wpm: Int) -> Any {
+/// chapter, and the chapter the footer names, each a link (the start page when there is none).
+fn navigation(book: tutorial-outline::Book, chapters: List<ReadPage>,
+    wpm: Int) -> tutorial-pages::Nav {
+    let home = {id: "index", link: {href: "index.html", title: book.site.name}};
+    let links = map(chapters, |c| {id: c.id, link: {href: c.id + ".html", title: c.title}});
     let cards = map(
         chapters,
         |c| {
@@ -92,11 +95,8 @@ fn navigation(book: Any, chapters: List<Any>, wpm: Int) -> Any {
                 chapters: filter(cards, |c| c.part == i),
             },
         ),
-        first: default(find(cards, |c| true), {href: "index.html", title: book.site.name}),
-        making: default(
-            find(cards, |c| c.id == book.site.making),
-            {href: "index.html", title: book.site.name},
-        ),
+        first: default(find(links, |l| true), home).link,
+        making: default(find(links, |l| l.id == book.site.making), home).link,
     }
 }
 
@@ -104,7 +104,8 @@ fn navigation(book: Any, chapters: List<Any>, wpm: Int) -> Any {
 /// A block as the page draws it, by its kind: a code block of the language `runner`, `graph` or
 /// `releases` becomes a runner, a state graph or the list of releases, each made where its kind
 /// lives (runner.spec, charts.spec, releases.spec); any other block is drawn as read.
-fn expand_block(b: Any, book: Any) -> Any {
+fn expand_block(b: tutorial-markdown::Block,
+    book: tutorial-outline::Book) -> tutorial-markdown::Drawn {
     let labels = book.site.labels;
     if b.kind != "code" {
         b
@@ -123,7 +124,7 @@ fn expand_block(b: Any, book: Any) -> Any {
 /// The start page: the title, the first paragraph as the line under it, the first code block beside
 /// them with the paragraph right after it as its note, the rest of the text below (after the
 /// chapters, UXF-012). How many code blocks it shows, each with its Copy button (UXF-007).
-fn home_page(book: Any, home: Any) -> Any {
+fn home_page(book: tutorial-outline::Book, home: ReadPage) -> tutorial-pages::Page {
     let bs = home.blocks;
     let p = find(range(len(bs)), |i| bs[i].kind == "para");
     let q = find(range(len(bs)), |i| bs[i].kind == "code");
@@ -160,7 +161,8 @@ fn home_page(book: Any, home: Any) -> Any {
 
 /// The page of chapter `i`: its part, its title, how long it is, its blocks and headings, the pages
 /// before and after it (the start page before the first).
-fn chapter_page(book: Any, home: Any, chapters: List<Any>, i: Int, wpm: Int) -> Any {
+fn chapter_page(book: tutorial-outline::Book, home: ReadPage, chapters: List<ReadPage>, i: Int,
+    wpm: Int) -> tutorial-pages::Page {
     let c = chapters[i];
     let labels = book.site.labels;
     let blocks = map(c.blocks, |b| expand_block(b, book));

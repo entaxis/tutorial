@@ -1,7 +1,7 @@
 part tutorial-outline;
 
 /// The packages a text may cut its examples from, each with its own text as the world loaded it.
-fn tutorial_specs() -> Any {
+fn tutorial_specs() -> Map<String> {
     from_entries(
         map(
             [
@@ -31,7 +31,7 @@ fn package_text(p: String) -> String {
 
 /// The state graphs the pages draw, by name: what `check-model --graph` wrote for a system of the
 /// library, one graph for each set of params its properties ask for (`task graphs`).
-fn tutorial_graphs() -> Any {
+fn tutorial_graphs() -> Map<tutorial-charts::GraphDoc> {
     {shelf: shelf_graph(), branch: branch_graph()}
 }
 
@@ -39,7 +39,7 @@ fn tutorial_graphs() -> Any {
 /// the commit of release 0.3.0, built by its recipe `task wasm` (`cargo build --profile browser
 /// --lib --target wasm32-unknown-unknown`, then `wasm-opt -O3`), home paths remapped. Pinned by its
 /// digest; `task module` writes it again. With it the browser units the runner runs (`task unit`).
-fn tutorial_runtime() -> Any {
+fn tutorial_runtime() -> tutorial-runner::Runtime {
     {
         commit: "f02aa549db809671950878e455ccab2b8e1bf60a",
         module: entaxis_systems_wasm(),
@@ -50,7 +50,7 @@ fn tutorial_runtime() -> Any {
 /// Files of the repository a page shows as they are, by path: the Dockerfiles of the shelf's image
 /// and the library's, the compose file of the library's two containers, and the sessions `task
 /// session` and `task library-session` recorded with them.
-fn tutorial_texts() -> Any {
+fn tutorial_texts() -> Map<String> {
     {
         "deploy/shelf/Dockerfile.txt": shelf_dockerfile(),
         "records/deploy/shelf-session.txt": shelf_session(),
@@ -65,7 +65,7 @@ fn tutorial_texts() -> Any {
 /// of the tutorial from the release before it and its pages compared by their text (`task
 /// release`). A new release adds its record here; the production refuses a list out of order and a
 /// difference computed by another entaxis than the release the tutorial is built on.
-fn tutorial_releases() -> List<Any> {
+fn tutorial_releases() -> List<tutorial-releases::ReleaseRecord> {
     [release_v0_1_0(), release_v0_2_0(), release_v0_3_0(), release_v0_4_0(), release_v0_5_0()]
 }
 

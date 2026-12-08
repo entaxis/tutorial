@@ -1,8 +1,23 @@
 part tutorial;
 
+/// A chapter of a book in reading order (book_chapters): its file and text, the index of its part,
+/// its page name and its number from 1.
+#[extends(tutorial-outline::Source)]
+struct Chapter {
+    part: Int,
+    id: String,
+    number: Int,
+}
+
+/// A package text a recorded text was recorded with: the package and the digest of its text.
+struct Recorded {
+    package: String,
+    digest: String,
+}
+
 /// The chapters of a book in reading order, each with its page name (its file without `.md`), the
 /// index of its part and its number from 1.
-fn book_chapters(book: Any) -> List<Any> {
+fn book_chapters(book: tutorial-outline::Book) -> List<Chapter> {
     let flat = flatten(
         map(
             range(len(book.parts)),
@@ -20,7 +35,7 @@ fn book_chapters(book: Any) -> List<Any> {
 /// no page reads, two pages of one name, a browser unit of another build than the interpreter, a
 /// record of a release the list of releases leaves out, and what the releases and the recorded
 /// texts break.
-fn gather_findings(book: Any) -> List<Any> {
+fn gather_findings(book: tutorial-outline::Book) -> List<tutorial-design::Finding> {
     let chapters = book_chapters(book);
     let ids = pluck(chapters, "id");
     let read = [book.home.file] + pluck(chapters, "file");
@@ -66,7 +81,7 @@ fn gather_findings(book: Any) -> List<Any> {
 // end gather
 /// The packages and digests a recorded text names on its first line (`<package> sha256:<hex>`, one
 /// pair or more): the package texts it was recorded with. Empty for a text that names none.
-fn provenance(t: String) -> List<Any> {
+fn provenance(t: String) -> List<Recorded> {
     let first = split(t, "\n")[0];
     if matches_regex(first, "[a-z0-9-]+ sha256:[0-9a-f]{64}(?: [a-z0-9-]+ sha256:[0-9a-f]{64})*") {
         map(
@@ -93,7 +108,7 @@ examples provenance {
 // excerpt record
 /// What the recorded texts break: a session recorded with a package text other than the one the
 /// world holds now. Its answers might no longer be the package's.
-fn record_findings(texts: Any, specs: Any) -> List<Any> {
+fn record_findings(texts: Map<String>, specs: Map<String>) -> List<tutorial-design::Finding> {
     flatten(
         map(
             entries(texts),
@@ -118,7 +133,8 @@ fn record_findings(texts: Any, specs: Any) -> List<Any> {
 /// What the list of the tutorial's releases breaks: a release that does not follow the one listed
 /// before it (or names another as its previous), and differences computed by another build than the
 /// entaxis release the tutorial is built on: the commit its interpreter module is of, a clean tree.
-fn release_findings(rs: List<Any>, runtime: Any) -> List<Any> {
+fn release_findings(rs: List<tutorial-releases::ReleaseRecord>,
+    runtime: tutorial-runner::Runtime) -> List<tutorial-design::Finding> {
     map(
         filter(
             range(len(rs)),

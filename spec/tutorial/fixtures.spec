@@ -1,9 +1,24 @@
 part tutorial;
 
+/// Members of a book to lay over a small book (small_book): any of a book's but its start page,
+/// each left out where the small book keeps its own.
+struct BookOver {
+    site: tutorial-outline::Site?,
+    parts: List<tutorial-outline::BookPart>?,
+    files: List<String>?,
+    theme: tutorial-design::Theme?,
+    specs: Map<String>?,
+    runtime: tutorial-runner::Runtime?,
+    graphs: Map<tutorial-charts::GraphDoc>?,
+    releases: List<tutorial-releases::ReleaseRecord>?,
+    release_files: List<String>?,
+    texts: Map<String>?,
+}
+
 /// A small book for the scenarios: a start page and two chapters in one part, the good texts with
 /// those of `texts` laid over them, then the fields of `over` laid over the book. It reads no
 /// package text (`specs` is empty), so `mutants` runs the scenarios that use it.
-fn small_book(texts: Any, over: Any) -> Any {
+fn small_book(texts: Map<String>, over: BookOver) -> tutorial-outline::Book {
     let t = merge(
         {
             "index.md": "# Home\n\nThe line under the title.\n",
@@ -36,7 +51,7 @@ fn small_book(texts: Any, over: Any) -> Any {
 
 /// The texts a small book breaks a rule with, laid over its good texts, by the rule's name; none
 /// for a rule a book breaks by another field.
-fn breaking_texts(rule: String) -> Any {
+fn breaking_texts(rule: String) -> Map<String> {
     default(
         {
             "missing-source": {"a.md": ""},
@@ -72,7 +87,7 @@ fn breaking_texts(rule: String) -> Any {
 /// chapter's sections, and the side column of its headings, lose their name), current-chapter (the
 /// line naming the chapter loses the word that says so) and named-aside (the side column of
 /// chapters loses its name).
-fn breaking_fields(name: String) -> Any {
+fn breaking_fields(name: String) -> BookOver {
     if name == "orphan-source" {
         {files: ["index.md", "a.md", "b.md", "c.md"]}
     } else if name == "duplicate-page" {
@@ -134,7 +149,7 @@ fn breaking_fields(name: String) -> Any {
 }
 
 /// The releases of the tutorial and one more after the newest, made up from it: v9.0.0.
-fn releases_and_one_more() -> List<Any> {
+fn releases_and_one_more() -> List<tutorial-releases::ReleaseRecord> {
     tutorial_releases() + [
         put(
             put(last(tutorial_releases()), "previous", last(tutorial_releases()).version),
@@ -145,6 +160,6 @@ fn releases_and_one_more() -> List<Any> {
 }
 
 /// A small book that breaks a rule, by the rule's name (or the book's own, breaking_fields).
-fn breaking_book(name: String) -> Any {
+fn breaking_book(name: String) -> tutorial-outline::Book {
     small_book(breaking_texts(name), breaking_fields(name))
 }

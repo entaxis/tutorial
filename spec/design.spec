@@ -19,8 +19,24 @@ source brand = "The entaxis brand of the catalog (brands/entaxis.spec of the rel
     #0B1F2A and teal #0F9D86, in dark mode #E6EDF3 and #2DD4BF; the mark is two brackets around \
     a dot.";
 
+/// A finding of a rule the production holds the site to: the rule broken, where, and what was
+/// found. The look's rules (low-contrast, small-type) are found here; the production's stages find
+/// every other (tutorial).
+struct Finding {
+    rule: String,
+    at: String,
+    what: String,
+}
+
+/// The colour tokens of both schemes, each scheme's tokens by name, each colour its red, green and
+/// blue, 0 to 255.
+struct Theme {
+    light: Map<List<Int>>,
+    dark: Map<List<Int>>,
+}
+
 /// The colours of the brand (brand): ink and teal, and their forms in dark mode.
-fn brand() -> Any {
+fn brand() -> Map<List<Int>> {
     {
         ink: [11, 31, 42],
         teal: [15, 157, 134],
@@ -30,7 +46,7 @@ fn brand() -> Any {
 }
 
 /// The colours of code, the same in both schemes: a code block stands on a dark ground in each.
-fn code_colours() -> Any {
+fn code_colours() -> Map<List<Int>> {
     {
         code_ink: [226, 232, 238],
         code_muted: [140, 162, 180],
@@ -45,7 +61,7 @@ fn code_colours() -> Any {
 
 /// The tokens of the light scheme: the brand's ink and teal on a warm white, the rest tuned around
 /// them and held to contrast by the production (contrast_findings).
-fn light_tokens() -> Any {
+fn light_tokens() -> Map<List<Int>> {
     let b = brand();
     let c = code_colours();
     let white = [255, 255, 255];
@@ -87,7 +103,7 @@ fn light_tokens() -> Any {
 }
 
 /// The tokens of the dark scheme: the brand's dark-mode ink and teal on a near-black ground.
-fn dark_tokens() -> Any {
+fn dark_tokens() -> Map<List<Int>> {
     let b = brand();
     let c = code_colours();
     let ground = [6, 17, 24];
@@ -130,7 +146,7 @@ fn dark_tokens() -> Any {
 }
 
 /// The colour tokens of both schemes, as the style sheet names them and the icon is drawn with.
-fn theme() -> Any {
+fn theme() -> Theme {
     {light: light_tokens(), dark: dark_tokens()}
 }
 
@@ -220,8 +236,8 @@ fn mark_pairs() -> List<List<String>> {
 
 /// The pairs of one scheme's tokens below the least contrast `least`, each a finding of the rule
 /// low-contrast; a token a pair names that the scheme lacks is a finding too.
-fn pair_findings(tokens: Any, scheme: String, pairs: List<List<String>>,
-    least: Number) -> List<Any> {
+fn pair_findings(tokens: Map<List<Int>>, scheme: String, pairs: List<List<String>>,
+    least: Number) -> List<Finding> {
     map(
         filter(
             pairs,
@@ -245,7 +261,7 @@ fn pair_findings(tokens: Any, scheme: String, pairs: List<List<String>>,
 
 /// The pairs of a theme below their least contrast, in both schemes: text below `text`, any other
 /// mark below `mark`.
-fn contrast_findings(theme: Any, text: Number, mark: Number) -> List<Any> {
+fn contrast_findings(theme: Theme, text: Number, mark: Number) -> List<Finding> {
     flatten(
         map(
             ["light", "dark"],
@@ -276,7 +292,7 @@ examples css_hex {
 }
 
 /// The tokens of one scheme as custom properties of the root, `_` in a name written `-`.
-fn custom_properties(tokens: Any) -> String {
+fn custom_properties(tokens: Map<List<Int>>) -> String {
     css_rule(":root", map(keys(tokens), |k| ["--" + replace(k, "_", "-"), css_rgb(tokens[k])]))
 }
 
@@ -289,7 +305,7 @@ examples custom_properties {
 /// The style sheet: the tokens, light then dark under the reader's preference; then the rules
 /// (design.css), the rules of each kind of block (`kinds`, in order), and last the adjustments for
 /// narrow screens, reduced motion and print (media.css), which win over the rules before them.
-fn style_sheet(theme: Any, kinds: List<String>) -> String {
+fn style_sheet(theme: Theme, kinds: List<String>) -> String {
     custom_properties(theme.light) + "\n" + css_rule(
         "@media (prefers-color-scheme: dark)",
         custom_properties(theme.dark),
@@ -366,7 +382,7 @@ examples size_low {
 
 /// The font declarations of a style sheet that can set text under `least` CSS pixels, each a
 /// finding of the rule small-type: its selector and the size.
-fn type_findings(css: String, least: Number) -> List<Any> {
+fn type_findings(css: String, least: Number) -> List<Finding> {
     flatten(
         map(
             regex_find_all(css, "([^{}]*)\\{([^{}]*)\\}"),

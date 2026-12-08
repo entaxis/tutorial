@@ -1,5 +1,22 @@
 part tutorial;
 
+/// A page's text read (parse_page): its file, page name, the index of its part (-1 for the start
+/// page) and its number (0 for the start page), its title, its lead, its blocks with every excerpt
+/// cut in, the headings to jump to, its words, the digest of its file, and what breaks a rule.
+struct ReadPage {
+    file: String,
+    id: String,
+    part: Int,
+    number: Int,
+    title: String,
+    lead: List<tutorial-markdown::Run>,
+    blocks: List<tutorial-markdown::Block>,
+    toc: List<tutorial-pages::TocEntry>,
+    words: Int,
+    digest: String,
+    findings: List<tutorial-design::Finding>,
+}
+
 /// A text as a page shows it: without the line that names what it was recorded with.
 fn shown_text(t: String) -> String {
     if len(provenance(t)) == 0 {
@@ -11,7 +28,8 @@ fn shown_text(t: String) -> String {
 
 /// A block with its text cut in: a code block whose info string says `excerpt=<ref>` gets the text
 /// it names, one that says `file=<path>` the text of that file of the book.
-fn fill_block(b: Any, book: Any) -> Any {
+fn fill_block(b: tutorial-markdown::Block,
+    book: tutorial-outline::Book) -> tutorial-markdown::Block {
     if b.kind == "code" && has(b.attrs, "excerpt") {
         put(b, "text", default(excerpt(b.attrs.excerpt, book.specs), b.text))
     } else if b.kind == "code" && has(b.attrs, "file") && has(book.texts, b.attrs.file) {
@@ -24,7 +42,8 @@ fn fill_block(b: Any, book: Any) -> Any {
 /// What the headings of a text break: no title or a second one, a heading two levels below the one
 /// before, two headings of one anchor (or one the pages use: content, chapters, and the search and
 /// the menu of the bar on top).
-fn heading_findings(file: String, titled: Bool, heads: List<Any>) -> List<Any> {
+fn heading_findings(file: String, titled: Bool,
+    heads: List<tutorial-markdown::Block>) -> List<tutorial-design::Finding> {
     let ids = pluck(heads, "id");
     let levels = [1] + pluck(heads, "level");
     let taken = ["content", "chapters"] + ["site-search", "site-search-results", "site-menu"];
@@ -43,7 +62,8 @@ fn heading_findings(file: String, titled: Bool, heads: List<Any>) -> List<Any> {
 /// What the code blocks of a text break: a spec example that is not an excerpt, an excerpt that
 /// names nothing, a runner of a unit the runtime lacks, a file the book lacks, a graph the records
 /// lack.
-fn code_findings(file: String, codes: List<Any>, book: Any) -> List<Any> {
+fn code_findings(file: String, codes: List<tutorial-markdown::Block>,
+    book: tutorial-outline::Book) -> List<tutorial-design::Finding> {
     map(
         filter(codes, |b| b.lang == "spec" && !has(b.attrs, "excerpt")),
         |b| finding("unchecked-spec", file, slice(b.text, 0, 40)),
@@ -74,7 +94,9 @@ fn code_findings(file: String, codes: List<Any>, book: Any) -> List<Any> {
 
 /// What reading a text finds: what its headings break, a fence left open, and what its code blocks
 /// break.
-fn parse_findings(file: String, read: Any, titled: Bool, body: List<Any>, book: Any) -> List<Any> {
+fn parse_findings(file: String, read: tutorial-markdown::Markdown, titled: Bool,
+    body: List<tutorial-markdown::Block>,
+    book: tutorial-outline::Book) -> List<tutorial-design::Finding> {
     heading_findings(file, titled, filter(body, |b| b.kind == "heading"))
         + (if read.open_fence {
             [finding("open-fence", file, "a fence runs to the end")]
@@ -85,10 +107,10 @@ fn parse_findings(file: String, read: Any, titled: Bool, body: List<Any>, book: 
 }
 
 // excerpt parse
-/// A page's text read: its title (the first block, a level-one heading), its lead (the first
-/// paragraph after it), its blocks with every excerpt cut in, the headings to jump to, its words,
-/// the digest of its file, and what breaks a rule.
-fn parse_page(c: Any, book: Any) -> Any {
+/// A page's text read, the start page's or a Chapter's: its title (the first block, a level-one
+/// heading), its lead (the first paragraph after it), its blocks with every excerpt cut in, the
+/// headings to jump to, its words, the digest of its file, and what breaks a rule.
+fn parse_page(c: tutorial-outline::Source, book: tutorial-outline::Book) -> ReadPage {
     let r = read_markdown(default(c.text, ""));
     let titled = len(r.blocks) > 0 && r.blocks[0].kind == "heading" && r.blocks[0].level == 1;
     let body = map(

@@ -1,10 +1,24 @@
 part tutorial-outline;
 
+/// A word the tutorial explains, and the file of the page that explains it.
+struct Term {
+    term: String,
+    at: String,
+}
+
+/// Words a reader searches a section by that its text does not hold: the section by the file of its
+/// page and the anchor of its heading, and the words as one text.
+struct SearchWords {
+    file: String,
+    anchor: String,
+    words: String,
+}
+
 /// The words the tutorial explains, each with the file of the page that explains it. The
 /// walkthrough counts a page before that one that uses the word (it uses it before the reader could
 /// know it); the search puts the section of that page that uses the word first for it, but for the
 /// start page, which names its words in one line.
-fn tutorial_glossary() -> List<Any> {
+fn tutorial_glossary() -> List<Term> {
     [
         {term: "param", at: "index.md"},
         {term: "invariant", at: "what-is-entaxis.md"},
@@ -47,7 +61,7 @@ fn tutorial_glossary() -> List<Any> {
 /// The words a reader searches a section by that its text does not hold, each section by the file
 /// of its page and the anchor of its heading ("" for the top of the page). The search ranks them as
 /// it ranks the words of the section's heading.
-fn tutorial_search_words() -> List<Any> {
+fn tutorial_search_words() -> List<SearchWords> {
     [
         {
             file: "index.md",

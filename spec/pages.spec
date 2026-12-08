@@ -10,7 +10,8 @@
 /// data each special block is drawn from is made where its kind lives: runner.spec, charts.spec,
 /// releases.spec.
 package tutorial-pages;
-use html, tutorial-markdown, tutorial-design;
+use html, tutorial-markdown, tutorial-design, tutorial-outline, tutorial-runner, tutorial-charts,
+    tutorial-releases;
 
 // Which component draws which (`refs` does not follow JSX):
 //
@@ -27,10 +28,85 @@ use html, tutorial-markdown, tutorial-design;
 //     StateGraph: GraphVerdict
 //     Releases > Release: ReleasePage, ReleasePackage > ReleaseDecl > ReleaseNote, ReleaseChip
 
+/// A page as the components draw it (made by the production's compose): its name, kind (`home` or
+/// `chapter`), file and part; its head's title and description; its title; for the start page its
+/// lead, the first code block (`showcase`) and the paragraph under it (`note`); for a chapter the
+/// line above its title (`kicker`), how long it takes and how many words it has; its blocks, how
+/// many of them are runners and code blocks, its headings to jump to, the chapters before and
+/// after it, and the file it was written in with its digest.
+struct Page {
+    id: String,
+    kind: String,
+    path: String,
+    part: String,
+    head_title: String,
+    description: String,
+    title: String,
+    lead: List<tutorial-markdown::Run>?,
+    showcase: tutorial-markdown::Block?,
+    note: List<tutorial-markdown::Run>?,
+    kicker: String?,
+    minutes: String?,
+    words: String?,
+    blocks: List<tutorial-markdown::Drawn>,
+    runners: Int,
+    codes: Int,
+    toc: List<TocEntry>,
+    prev: Link?,
+    next: Link?,
+    source: String,
+    digest: String,
+}
+
+/// A heading of a page to jump to: its anchor, its text and its level.
+struct TocEntry {
+    id: String,
+    text: String,
+    level: Int,
+}
+
+/// Where a link goes and the words it shows.
+struct Link {
+    href: String,
+    title: String,
+}
+
+/// What every page shows around its own text (made by the production's compose): the site and its
+/// words, the parts with their chapters as cards, the first chapter, and the chapter the footer
+/// names.
+struct Nav {
+    site: tutorial-outline::Site,
+    labels: tutorial-outline::Labels,
+    parts: List<NavPart>,
+    first: Link,
+    making: Link,
+}
+
+/// A part as the bar and the lists of chapters show it: its numeral, title, the page of its first
+/// chapter and its chapters.
+struct NavPart {
+    number: String,
+    title: String,
+    href: String,
+    chapters: List<ChapterCard>,
+}
+
+/// A chapter as a card and as an item of the list of chapters: its name, the index of its part, its
+/// number in two digits, its title and page, its lead as the card shows it, and how long it takes.
+struct ChapterCard {
+    id: String,
+    part: Int,
+    number: String,
+    title: String,
+    href: String,
+    lead: String,
+    minutes: String,
+}
+
 // excerpt doc
 /// A whole page: its head (title, description, icon, the one style sheet), then the bar, the page's
 /// body and the footer.
-component Doc(page: Any, nav: Any) {
+component Doc(page: Page, nav: Nav) {
     <doctype/>
     {"\n"}
     <html lang={nav.site.lang}>
@@ -58,7 +134,7 @@ component Doc(page: Any, nav: Any) {
 
 /// The mark as the icon file of the site, on a tile of the brand's ink so it reads on light and dark
 /// tabs alike: the brackets and the dot in the dark scheme's ink and accent.
-component Icon(theme: Any) {
+component Icon(theme: tutorial-design::Theme) {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
         <rect width="64" height="64" rx="14" fill={css_hex(theme.light.ink)}/>
         <path d="M23 12 H14 V52 H23" fill="none" stroke={css_hex(theme.dark.ink)} stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -71,7 +147,7 @@ component Icon(theme: Any) {
 /// parts give way to the button of the menu, which holds the parts and the chapters; nav.js opens
 /// it and answers the search. On a chapter, a line under it names the chapter where the list of
 /// chapters is in the menu (UXF-030).
-component TopBar(page: Any, nav: Any) {
+component TopBar(page: Page, nav: Nav) {
     <header class="top">
         <div class="top-in">
             <a class="brand" href="index.html">
@@ -98,7 +174,7 @@ component TopBar(page: Any, nav: Any) {
 /// The search of the bar on top: a labelled field, the sections it finds as links under it, and a
 /// line that tells a screen reader how many. nav.js answers it from search-index.js; the words it
 /// shows are the labels of `find`.
-component Search(nav: Any) {
+component Search(nav: Nav) {
     <div class="search" role="search" data-labels={to_json(nav.labels.find)}>
         <label class="search-label" for="site-search">{nav.labels.search}</label>
         <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -131,13 +207,13 @@ component Mark(size: Int) {
 /// The chapter the reader is in, on a line under the bar on top (UXF-030): the word for it, its
 /// number and its title. The style sheet shows it below 64rem, where the list of chapters is in
 /// the menu, and cuts a long title short.
-component Here(page: Any, nav: Any) {
+component Here(page: Page, nav: Nav) {
     let c = default(find(flatten(pluck(nav.parts, "chapters")), |x| x.id == page.id), {number: ""});
     <p class="top-here"><span class="top-here-label">{nav.labels.here}</span>{" "}<span class="top-here-no">{let.c.number}</span>{" "}<span class="top-here-title">{page.title}</span></p>
 }
 
 /// A link of the bar on top: a part, marked when the page is in it.
-component TopLink(p: Any, page: Any) {
+component TopLink(p: NavPart, page: Page) {
     let here = if page.part == p.number { "true" } else { null };
     <a href={p.href} aria-current={let.here}>{p.title}</a>
 }
@@ -145,7 +221,7 @@ component TopLink(p: Any, page: Any) {
 /// The start page: the title, its line and the one next step, the first chapter, beside the first
 /// example and its note; then every chapter as a card, part by part; then the rest of the start
 /// text (UXF-012).
-component HomeBody(page: Any, nav: Any) {
+component HomeBody(page: Page, nav: Nav) {
     <main id="content" class="home">
         <section class="hero">
             <div class="hero-text">
@@ -169,7 +245,7 @@ component HomeBody(page: Any, nav: Any) {
 }
 
 /// A part as cards of the start page.
-component PartCards(p: Any) {
+component PartCards(p: NavPart) {
     <div class="part-cards">
         <p class="part-title"><span class="part-no">{p.number}</span><span>{p.title}</span></p>
         <ol class="cards"><Each of={p.chapters} as="c"><Card c={c}/></Each></ol>
@@ -178,7 +254,7 @@ component PartCards(p: Any) {
 
 // excerpt card
 /// A chapter as a card of the start page.
-component Card(c: Any) {
+component Card(c: ChapterCard) {
     <li>
         <a class="card" href={c.href}>
             <span class="card-no">{c.number}</span>
@@ -193,7 +269,7 @@ component Card(c: Any) {
 /// A chapter: the list of chapters, the text with its head, the pager, the headings to jump to.
 /// Each side column is a landmark named for what it holds (UXF-031); below 76rem, where the
 /// column of headings goes, the headings are in a disclosure under the head (UXF-029).
-component ChapterBody(page: Any, nav: Any) {
+component ChapterBody(page: Page, nav: Nav) {
     <div class="shell">
         <aside class="side" aria-label={nav.labels.contents}><Contents nav={nav} page={page}/></aside>
         <main id="content" class="main">
@@ -215,7 +291,7 @@ component ChapterBody(page: Any, nav: Any) {
 /// The headings of a chapter in a disclosure under its head, closed until opened (UXF-029). The
 /// style sheet shows it below 76rem, where the column of headings beside the text goes; a
 /// keyboard opens it, no script needed.
-component PageToc(page: Any, nav: Any) {
+component PageToc(page: Page, nav: Nav) {
     <If test={len(page.toc) > 0}>
         <details class="page-toc">
             <summary>{nav.labels.on_this_page}</summary>
@@ -227,14 +303,14 @@ component PageToc(page: Any, nav: Any) {
 }
 
 /// The list of chapters, part by part; under the chapter the reader is in, its sections (UXF-047).
-component Contents(nav: Any, page: Any) {
+component Contents(nav: Nav, page: Page) {
     <nav class="contents" aria-label={nav.labels.contents}>
         <Each of={nav.parts} as="p"><ContentsPart p={p} current={page.id} toc={default(page.toc, [])}/></Each>
     </nav>
 }
 
 /// A part in the list of chapters.
-component ContentsPart(p: Any, current: String, toc: List<Any>) {
+component ContentsPart(p: NavPart, current: String, toc: List<TocEntry>) {
     <div class="part">
         <p class="part-title"><span class="part-no">{p.number}</span><span>{p.title}</span></p>
         <ol><Each of={p.chapters} as="c"><ContentsItem c={c} current={current} toc={toc}/></Each></ol>
@@ -244,14 +320,14 @@ component ContentsPart(p: Any, current: String, toc: List<Any>) {
 /// A chapter in the list of chapters, marked when it is the page; the page's sections of level two
 /// under it, so they are one click away from anywhere in the chapter (UXF-047). nav.js marks the
 /// one in view (UXF-026).
-component ContentsItem(c: Any, current: String, toc: List<Any>) {
+component ContentsItem(c: ChapterCard, current: String, toc: List<TocEntry>) {
     let here = if c.id == current { "page" } else { null };
     let sections = if c.id == current { filter(toc, |t| t.level <= 2) } else { [] };
     <li><a href={c.href} aria-current={let.here}><span class="no">{c.number}</span><span>{c.title}</span></a><If test={len(let.sections) > 0}><ol class="contents-sections"><Each of={let.sections} as="t"><li><a href={`#${t.id}`}>{t.text}</a></li></Each></ol></If></li>
 }
 
 /// The chapters before and after this one.
-component Pager(page: Any, nav: Any) {
+component Pager(page: Page, nav: Nav) {
     <nav class="pager" aria-label={nav.labels.pager}>
         <If test={page.prev != null}>
             <a class="pager-prev" href={page.prev.href}><span class="pager-dir">{nav.labels.previous}</span><span class="pager-title">{page.prev.title}</span></a>
@@ -263,7 +339,7 @@ component Pager(page: Any, nav: Any) {
 }
 
 /// The headings of a chapter, to jump to.
-component Toc(page: Any, nav: Any) {
+component Toc(page: Page, nav: Nav) {
     <If test={len(page.toc) > 0}>
         <nav aria-label={nav.labels.on_this_page}>
             <p class="toc-title">{nav.labels.on_this_page}</p>
@@ -273,7 +349,7 @@ component Toc(page: Any, nav: Any) {
 }
 
 /// The footer: where the page was written and what produced it.
-component Foot(page: Any, nav: Any) {
+component Foot(page: Page, nav: Nav) {
     <footer class="foot">
         <div class="foot-in">
             <p><span>{nav.labels.written_in}</span><code>{page.source}</code><span>sha256</span><code>{page.digest}</code></p>
@@ -283,12 +359,12 @@ component Foot(page: Any, nav: Any) {
 }
 
 /// Blocks one after another.
-component Blocks(bs: List<Any>, labels: Any) {
+component Blocks(bs: List<tutorial-markdown::Drawn>, labels: tutorial-outline::Labels) {
     <Each of={bs} as="b"><Block b={b} labels={labels}/></Each>
 }
 
 /// A block by its kind.
-component Block(b: Any, labels: Any) {
+component Block(b: tutorial-markdown::Drawn, labels: tutorial-outline::Labels) {
     <If test={b.kind == "heading"}><Heading b={b}/></If>
     <If test={b.kind == "para"}><Para rs={b.runs}/></If>
     <If test={b.kind == "code"}><Code b={b} labels={labels}/></If>
@@ -302,20 +378,20 @@ component Block(b: Any, labels: Any) {
 }
 
 /// A heading of a chapter, its anchor beside it.
-component Heading(b: Any) {
+component Heading(b: tutorial-markdown::Block) {
     <If test={b.level <= 2}><h2 id={b.id}><a class="anchor" href={`#${b.id}`} aria-label="Link to this section">#</a><Runs rs={b.runs}/></h2></If>
     <If test={b.level == 3}><h3 id={b.id}><a class="anchor" href={`#${b.id}`} aria-label="Link to this section">#</a><Runs rs={b.runs}/></h3></If>
     <If test={b.level >= 4}><h4 id={b.id}><Runs rs={b.runs}/></h4></If>
 }
 
 /// A paragraph.
-component Para(rs: List<Any>) {
+component Para(rs: List<tutorial-markdown::Run>) {
     <p><Runs rs={rs}/></p>
 }
 
 /// A code block: a bar with its language, the word that says it copied and its Copy button, named
 /// for what it copies (copy.js, UXF-007), then its text, highlighted for the language.
-component Code(b: Any, labels: Any) {
+component Code(b: tutorial-markdown::Block, labels: tutorial-outline::Labels) {
     let runs = highlight(b.lang, b.text);
     let what = if has(labels.copy.what, b.lang) { labels.copy.what[b.lang] } else { labels.copy.what.code };
     <figure class="code" data-lang={b.lang}>
@@ -327,12 +403,12 @@ component Code(b: Any, labels: Any) {
 }
 
 /// One token of a code block, classed by its kind.
-component Token(r: Any) {
+component Token(r: tutorial-markdown::Run) {
     <span class={`t-${r.kind}`}>{r.text}</span>
 }
 
 /// A list, numbered or not.
-component ListBlock(b: Any) {
+component ListBlock(b: tutorial-markdown::Block) {
     <If test={b.ordered}>
         <ol><Each of={b.items} as="i"><li><Runs rs={i}/></li></Each></ol>
         <Else><ul><Each of={b.items} as="i"><li><Runs rs={i}/></li></Each></ul></Else>
@@ -340,7 +416,7 @@ component ListBlock(b: Any) {
 }
 
 /// A quote; an alert carries its label (note, tip, important, warning, caution).
-component Quote(b: Any, labels: Any) {
+component Quote(b: tutorial-markdown::Block, labels: tutorial-outline::Labels) {
     let tone = if b.tone == "" { "quote" } else { b.tone };
     <aside class={`callout callout-${let.tone}`}>
         <If test={b.tone != ""}><p class="callout-label">{labels[b.tone]}</p></If>
@@ -350,7 +426,7 @@ component Quote(b: Any, labels: Any) {
 
 /// A table with its header row; each cell carries the name of its column, which the style sheet
 /// shows above the cell on a phone, where a row stands as its cells (UXF-018).
-component Table(b: Any) {
+component Table(b: tutorial-markdown::Block) {
     let rows = map(b.rows, |row| map(range(len(row)), |i| {runs: row[i], label: if i < len(b.head) { plain_text(b.head[i]) } else { "" }}));
     <div class="table-wrap" tabindex="0">
         <table>
@@ -361,12 +437,12 @@ component Table(b: Any) {
 }
 
 /// Runs one after another.
-component Runs(rs: List<Any>) {
+component Runs(rs: List<tutorial-markdown::Run>) {
     <Each of={rs} as="r"><Run r={r}/></Each>
 }
 
 /// One run of inline text, by its kind.
-component Run(r: Any) {
+component Run(r: tutorial-markdown::Run) {
     <If test={r.kind == "text"}>{r.text}</If>
     <If test={r.kind == "code"}><Chip text={r.text}/></If>
     <If test={r.kind == "strong"}><strong>{r.text}</strong></If>
@@ -389,7 +465,7 @@ component Chip(text: String) {
 /// WebAssembly. Without a script it shows what the command line computed; runner.js runs the
 /// scenarios again in the page and confirms each row, and lets the reader take steps. Its data:
 /// runner_block (runner.spec).
-component Runner(b: Any) {
+component Runner(b: tutorial-runner::RunnerBlock) {
     <section class="runner" data-system={b.system} data-labels={b.labels_json}>
         <header class="runner-head">
             <p class="runner-badges"><span class="runner-live-badge">{b.labels.live}</span><span>{b.labels.note}</span></p>
@@ -418,7 +494,7 @@ component Runner(b: Any) {
 
 /// A scenario of a runner: its name, what the command line gave, and room for the live result
 /// and the steps.
-component RunnerScenario(s: Any) {
+component RunnerScenario(s: tutorial-runner::ScenarioRow) {
     <li class="runner-row" data-scenario={s.name} data-state="expected">
         <button class="runner-name" type="button">{s.name}</button>
         <span class="runner-expected">{s.expected}</span>
@@ -428,7 +504,7 @@ component RunnerScenario(s: Any) {
 }
 
 /// A control of a runner: the step it takes and the fields of its input.
-component RunnerControl(c: Any) {
+component RunnerControl(c: tutorial-runner::Control) {
     <div class="runner-control" data-control={c.name}>
         <button class="btn runner-do" type="button" title={c.summary}>{c.name}</button>
         <Each of={c.fields} as="f"><RunnerField f={f}/></Each>
@@ -436,12 +512,12 @@ component RunnerControl(c: Any) {
 }
 
 /// A field a reader fills in before a control's step.
-component RunnerField(f: Any) {
+component RunnerField(f: tutorial-runner::ControlField) {
     <label class="runner-field"><span>{f.name}</span><input type="text" value={f.value} data-field={f.name} data-kind={f.kind}/></label>
 }
 
 /// A part of the placed system with its state, or the measures.
-component RunnerPart(p: Any) {
+component RunnerPart(p: tutorial-runner::StatePart) {
     <div class="runner-part" data-part={p.name}>
         <p class="runner-part-name">{p.title}</p>
         <dl><Each of={p.fields} as="f"><RunnerValue f={f}/></Each></dl>
@@ -449,7 +525,7 @@ component RunnerPart(p: Any) {
 }
 
 /// A value of the state a runner shows.
-component RunnerValue(f: Any) {
+component RunnerValue(f: tutorial-runner::StateValue) {
     <div class="runner-kv" data-field={f.name}><dt>{f.name}</dt><dd>{f.value}</dd></div>
 }
 
@@ -459,7 +535,7 @@ component RunnerValue(f: Any) {
 /// reader plays them; under it the key and the verdict of each property. The canvas takes the
 /// keyboard's focus: on a phone it scrolls, and the labels keep their size. Its data: graph_block
 /// (charts.spec).
-component StateGraph(b: Any) {
+component StateGraph(b: tutorial-charts::Drawing) {
     <figure class="sg" data-graph={b.name}>
         <figcaption class="sg-head">
             <span class="sg-title">{b.labels.figure}</span>
@@ -493,7 +569,7 @@ component StateGraph(b: Any) {
 // end state-graph
 
 /// A property of a state graph and its verdict, with the steps of its counterexample.
-component GraphVerdict(v: Any) {
+component GraphVerdict(v: tutorial-charts::VerdictLine) {
     <li class={v.cls}>
         <code class="sg-property">{v.property}</code>
         <code class="sg-formula">{v.formula}</code>
@@ -503,7 +579,7 @@ component GraphVerdict(v: Any) {
 }
 
 /// Every release of the tutorial, newest first. Its data: releases_block (releases.spec).
-component Releases(b: Any) {
+component Releases(b: tutorial-releases::ReleaseList) {
     <div class="rel-list"><Each of={b.releases} as="r"><Release r={r} labels={b.labels}/></Each></div>
 }
 
@@ -511,7 +587,7 @@ component Releases(b: Any) {
 /// A release of the tutorial: its version, bump, day and the release before; the pages added,
 /// changed and removed with their titles; every changed package with its declarations; the packages
 /// added and removed; the entaxis that computed it.
-component Release(r: Any, labels: Any) {
+component Release(r: tutorial-releases::ReleaseSummary, labels: tutorial-releases::ReleaseLabels) {
     <section class="rel" id={r.anchor}>
         <header class="rel-head">
             <h3 class="rel-version">{r.version}</h3>
@@ -552,12 +628,13 @@ component Release(r: Any, labels: Any) {
 // end release
 
 /// A page of a release: its title and its file.
-component ReleasePage(p: Any) {
+component ReleasePage(p: tutorial-releases::PageLine) {
     <li><span class="rel-page-title">{p.title}</span><code class="rel-file">{p.file}</code></li>
 }
 
 /// A changed package, folded: its name, file, bump and counts; open, its declarations.
-component ReleasePackage(p: Any, labels: Any) {
+component ReleasePackage(p: tutorial-releases::ChangedPackage,
+    labels: tutorial-releases::ReleaseLabels) {
     <li>
         <details class="rel-pkg">
             <summary>
@@ -572,7 +649,8 @@ component ReleasePackage(p: Any, labels: Any) {
 }
 
 /// A declaration that differs, with its lines.
-component ReleaseDecl(d: Any, labels: Any) {
+component ReleaseDecl(d: tutorial-releases::DeclarationSummary,
+    labels: tutorial-releases::ReleaseLabels) {
     <li class="rel-decl">
         <p class="rel-decl-head">
             <code>{d.name}</code>
@@ -587,7 +665,7 @@ component ReleaseDecl(d: Any, labels: Any) {
 
 /// One line of a difference: its kind, what changed, before and after for a verdict, what it
 /// means for a user.
-component ReleaseNote(n: Any) {
+component ReleaseNote(n: tutorial-releases::DifferenceNote) {
     <li class={`rel-note rel-${n.axis}`}>
         <span class="rel-axis">{n.axis}</span>
         <span class="rel-what">{n.what}</span>
@@ -597,7 +675,7 @@ component ReleaseNote(n: Any) {
 }
 
 /// A package added or removed: its name and how many declarations it holds.
-component ReleaseChip(p: Any) {
+component ReleaseChip(p: tutorial-releases::PackageChip) {
     <li><code>{p.name}</code><span>{p.declarations}</span></li>
 }
 

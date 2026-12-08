@@ -9,6 +9,14 @@ use computer-science, boundary;
 /// Command lines that check, run and compare specifications.
 domain specification-cli within computer-science::program;
 
+/// Two package files to compare, each a file or the name of a package of the world: the operands of
+/// a difference. A caller's pair may carry more members of its own (a name, a file), so it is open.
+#[open(true)]
+struct DiffPair {
+    a: String,
+    b: String,
+}
+
 /// The world of a command: `-w` before each path; none, the manifest where the command starts.
 fn ec_world(paths: List<String>) -> List<String> {
     flatten(map(paths, |p| ["-w", p]))
@@ -176,8 +184,10 @@ system EntaxisSystems {
     }
 
     /// The difference of each pair of package files `{a, b}`, at most `at_once` at a time (0: as
-    /// many as the host has processors), in a world of the paths `world`.
-    operation diff-all(pairs: List<Any>, world: List<String>, home: String, at_once: Int)
+    /// many as the host has processors), in a world of the paths `world`. Its answer is typed as
+    /// boundary::exec_all answers it, a list of any values (ES408 on another type): per command its
+    /// exit, stdout and stderr.
+    operation diff-all(pairs: List<DiffPair>, world: List<String>, home: String, at_once: Int)
         answers { results: List<Any> }
         via boundary::exec_all {
             argvs: map(pairs, |p| ec_diff(world, home, p.a, p.b)),

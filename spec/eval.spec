@@ -8,10 +8,172 @@
 package tutorial-eval;
 layer world;
 use design-science, boundary, tutorial, tutorial-outline, tutorial-markdown, tutorial-charts,
-    claude-code;
+    tutorial-releases, claude-code;
 
 /// Having a page read by a reader it was written for, and hearing what they made of it.
 domain tutorial-evaluation within design-science::design-process;
+
+/// Who reads a walkthrough (ev_readers): what they know, what they do not know, what they want from
+/// the tutorial, and how they read.
+struct Persona {
+    knows: List<String>,
+    does_not_know: List<String>,
+    wants: String,
+    reads: List<String>,
+}
+
+/// A page of the reading script as the reader gets it (ev_pages): its place in the flow, its file,
+/// title and part, its text, its prose, and its prose without code spans and links (the words it
+/// uses itself).
+struct ScriptPage {
+    n: Int,
+    file: String,
+    title: String,
+    part: String,
+    text: String,
+    prose: String,
+    terms: String,
+}
+
+/// What the reader answers after a page, as ev_schema asks it: their thoughts, what each section
+/// taught them, what they learned, what stopped them and why, their questions, the words they did
+/// not know, what they could do now, how well they understood the page, and whether they would go
+/// on.
+struct Answer {
+    thoughts: String,
+    sections: List<SectionAnswer>,
+    learned: List<String>,
+    unclear: List<Unclear>,
+    questions: List<String>,
+    unknown_terms: List<String>,
+    could_do_now: List<String>,
+    confidence: Int,
+    continue: Bool,
+}
+
+/// What the reader made of a section of a page.
+struct SectionAnswer {
+    section: String,
+    learned: List<String>,
+    unclear: List<String>,
+    confidence: Int,
+}
+
+/// What stopped the reader, and why.
+struct Unclear {
+    what: String,
+    why: String,
+}
+
+/// An answer kept with the page it is about: its place in the flow and its title.
+#[extends(Answer)]
+struct Observation {
+    n: Int,
+    title: String,
+}
+
+/// A word and the page it is about: used there before the page that explains it (ev_early_terms),
+/// or never explained to the reader (ev_unresolved).
+struct TermUse {
+    term: String,
+    page: String,
+}
+
+/// The measures of the text of a flow (ev_text_kpis).
+struct TextKpis {
+    words: Int,
+    words_per_sentence: Number,
+    long_sentence_share: Number,
+    early_terms: Int,
+}
+
+/// The label of a walkthrough's measures (Reader, save-history): its round, flow and reader, and
+/// the measures of the text it read.
+#[extends(TextKpis)]
+struct WalkLabel {
+    round: String,
+    flow: String,
+    reader: String,
+}
+
+/// A walkthrough summed up (ev_report, records/eval/walkthrough.json): the pages read, the cost,
+/// the mean confidence, the hard pages, the pages after which the reader would stop (every page,
+/// then before the last; a report written before round r3 has the first only), the words never
+/// explained, what the reader could do at the end, and every page's answer.
+struct WalkReport {
+    pages: Int,
+    cost_usd: Number,
+    confidence: Number,
+    hard: List<String>,
+    would_stop: List<String>,
+    stops_before_end: List<String>?,
+    unresolved: List<TermUse>,
+    could_do_at_end: List<String>,
+    per_page: List<PageAnswer>,
+}
+
+/// A page's answer as a report keeps it.
+struct PageAnswer {
+    n: Int,
+    title: String,
+    confidence: Int,
+    unclear: List<Unclear>,
+    questions: List<String>,
+    unknown_terms: List<String>,
+    learned: List<String>,
+    thoughts: String,
+}
+
+/// The measures of a walkthrough (ev_kpis): pages, confidence, hard pages, stops before the end,
+/// and per page the words never explained, the unclear points and the questions; what the reader
+/// could do at the end, and the cost.
+struct Kpis {
+    pages: Int,
+    confidence: Number,
+    hard_pages: Int,
+    stops_before_end: Int,
+    unexplained_per_page: Number,
+    unclear_per_page: Number,
+    questions_per_page: Number,
+    could_do_at_end: Int,
+    cost_usd: Number,
+}
+
+/// A row of records/eval/kpis.json: the label and the measures of one walkthrough (WalkLabel and
+/// Kpis). A row of the first rounds lacks the measures of the text, and counts `would_stop` (every
+/// page after which the reader would stop) where a later one counts `stops_before_end`.
+struct KpiRow {
+    round: String,
+    flow: String,
+    reader: String,
+    pages: Int,
+    confidence: Number,
+    hard_pages: Int,
+    would_stop: Int?,
+    stops_before_end: Int?,
+    unexplained_per_page: Number,
+    unclear_per_page: Number,
+    questions_per_page: Number,
+    could_do_at_end: Int,
+    cost_usd: Number,
+    words: Int?,
+    words_per_sentence: Number?,
+    long_sentence_share: Number?,
+    early_terms: Int?,
+}
+
+/// What a measure should reach (ev_targets): its name, and a floor or a ceiling.
+struct Target {
+    kpi: String,
+    at_least: Number?,
+    at_most: Number?,
+}
+
+/// A file a reader wrote, and whether the write succeeded.
+struct Saved {
+    path: String,
+    ok: Bool,
+}
 
 // excerpt reader
 /// How every reader reads, whoever they are.
@@ -26,7 +188,7 @@ fn ev_reading() -> List<String> {
 
 /// The readers a walkthrough can be read by, by name: what each brings, what they do not know, and
 /// what they want from the tutorial.
-fn ev_readers() -> Any {
+fn ev_readers() -> Map<Persona> {
     {
         "app-developer": {
             knows: [
@@ -84,7 +246,7 @@ fn ev_readers() -> Any {
 // excerpt flows
 /// The flows a walkthrough can follow, by name: the pages read, in order, by their files. An empty
 /// flow is every page in the order of the book.
-fn ev_flows() -> Any {
+fn ev_flows() -> Map<List<String>> {
     {
         book: [],
         "build-first": [
@@ -123,7 +285,7 @@ fn ev_flows() -> Any {
 }
 
 /// The pages of a flow out of the pages of the script, numbered in the flow's order.
-fn ev_flow(pages: List<Any>, files: List<String>) -> List<Any> {
+fn ev_flow(pages: List<ScriptPage>, files: List<String>) -> List<ScriptPage> {
     if len(files) == 0 {
         pages
     } else {
@@ -142,7 +304,7 @@ examples ev_flow {
 // end flows
 /// The instructions the model reads before the first page: who it is, how it reads, and how it
 /// answers.
-fn ev_system(r: Any) -> String {
+fn ev_system(r: Persona) -> String {
     "You are a person reading a tutorial, page by page, in order. You are not an assistant and \
         you do not help anyone: you read and you say honestly what you made of each page.\n\nWho \
         you are:\n- "
@@ -164,7 +326,9 @@ fn ev_system(r: Any) -> String {
 // excerpt schema
 /// What the reader answers after each page, as a JSON schema: their thoughts, what each section
 /// taught them, what stopped them and why, their questions, the words they did not know, what they
-/// could do now, how well they understood the page, and whether they would go on.
+/// could do now, how well they understood the page, and whether they would go on (Answer). A JSON
+/// schema is a document of the JSON Schema standard, its members by keyword, each of the type its
+/// keyword gives it, so any.
 fn ev_schema() -> Any {
     let strings = {type: "array", items: {type: "string"}};
     let score = {type: "integer", minimum: 1, maximum: 5};
@@ -227,7 +391,7 @@ fn ev_schema() -> Any {
 
 // end schema
 /// Inline text as the reader gets it: code in backticks, everything else as its text.
-fn ev_runs(rs: List<Any>) -> String {
+fn ev_runs(rs: List<tutorial-markdown::Run>) -> String {
     join_with(
         map(rs, |r| if r.kind == "code" { "`" + r.text + "`" } else { default(r.text, "") }),
         "",
@@ -243,7 +407,7 @@ examples ev_runs {
 /// A declaration of a release's changed package as the page lists it: what it is, its name, how it
 /// changed and the bump it asks for, then each note: what changed, what it means for a user, and a
 /// verdict's before and after.
-fn ev_declaration_text(d: Any) -> String {
+fn ev_declaration_text(d: tutorial-releases::DeclarationSummary) -> String {
     d.section + " " + d.name + " " + d.status + " (" + d.bump + ")"
         + (if len(d.notes) == 0 {
             ""
@@ -283,14 +447,14 @@ examples ev_items {
 }
 
 /// Pages of a release in words: each title with its file.
-fn ev_page_texts(pages: List<Any>) -> List<String> {
+fn ev_page_texts(pages: List<tutorial-releases::PageLine>) -> List<String> {
     map(pages, |p| p.title + " (" + p.file + ")")
 }
 
 /// A release of the tutorial as the page lists it, in words: its version, day and the release
 /// before, its bump, the pages added, changed and removed with their titles, the packages added and
 /// removed, and each changed package with its bump and its declarations.
-fn ev_release_text(r: Any) -> String {
+fn ev_release_text(r: tutorial-releases::ReleaseSummary) -> String {
     "[Release " + r.version + (if r.date == "" { "" } else { " of " + r.date })
         + (if r.first { ", the first" } else { ", after " + r.previous })
         + "; bump "
@@ -317,7 +481,7 @@ fn ev_release_text(r: Any) -> String {
 }
 
 /// A row of a table as the reader gets it: each cell's text between bars.
-fn ev_row(cells: List<Any>) -> String {
+fn ev_row(cells: List<List<tutorial-markdown::Run>>) -> String {
     "| " + join_with(map(cells, |c| ev_runs(c)), " | ") + " |"
 }
 
@@ -328,7 +492,7 @@ fn ev_rule(n: Int) -> String {
 
 /// A drawing of a state graph in words: the system and its params, the counts, the axes, the
 /// actions, and each property's verdict with its path.
-fn ev_graph_text(b: Any) -> String {
+fn ev_graph_text(b: tutorial-charts::Drawing) -> String {
     "[A drawing: the reachable states of " + b.system
         + (if b.params == "" { "" } else { " with " + b.params })
         + ": "
@@ -352,7 +516,7 @@ fn ev_graph_text(b: Any) -> String {
 
 /// A block of a page as the reader gets it: text as text, code as a fenced block, and a drawing or
 /// an interactive part as the words that describe it.
-fn ev_block_text(b: Any) -> String {
+fn ev_block_text(b: tutorial-markdown::Drawn) -> String {
     if b.kind == "heading" {
         join_with(map(range(b.level), |i| "#"), "") + " " + b.text
     } else if b.kind == "para" {
@@ -406,7 +570,7 @@ examples ev_block_text {
 // excerpt pages
 /// The pages in reading order, each as the reader gets it: the start page, then every chapter with
 /// its part, read and composed as the production reads and composes them.
-fn ev_pages(book: Any) -> List<Any> {
+fn ev_pages(book: tutorial-outline::Book) -> List<ScriptPage> {
     let read = [parse_page(book.home, book)] + map(book_chapters(book), |c| parse_page(c, book));
     map(
         range(len(read)),
@@ -428,7 +592,7 @@ fn ev_pages(book: Any) -> List<Any> {
 // end pages
 /// Inline text as prose: with words_only, without code spans and the text of links, so only the
 /// words a page uses itself are left.
-fn ev_prose_runs(rs: List<Any>, words_only: Bool) -> String {
+fn ev_prose_runs(rs: List<tutorial-markdown::Run>, words_only: Bool) -> String {
     if words_only {
         join_with(
             map(filter(rs, |r| r.kind != "code" && r.kind != "link"), |r| default(r.text, "")),
@@ -441,7 +605,7 @@ fn ev_prose_runs(rs: List<Any>, words_only: Bool) -> String {
 
 /// The prose of a page: its paragraphs, list items and notes, one per line, without headings, code
 /// blocks, tables or drawings.
-fn ev_prose(blocks: List<Any>, words_only: Bool) -> String {
+fn ev_prose(blocks: List<tutorial-markdown::Block>, words_only: Bool) -> String {
     join_with(
         flatten(
             map(
@@ -478,14 +642,14 @@ examples ev_sentences {
 }
 
 /// The words of a sentence.
-fn ev_words(s: String) -> List<Any> {
+fn ev_words(s: String) -> List<List<String>> {
     regex_find_all(s, "[A-Za-z0-9][A-Za-z0-9'-]*")
 }
 
 /// The words the tutorial explains, each with the page that explains it (`tutorial_glossary`, which
 /// the search reads too): a page before that one that uses the word uses it before the reader could
 /// know it.
-fn ev_glossary() -> List<Any> {
+fn ev_glossary() -> List<tutorial-outline::Term> {
     tutorial_glossary()
 }
 
@@ -507,7 +671,7 @@ examples ev_uses {
 }
 
 /// The terms of the glossary a flow uses before the page that explains them: each with the page.
-fn ev_early_terms(pages: List<Any>) -> List<Any> {
+fn ev_early_terms(pages: List<ScriptPage>) -> List<TermUse> {
     flatten(
         map(
             filter(ev_glossary(), |g| any(pages, |p| p.file == g.at)),
@@ -524,7 +688,7 @@ fn ev_early_terms(pages: List<Any>) -> List<Any> {
 
 /// The measures of the text of a flow: its words and sentences, the share of sentences over 30
 /// words, and how often a word is used before the page that explains it.
-fn ev_text_kpis(pages: List<Any>) -> Any {
+fn ev_text_kpis(pages: List<ScriptPage>) -> TextKpis {
     let sentences = flatten(map(pages, |p| ev_sentences(p.prose)));
     let lengths = map(sentences, |s| len(ev_words(s)));
     let n = if len(lengths) == 0 { 1 } else { len(lengths) };
@@ -537,7 +701,7 @@ fn ev_text_kpis(pages: List<Any>) -> Any {
 }
 
 /// What the reader is given for one page: where they are, the page, and what to answer.
-fn ev_prompt(p: Any, total: Int) -> String {
+fn ev_prompt(p: ScriptPage, total: Int) -> String {
     "Page " + str(p.n) + " of " + str(total) + ", part " + p.part + ": " + p.title + "\n\n"
         + p.text
         + "\n\n---\nYou have read page "
@@ -547,7 +711,7 @@ fn ev_prompt(p: Any, total: Int) -> String {
 
 /// The words a reader did not know on one page and that neither that page's lessons nor a later
 /// page's mention: the words the tutorial never explained to them.
-fn ev_unresolved(obs: List<Any>) -> List<Any> {
+fn ev_unresolved(obs: List<Observation>) -> List<TermUse> {
     flatten(
         map(
             range(len(obs)),
@@ -579,7 +743,7 @@ examples ev_unresolved {
 /// The walkthrough summed up: per page how well it was understood, what stopped the reader and what
 /// they asked; the pages read with confidence 2 or less; the pages after which the reader would
 /// stop; the words never explained; and what the reader could do at the end.
-fn ev_report(obs: List<Any>, cost: Number) -> Any {
+fn ev_report(obs: List<Observation>, cost: Number) -> WalkReport {
     {
         pages: len(obs),
         cost_usd: cost,
@@ -617,7 +781,7 @@ fn ev_2(x: Number) -> Number {
 
 /// The measures of one walkthrough that say how good the tutorial was for its reader. Counts of
 /// what stopped the reader are per page read, so flows of different lengths compare.
-fn ev_kpis(r: Any) -> Any {
+fn ev_kpis(r: WalkReport) -> Kpis {
     let n = if r.pages == 0 { 1 } else { r.pages };
     {
         pages: r.pages,
@@ -633,7 +797,7 @@ fn ev_kpis(r: Any) -> Any {
 }
 
 /// What each measure should reach: a floor or a ceiling.
-fn ev_targets() -> List<Any> {
+fn ev_targets() -> List<Target> {
     [
         {kpi: "confidence", at_least: 4},
         {kpi: "hard_pages", at_most: 0},
@@ -649,7 +813,7 @@ fn ev_targets() -> List<Any> {
 }
 
 /// Whether one measure of a walkthrough reaches its target.
-fn ev_met(k: Any, t: Any) -> Bool {
+fn ev_met(k: KpiRow, t: Target) -> Bool {
     if !has(k, t.kpi) {
         false
     } else if has(t, "at_least") {
@@ -666,7 +830,7 @@ examples ev_met {
 
 /// The measures of every walkthrough recorded, as a markdown table: a row per walkthrough, each
 /// value marked when it reaches its target.
-fn ev_kpi_table(history: List<Any>) -> String {
+fn ev_kpi_table(history: List<KpiRow>) -> String {
     "| round | flow | reader | pages | " + join_with(pluck(ev_targets(), "kpi"), " | ")
         + " | met | USD |\n|"
         + join_with(map(range(len(ev_targets()) + 6), |i| "---"), "|")
@@ -719,7 +883,7 @@ examples ev_dollars {
 }
 
 /// The report as markdown, the text a writer of the tutorial reads.
-fn ev_markdown(r: Any) -> String {
+fn ev_markdown(r: WalkReport) -> String {
     "## The last walkthrough of the book\n\n" + str(r.pages) + " pages read, mean confidence "
         + str(r.confidence)
         + " of 5, cost "
@@ -777,11 +941,11 @@ fn ev_markdown(r: Any) -> String {
 #[domain(tutorial-evaluation)]
 system Script {
     state {
-        pages: List<Any> = [];
+        pages: List<ScriptPage> = [];
     }
 
     /// Read a book into its pages.
-    operation write(book: Any) {
+    operation write(book: tutorial-outline::Book) {
         update {
             pages: ev_pages(book),
         }
@@ -806,7 +970,7 @@ system Report {
 
     /// Write the measures of every walkthrough recorded, then the report of one walkthrough, as
     /// markdown.
-    operation write(report: Any, history: List<Any>) {
+    operation write(report: WalkReport, history: List<KpiRow>) {
         update {
             markdown: "# Walkthrough\n\n## Measures of every walkthrough\n\n"
                 + ev_kpi_table(history)
@@ -833,13 +997,13 @@ system Reader {
     effects fs;
 
     state {
-        pages: List<Any> = [];
+        pages: List<ScriptPage> = [];
         at: Int = 0;
-        observations: List<Any> = [];
+        observations: List<Observation> = [];
         cost: Number = 0;
         done: Bool = false;
-        saved: List<Any> = [];
-        history: List<Any> = [];
+        saved: List<Saved> = [];
+        history: List<KpiRow> = [];
     }
 
     event ask { prompt: String }
@@ -847,7 +1011,7 @@ system Reader {
     port model: requires claude-code::headless-turns;
 
     /// Take the pages to read, in reading order: the reading script.
-    operation plan(pages: List<Any>) {
+    operation plan(pages: List<ScriptPage>) {
         require len(state.pages) == 0 else planned;
         update {
             pages: pages,
@@ -909,7 +1073,7 @@ system Reader {
 
     /// Write the measures of the walkthroughs recorded with this one's added, labelled with its
     /// round, flow and reader.
-    operation save-history(path: String, label: Any) answers { ok: Bool }
+    operation save-history(path: String, label: WalkLabel) answers { ok: Bool }
         via boundary::fs_write {
             path: path,
             content: to_json(
