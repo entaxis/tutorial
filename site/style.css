@@ -33,9 +33,9 @@ a:focus-visible, summary:focus-visible {
 /* UXF-055: every button and field draws the site's ring, never the browser's 1 px one, which
    vanishes into a filled button */
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.skip { position: absolute; left: -999rem; top: .75rem; z-index: 30; }
+.skip { position: absolute; inset-inline-start: -999rem; top: .75rem; z-index: 30; }
 .skip:focus {
-  left: 1rem;
+  inset-inline-start: 1rem;
   padding: .55rem 1rem;
   background: var(--surface);
   color: var(--ink);
@@ -1009,6 +1009,7 @@ li.bad .runner-said { color: var(--warn-text); }
 .rel-chips li span { padding: 0 .4rem; border-radius: 999px; background: var(--raised); color: var(--muted); font: .875rem var(--font-mono); }
 .prose .rel-tool { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin: 1.1rem 0 0; color: var(--muted); font-size: .875rem; }
 
+.eui-card{display:flex;flex-direction:column;position:relative;box-sizing:border-box;min-inline-size:0;inline-size:100%;height:100%;gap:.55rem;padding:1.35rem 1.35rem 1.2rem;overflow-wrap:anywhere;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--ink)}.eui-card>.card{display:flex;justify-content:center;position:static;min-height:44px;height:auto;margin-block:-.35rem;padding:0;overflow:visible;border:0;background:transparent;color:inherit;box-shadow:none;transform:none;transition:none}.eui-card>.card::after{content:'';position:absolute;inset:0;width:auto;background:transparent;transform:none;transition:none}.eui-card>.card:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:var(--radius)}.eui-card:hover{border-color:var(--accent);box-shadow:0 20px 40px -30px rgb(0 0 0 / .5)}@media(prefers-reduced-motion:no-preference){.eui-card{transition:border-color .2s,transform .2s,box-shadow .2s}.eui-card:hover{transform:translateY(-2px)}}
 /* UXF-047: from 76rem the column "On this page" lists the sections; the list of chapters does not */
 @media (min-width: 76.01rem) {
   .side .contents-sections { display: none; }

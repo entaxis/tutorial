@@ -6,18 +6,18 @@
 /// no other host for anything; its scripts, the bar's (nav.js), the runner's and the Copy
 /// buttons' (copy.js), are files of the site.
 ///
-/// Every component of the site is here: a JSX component cannot stand in a file `fmt` formats. The
+/// The page components live here. The chapter link is drawn in entaxis-ui-web.spec. The
 /// data each special block is drawn from is made where its kind lives: runner.spec, charts.spec,
 /// releases.spec.
 package tutorial-pages;
 use html, tutorial-markdown, tutorial-design, tutorial-outline, tutorial-runner, tutorial-charts,
-    tutorial-releases;
+    tutorial-releases, entaxis-ui, entaxis-ui-web;
 
 // Which component draws which (`refs` does not follow JSX):
 //
 //   Doc: a whole page
 //     TopBar: Mark, TopLink, Search, MenuIcon, Here, Contents > ContentsPart > ContentsItem
-//     HomeBody: Runs, Code, PartCards > Card, Blocks
+//     HomeBody: Runs, Code, PartCards > Card > PortableChapter or OriginalCard, Blocks
 //     ChapterBody: Contents > ContentsPart > ContentsItem; PageToc; Blocks; Pager; Toc
 //     Foot
 //   Icon: the icon file, mark.svg
@@ -80,6 +80,7 @@ struct Nav {
     parts: List<NavPart>,
     first: Link,
     making: Link,
+    original_cards: Bool?,
 }
 
 /// A part as the bar and the lists of chapters show it: its numeral, title, the page of its first
@@ -238,23 +239,29 @@ component HomeBody(page: Page, nav: Nav) {
         </section>
         <section id="chapters" class="parts">
             <h2 class="parts-title">{nav.labels.chapters}</h2>
-            <Each of={nav.parts} as="p"><PartCards p={p}/></Each>
+            <Each of={nav.parts} as="p"><PartCards p={p} original={default(nav.original_cards, false)}/></Each>
         </section>
         <section class="home-prose prose"><Blocks bs={page.blocks} labels={nav.labels}/></section>
     </main>
 }
 
 /// A part as cards of the start page.
-component PartCards(p: NavPart) {
+component PartCards(p: NavPart, original: Bool) {
     <div class="part-cards">
         <p class="part-title"><span class="part-no">{p.number}</span><span>{p.title}</span></p>
-        <ol class="cards"><Each of={p.chapters} as="c"><Card c={c}/></Each></ol>
+        <ol class="cards">
+            <Each of={p.chapters} as="c">
+                <If test={original}>
+                    <OriginalCard c={c}/>
+                    <Else><Card c={c}/></Else>
+                </If>
+            </Each>
+        </ol>
     </div>
 }
 
-// excerpt card
-/// A chapter as a card of the start page.
-component Card(c: ChapterCard) {
+/// The original list item remains selectable when building the site.
+component OriginalCard(c: ChapterCard) {
     <li>
         <a class="card" href={c.href}>
             <span class="card-no">{c.number}</span>
@@ -263,6 +270,18 @@ component Card(c: ChapterCard) {
             <span class="card-meta">{c.minutes}</span>
         </a>
     </li>
+}
+
+// excerpt card
+/// Project one chapter into a link and four ordered pieces of text.
+fn chapter_view(c: ChapterCard) -> entaxis-ui::ChapterView {
+    eui_chapter(c.id, c.number, c.title, c.lead, c.minutes, c.href)
+}
+
+/// The tutorial owns the list item. The web renderer in entaxis-ui-web.spec draws
+/// the link with the chapter title as its accessible name.
+component Card(c: ChapterCard) {
+    <li><PortableChapter tree={chapter_view(c)}/></li>
 }
 // end card
 

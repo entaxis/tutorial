@@ -22,7 +22,7 @@ The site is produced by a system written in entaxis, `tutorial/Production` in `s
 (its stages, rules and scenarios; the functions of each stage are in `spec/tutorial/`). The text is
 markdown in `content/`; the structure (pages, order, parts) is `spec/tutorial-outline.spec`; the
 look is `spec/design.spec`, the style sheet's rules in `spec/*.css` and the components in
-`spec/pages.spec`. Every example on the pages is cut from `spec/examples/library.spec`, which the
+`spec/pages.spec` and `spec/entaxis-ui-web.spec`. Every library example on the pages is cut from `spec/examples/library.spec`, which the
 language checks and tests.
 
 The records the pages show (state graphs, the tutorial's releases, container sessions) are written by
@@ -30,7 +30,14 @@ systems in entaxis too, in `spec/tools.spec`, which start `entaxis-systems` and 
 the vendor packages in `spec/vendors/`. There are no scripts: each task runs one of these systems
 with `entaxis-systems run ... --execute`.
 
-- `task build` writes `site/`.
+- `task build` writes `site/`. The start page uses the [Entaxis UI chapter definition](spec/entaxis-ui.spec)
+  and its [web renderer](spec/entaxis-ui-web.spec). Both are included here and use the same release as the tutorial.
+- `task original-cards` writes the same book with the original chapter links to `build/original/`.
+  Compare `build/original/index.html#chapters` with `site/index.html#chapters`. The two editions
+  keep the same chapter records, addresses and scripts. The new link takes its name from the title
+  and extends over the card. The number, introduction and reading time remain separate text.
+- `task card-fixtures` builds small books with markup in the title, a long Arabic label and an
+  unbroken word for checking the cards in both color schemes.
 - `task check` checks the world, runs every scenario and holds `site/` to a fresh build.
 - `task graphs` writes the state graphs into `records/graphs/` again.
 - `task image` builds the container image of the shelf's web service; `task session` runs it and

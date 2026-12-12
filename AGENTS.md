@@ -39,7 +39,12 @@ markdown documents. content + structure must be seperated".
   or more, a size under `1em` only inside `max()` with a floor of `.875rem`. A code span is a chip
   (`Chip` in `pages.spec`, `code_words`): one word `<code class="chip">`, several
   `<code class="chip-words">` with a span per word, so it breaks at its spaces only.
-- `spec/pages.spec` (`tutorial-pages`): every JSX component, top-down from `Doc`, with a comment
+- `spec/entaxis-ui.spec` holds the self-contained Entaxis UI chapter definition and typed
+  projection. Keep it compatible with the pinned tutorial release. `spec/entaxis-ui-web.spec`
+  owns the escaped link and card CSS. The tutorial still owns the list, routes and theme.
+  Validate the card against the composed page table before writing drafts. Check the original
+  links with `task original-cards` and the small label books with `task card-fixtures`.
+- `spec/pages.spec` (`tutorial-pages`): page components, top-down from `Doc`, with a comment
   tree of which component draws which (`refs` does not follow JSX); `Icon` draws `mark.svg` from
   the theme. It declares `pre`, `hr` and `script`, which std `html` lacks.
 - `spec/tutorial.spec` (package `tutorial`): `tutorial/Production`, six stages (`gather`, `parse`,
@@ -311,7 +316,7 @@ New rule, so `task check` passes:
 - `slot --here task build`: realizes `tutorial/Production` scenario `publish` into
   `build/site.next`, then swaps it in as `site/`.
 - `task fmt`: canonical form of the files of `CANONICAL` (Taskfile): every `.spec` file but
-  `pages.spec` and `examples/library-web.spec`, since the 0.3.0 printer turns a JSX component into
+  `pages.spec`, `entaxis-ui-web.spec` and `examples/library-web.spec`, since the 0.3.0 printer turns a JSX component into
   a `yaml!` block. A new `.spec` file goes into `CANONICAL` unless it holds a component.
 - Screenshots for a visual check: the headless shell under `~/.cache/ms-playwright/`,
   `--window-size=1440,1000 --screenshot=<png> file://<abs>/site/<page>.html`; dark scheme with

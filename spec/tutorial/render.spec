@@ -1,5 +1,22 @@
 part tutorial;
 
+/// The same typed projection is used for validation and drawing.
+fn valid_card(c: tutorial-pages::ChapterCard) -> Bool {
+    eui_valid_chapter(chapter_view(c))
+}
+
+/// Validate links against composed chapter pages before rendering any drafts.
+fn card_route_problems(pages: List<tutorial-pages::Page>,
+    nav: tutorial-pages::Nav) -> List<String> {
+    let routes = from_entries(
+        map(filter(pages, |p| p.kind == "chapter"), |p| {key: p.id, value: p.path}),
+    );
+    filter(
+        map(flatten(pluck(nav.parts, "chapters")), |c| eui_route_problem(c.id, c.href, routes)),
+        |r| r != "",
+    )
+}
+
 // excerpt render
 /// The files of the site: every page drawn by the component Doc, the style sheet from the theme and
 /// the rules of each kind of block, the icon, the script of the bar on top with the search index it
@@ -12,7 +29,15 @@ fn site_files(pages: List<tutorial-pages::Page>, nav: tutorial-pages::Nav,
             + [
                 {
                     key: "style.css",
-                    value: style_sheet(theme, [runner_css(), charts_css(), releases_css()]),
+                    value: style_sheet(
+                        theme,
+                        [runner_css(), charts_css(), releases_css()]
+                            + (if default(nav.original_cards, false) {
+                                []
+                            } else {
+                                [eui_chapter_style()]
+                            }),
+                    ),
                 },
                 {key: "mark.svg", value: Icon(theme)},
             ]

@@ -11,7 +11,7 @@
 /// shares, fixtures.spec the small books of the scenarios.
 package tutorial;
 use design-science, html, tutorial-markdown, tutorial-design, tutorial-pages, tutorial-outline,
-    tutorial-runner, tutorial-charts, tutorial-releases;
+    tutorial-runner, tutorial-charts, tutorial-releases, entaxis-ui, entaxis-ui-web;
 
 source wcag21 = "Web Content Accessibility Guidelines 2.1, W3C Recommendation 2018-06-05, \
     https://www.w3.org/TR/WCAG21/: success criterion 1.4.3 Contrast (Minimum), level AA, 4.5:1 \
@@ -58,6 +58,7 @@ system Production {
 
     state {
         stage: Stage = "planned";
+        original_cards: Bool = false;
         book: tutorial-outline::Book? = null;
         home: ReadPage? = null;
         chapters: List<ReadPage> = [];
@@ -128,8 +129,22 @@ system Production {
     /// Draw every page and the style sheet, as drafts.
     operation render() {
         require state.stage == "composed" else out-of-order;
+        require all(
+                    flatten(pluck(state.nav.parts, "chapters")),
+                    |c| trim(c.title) != "",
+                ) else unnamed-card;
+        require card_route_problems(state.pages, state.nav) == [] else invalid-card-route;
+        require state.original_cards || all(
+                    flatten(pluck(state.nav.parts, "chapters")),
+                    |c| valid_card(c),
+                ) else invalid-card;
         update {
-            drafts: site_files(state.pages, state.nav, state.book.theme, state.book.runtime),
+            drafts: site_files(
+                state.pages,
+                put(state.nav, "original_cards", state.original_cards),
+                state.book.theme,
+                state.book.runtime,
+            ),
             stage: "rendered",
         }
     }
@@ -262,6 +277,8 @@ system Production {
         step publish();
         expect {
             state.findings == [];
+            contains(state.files["index.html"], "data-eui=\"chapter\"");
+            contains(state.files["style.css"], ".eui-card");
             keys(state.files)
                 == ["index.html"] + map(state.chapters, |c| c.id + ".html")
                     + ["style.css", "mark.svg"]
@@ -272,6 +289,107 @@ system Production {
     }
 
     // end publish
+    /// The original card build keeps its original markup and omits the portable style.
+    scenario original-cards {
+        given { original_cards: true }
+        step gather(book: tutorial_book());
+        step parse();
+        step compose();
+        step render();
+        step inspect();
+        step publish();
+        expect {
+            state.findings == [];
+            contains(state.files["index.html"], "<li><a class=\"card\"");
+            !contains(state.files["index.html"], "data-eui=");
+            !contains(state.files["style.css"], ".eui-card");
+        }
+    }
+
+    /// UI201. A chapter without a usable accessible name cannot be published.
+    #[given_with({nav: fixture_nav("   ")})]
+    scenario unnamed-card {
+        given { stage: "composed" }
+        step render() refused(unnamed-card);
+        expect {
+            state.drafts == {} && state.files == {};
+        }
+    }
+
+    /// C03. No page exists for either card.
+    #[given_with({nav: fixture_nav("A")})]
+    scenario missing-card-route {
+        given { stage: "composed" }
+        step render() refused(invalid-card-route);
+        expect {
+            card_route_problems(state.pages, state.nav)
+                == ["unmapped-chapter", "unmapped-chapter"];
+            state.drafts == {} && state.files == {};
+        }
+    }
+
+    /// A valid but different page is not the destination either.
+    #[given_with({nav: fixture_nav("A"), pages: wrong_card_pages()})]
+    scenario conflicting-card-route {
+        given { stage: "composed" }
+        step render() refused(invalid-card-route);
+        expect {
+            card_route_problems(state.pages, state.nav) == ["chapter-path-mismatch"];
+            state.drafts == {} && state.files == {};
+        }
+    }
+
+    /// C02. A title remains data both as text and inside the link label.
+    #[given_with({book: card_book("\"><img src=x onerror=alert(1)> & 'chapter'")})]
+    scenario hostile-label {
+        step gather(book: state.book);
+        step parse();
+        step compose();
+        step render();
+        step inspect();
+        step publish();
+        expect {
+            contains(state.files["index.html"], "&lt;img src=x onerror=alert(1)&gt;");
+            !contains(state.files["index.html"], "<img src=x");
+        }
+    }
+
+    /// A01. Mixed-direction content retains the native order of its words.
+    #[given_with({
+        book: card_book(
+            "فهم مساحة الحالات في Entaxis وكيفية استكشاف كل \
+                انتقال ممكن والتحقق من نتائج العمليات \
+                المختلفة",
+        )
+    })]
+    scenario translated-label {
+        step gather(book: state.book);
+        step parse();
+        step compose();
+        step render();
+        step inspect();
+        step publish();
+        expect {
+            contains(state.files["index.html"], "فهم مساحة الحالات في Entaxis");
+        }
+    }
+
+    /// L05. A title with no word boundaries must still fit at double text scale.
+    #[given_with({
+        book: card_book("AnUnbrokenChapterNameWithNoSpacesOrHyphensToAllowAnyOrdinaryLineBreaksAtAll")
+    })]
+    scenario unbroken-label {
+        step gather(book: state.book);
+        step parse();
+        step compose();
+        step render();
+        step inspect();
+        step publish();
+        expect {
+            contains(state.files["index.html"], "AnUnbrokenChapterName");
+        }
+    }
+
     /// The small book breaks no rule and is published.
     #[given_with({book: small_book({}, {})})]
     scenario a-good-book-is-published {

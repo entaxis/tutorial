@@ -15,6 +15,28 @@ struct BookOver {
     texts: Map<String>?,
 }
 
+/// The two cards produced by the small book.
+fn fixture_nav(title: String) -> tutorial-pages::Nav {
+    let book = small_book({}, {});
+    navigation(book, map(book_chapters(book), |c| put(parse_page(c, book), "title", title)), 200)
+}
+
+/// A miniature edition with the supplied chapter title.
+fn card_book(title: String) -> tutorial-outline::Book {
+    small_book({"a.md": "# " + title + "\n\nRead the chapter.\n\n## One\n\nText.\n"}, {})
+}
+
+/// Two distinct chapters, one of which now resolves to another file.
+fn wrong_card_pages() -> List<tutorial-pages::Page> {
+    let book = small_book({}, {});
+    let chapters = map(book_chapters(book), |c| parse_page(c, book));
+    let home = parse_page(book.home, book);
+    [
+        put(chapter_page(book, home, chapters, 0, 200), "path", "renamed.html"),
+        chapter_page(book, home, chapters, 1, 200),
+    ]
+}
+
 /// A small book for the scenarios: a start page and two chapters in one part, the good texts with
 /// those of `texts` laid over them, then the fields of `over` laid over the book. It reads no
 /// package text (`specs` is empty), so `mutants` runs the scenarios that use it.

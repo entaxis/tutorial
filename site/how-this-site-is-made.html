@@ -97,8 +97,22 @@
 </span><span class="t-doc">/// Draw every page and the style sheet, as drafts.</span><span class="t-plain">
 </span><span class="t-keyword">operation</span><span class="t-plain"> render() {
     </span><span class="t-keyword">require</span><span class="t-plain"> </span><span class="t-keyword">state</span><span class="t-plain">.stage == </span><span class="t-string">&quot;composed&quot;</span><span class="t-plain"> </span><span class="t-keyword">else</span><span class="t-plain"> out-of-order;
+    </span><span class="t-keyword">require</span><span class="t-plain"> all(
+                flatten(pluck(</span><span class="t-keyword">state</span><span class="t-plain">.nav.parts, </span><span class="t-string">&quot;chapters&quot;</span><span class="t-plain">)),
+                |c| trim(c.title) != </span><span class="t-string">&quot;&quot;</span><span class="t-plain">,
+            ) </span><span class="t-keyword">else</span><span class="t-plain"> unnamed-card;
+    </span><span class="t-keyword">require</span><span class="t-plain"> card_route_problems(</span><span class="t-keyword">state</span><span class="t-plain">.pages, </span><span class="t-keyword">state</span><span class="t-plain">.nav) == [] </span><span class="t-keyword">else</span><span class="t-plain"> invalid-card-route;
+    </span><span class="t-keyword">require</span><span class="t-plain"> </span><span class="t-keyword">state</span><span class="t-plain">.original_cards || all(
+                flatten(pluck(</span><span class="t-keyword">state</span><span class="t-plain">.nav.parts, </span><span class="t-string">&quot;chapters&quot;</span><span class="t-plain">)),
+                |c| valid_card(c),
+            ) </span><span class="t-keyword">else</span><span class="t-plain"> invalid-card;
     </span><span class="t-keyword">update</span><span class="t-plain"> {
-        drafts: site_files(</span><span class="t-keyword">state</span><span class="t-plain">.pages, </span><span class="t-keyword">state</span><span class="t-plain">.nav, </span><span class="t-keyword">state</span><span class="t-plain">.book.theme, </span><span class="t-keyword">state</span><span class="t-plain">.book.runtime),
+        drafts: site_files(
+            </span><span class="t-keyword">state</span><span class="t-plain">.pages,
+            put(</span><span class="t-keyword">state</span><span class="t-plain">.nav, </span><span class="t-string">&quot;original_cards&quot;</span><span class="t-plain">, </span><span class="t-keyword">state</span><span class="t-plain">.original_cards),
+            </span><span class="t-keyword">state</span><span class="t-plain">.book.theme,
+            </span><span class="t-keyword">state</span><span class="t-plain">.book.runtime,
+        ),
         stage: </span><span class="t-string">&quot;rendered&quot;</span><span class="t-plain">,
     }
 }
@@ -335,16 +349,15 @@
             labels,
         )
     }
-}</span></code></pre></figure><p>The layout is a function of <code class="chip">tutorial-charts</code>: one varying field puts the states in a row, two in a grid, more in layers by depth. <code class="chip-words"><span>task</span> <span>check</span></code> writes the graphs again and holds <code class="chip">records/graphs/</code> to them, so a drawing never shows a graph the library no longer has.</p><h2 id="pages-from-components"><a class="anchor" href="#pages-from-components" aria-label="Link to this section">#</a>Pages from components</h2><p>The pages are JSX components of the package <code class="chip">tutorial-pages</code>, drawn by the language&#39;s renderer, which escapes every value it writes. Markdown is read into blocks and runs, never into HTML text, so a page holds only the markup its components write. A chapter&#39;s card on the start page:</p><figure class="code" data-lang="spec"><figcaption class="code-bar"><span>spec</span></figcaption><span class="code-copied" aria-live="polite"></span><button class="code-copy" type="button" aria-label="Copy the spec" data-done="Copied" data-failed="Not copied: the text is selected, copy it with your keys">Copy</button><pre tabindex="0"><code><span class="t-doc">/// A chapter as a card of the start page.</span><span class="t-plain">
+}</span></code></pre></figure><p>The layout is a function of <code class="chip">tutorial-charts</code>: one varying field puts the states in a row, two in a grid, more in layers by depth. <code class="chip-words"><span>task</span> <span>check</span></code> writes the graphs again and holds <code class="chip">records/graphs/</code> to them, so a drawing never shows a graph the library no longer has.</p><h2 id="pages-from-components"><a class="anchor" href="#pages-from-components" aria-label="Link to this section">#</a>Pages from components</h2><p>The pages are JSX components of the package <code class="chip">tutorial-pages</code>, drawn by the language&#39;s renderer, which escapes every value it writes. Markdown is read into blocks and runs, never into HTML text, so a page holds only the markup its components write. A chapter&#39;s card on the start page:</p><figure class="code" data-lang="spec"><figcaption class="code-bar"><span>spec</span></figcaption><span class="code-copied" aria-live="polite"></span><button class="code-copy" type="button" aria-label="Copy the spec" data-done="Copied" data-failed="Not copied: the text is selected, copy it with your keys">Copy</button><pre tabindex="0"><code><span class="t-doc">/// Project one chapter into a link and four ordered pieces of text.</span><span class="t-plain">
+</span><span class="t-keyword">fn</span><span class="t-plain"> chapter_view(c: </span><span class="t-type">ChapterCard</span><span class="t-plain">) -&gt; entaxis-ui::</span><span class="t-type">ChapterView</span><span class="t-plain"> {
+    eui_chapter(c.id, c.number, c.title, c.lead, c.minutes, c.href)
+}
+
+</span><span class="t-doc">/// The tutorial owns the list item. The web renderer in entaxis-ui-web.spec draws</span><span class="t-plain">
+</span><span class="t-doc">/// the link with the chapter title as its accessible name.</span><span class="t-plain">
 </span><span class="t-keyword">component</span><span class="t-plain"> </span><span class="t-type">Card</span><span class="t-plain">(c: </span><span class="t-type">ChapterCard</span><span class="t-plain">) {
-    &lt;li&gt;
-        &lt;a class=</span><span class="t-string">&quot;card&quot;</span><span class="t-plain"> href={c.href}&gt;
-            &lt;span class=</span><span class="t-string">&quot;card-no&quot;</span><span class="t-plain">&gt;{c.number}&lt;/span&gt;
-            &lt;span class=</span><span class="t-string">&quot;card-title&quot;</span><span class="t-plain">&gt;{c.title}&lt;/span&gt;
-            &lt;span class=</span><span class="t-string">&quot;card-lead&quot;</span><span class="t-plain">&gt;{c.lead}&lt;/span&gt;
-            &lt;span class=</span><span class="t-string">&quot;card-meta&quot;</span><span class="t-plain">&gt;{c.minutes}&lt;/span&gt;
-        &lt;/a&gt;
-    &lt;/li&gt;
+    &lt;li&gt;&lt;</span><span class="t-type">PortableChapter</span><span class="t-plain"> tree={chapter_view(c)}/&gt;&lt;/li&gt;
 }</span></code></pre></figure><p>The style sheet names tokens, and the tokens are numbers. The rule <code class="chip">low-contrast</code> computes the contrast ratio of the Web Content Accessibility Guidelines (WCAG) for every pair the design lists, in both colour schemes, and refuses text under 4.5 to 1 and any other mark under 3 to 1:</p><figure class="code" data-lang="spec"><figcaption class="code-bar"><span>spec</span></figcaption><span class="code-copied" aria-live="polite"></span><button class="code-copy" type="button" aria-label="Copy the spec" data-done="Copied" data-failed="Not copied: the text is selected, copy it with your keys">Copy</button><pre tabindex="0"><code><span class="t-doc">/// One colour channel, 0 to 255, as linear light (wcag21, relative luminance).</span><span class="t-plain">
 </span><span class="t-keyword">fn</span><span class="t-plain"> linear_channel(c: </span><span class="t-type">Number</span><span class="t-plain">) -&gt; </span><span class="t-type">Number</span><span class="t-plain"> {
     </span><span class="t-keyword">if</span><span class="t-plain"> c / </span><span class="t-number">255</span><span class="t-plain"> &lt;= </span><span class="t-number">0.04045</span><span class="t-plain"> { c / </span><span class="t-number">255</span><span class="t-plain"> / </span><span class="t-number">12.92</span><span class="t-plain"> } </span><span class="t-keyword">else</span><span class="t-plain"> { pow((c / </span><span class="t-number">255</span><span class="t-plain"> + </span><span class="t-number">0.055</span><span class="t-plain">) / </span><span class="t-number">1.055</span><span class="t-plain">, </span><span class="t-number">2.4</span><span class="t-plain">) }
