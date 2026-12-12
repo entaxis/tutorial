@@ -30,8 +30,20 @@ systems in entaxis too, in `spec/tools.spec`, which start `entaxis-systems` and 
 the vendor packages in `spec/vendors/`. There are no scripts: each task runs one of these systems
 with `entaxis-systems run ... --execute`.
 
-- `task build` writes `site/`. The start page uses the [Entaxis UI chapter definition](spec/entaxis-ui.spec)
-  and its [web renderer](spec/entaxis-ui-web.spec). Both are included here and use the same release as the tutorial.
+## Page layouts
+
+Start in [the page definition](spec/tutorial/page.spec). `tutorial_page` composes the common
+frame. `overview_view` lays out the introduction and chapter lists. `reading_view` places the
+chapter navigation, article, pager and outline. `tutorial_layouts` sets the tracks and breakpoints.
+
+- `task pages` writes `build/pages.json` from the checked production. Each entry contains the
+  source page and a resolved tree of [Entaxis UI nodes](spec/entaxis-ui/page.spec).
+  A renderer walks the children in reading order. An upper width of zero is the default.
+  A track of zero takes a share of the remaining width. A track of −1 hides that child.
+- `task build` writes `site/` from that same edition. [DrawNode](spec/pages.spec) chooses
+  accessible elements. [The stylesheet translator](spec/tutorial/page-style.spec) emits the
+  layout rules. The web host supplies document metadata, search, the menu and rich content.
+  [Chapter links](spec/entaxis-ui.spec) keep their [web binding](spec/entaxis-ui-web.spec).
 - `task original-cards` writes the same book with the original chapter links to `build/original/`.
   Compare `build/original/index.html#chapters` with `site/index.html#chapters`. The two editions
   keep the same chapter records, addresses and scripts. The new link takes its name from the title

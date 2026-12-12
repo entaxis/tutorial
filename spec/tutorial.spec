@@ -64,6 +64,7 @@ system Production {
         chapters: List<ReadPage> = [];
         nav: tutorial-pages::Nav? = null;
         pages: List<tutorial-pages::Page> = [];
+        edition: ReaderEdition? = null;
         drafts: Map<String> = {};
         findings: List<tutorial-design::Finding> = [];
         files: Map<String> = {};
@@ -128,6 +129,7 @@ system Production {
 
     /// Draw every page and the style sheet, as drafts.
     operation render() {
+        let edition = reader_edition(state.pages, state.nav);
         require state.stage == "composed" else out-of-order;
         require all(
                     flatten(pluck(state.nav.parts, "chapters")),
@@ -138,13 +140,19 @@ system Production {
                     flatten(pluck(state.nav.parts, "chapters")),
                     |c| valid_card(c),
                 ) else invalid-card;
+        // The source stages already name duplicate pages and anchors. Their scenarios inspect
+        // drafts to preserve the original diagnostic, and publish refuses the invalid book.
+        require !no_finding(state.findings, "duplicate-page")
+                    || !no_finding(state.findings, "duplicate-anchor")
+                    || supported_edition(edition) else unsupported-page;
         update {
             drafts: site_files(
-                state.pages,
+                edition,
                 put(state.nav, "original_cards", state.original_cards),
                 state.book.theme,
                 state.book.runtime,
             ),
+            edition: if len(state.findings) == 0 { edition } else { null },
             stage: "rendered",
         }
     }
@@ -277,6 +285,16 @@ system Production {
         step publish();
         expect {
             state.findings == [];
+            state.edition.schema == "entaxis:pages/1";
+            pluck(pluck(state.edition.pages, "page"), "path") == pluck(state.pages, "path");
+            pluck(state.edition.pages[0].root.children[2].children, "id")
+                == ["introduction", "chapters", "closing"];
+            all(
+                slice(state.edition.pages, 1, len(state.edition.pages)),
+                |v| pluck(v.root.children[2].children, "id") == ["rail", "content", "outline"]
+                    && pluck(v.root.children[2].children[1].children, "id")
+                        == ["article", "neighbours"],
+            );
             contains(state.files["index.html"], "data-eui=\"chapter\"");
             contains(state.files["style.css"], ".eui-card");
             keys(state.files)
@@ -300,7 +318,11 @@ system Production {
         step publish();
         expect {
             state.findings == [];
-            contains(state.files["index.html"], "<li><a class=\"card\"");
+            contains(
+                state.files["index.html"],
+                "<li data-eui-id=\"item-" + state.nav.parts[0].chapters[0].id
+                    + "\"><a class=\"card\"",
+            );
             !contains(state.files["index.html"], "data-eui=");
             !contains(state.files["style.css"], ".eui-card");
         }
@@ -335,7 +357,7 @@ system Production {
         step render() refused(invalid-card-route);
         expect {
             card_route_problems(state.pages, state.nav) == ["chapter-path-mismatch"];
-            state.drafts == {} && state.files == {};
+            state.edition == null && state.drafts == {} && state.files == {};
         }
     }
 

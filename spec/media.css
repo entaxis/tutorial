@@ -1,27 +1,14 @@
-/* UXF-047: from 76rem the column "On this page" lists the sections; the list of chapters does not */
-@media (min-width: 76.01rem) {
-  .side .contents-sections { display: none; }
-}
-@media (max-width: 76rem) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .shell { grid-template-columns: var(--side) minmax(0, 1fr); }
-  .toc { display: none; }
-}
+/* The page projection supplies screen geometry and disclosure breakpoints. */
 @media (max-width: 54rem) {
-  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 1.25rem; }
   .main { padding-top: 1.2rem; }
   .top-in { padding: 0 1.25rem; gap: 1rem; }
-  .home { padding: 0 1.25rem 4rem; }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 3rem 0; }
-  .pager { grid-template-columns: 1fr; }
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .pager-next { grid-column: 1; }
+  .home { padding-bottom: 4rem; }
+  .hero { padding: 3rem 0; }
   .prose h2 .anchor, .prose h3 .anchor { display: none; }
 }
 /* UXF-008: below 64rem the parts and the chapters are in the menu of the bar on top */
 @media (max-width: 63.99rem) {
-  .top-nav, .side { display: none; }
-  .shell { grid-template-columns: minmax(0, 1fr); }
+  .top-nav { display: none; }
   .search { flex: 1 1 auto; max-width: 22rem; margin-left: auto; }
   .menu-button { display: inline-flex; }
   .search-results {
@@ -88,10 +75,6 @@
 /* UXF-007: no Copy button on paper */
 @media print {
   .code-copy, .code-copied { display: none; }
-}
-/* UXF-029: below 76rem a chapter's headings in a disclosure under its head */
-@media (max-width: 76rem) {
-  .page-toc { display: block; }
 }
 /* UXF-030: below 64rem the chapter the reader is in, on a line under the bar; the menu opens over
    it, and a section jumped to lands below it */
@@ -188,4 +171,25 @@ html:has(.top :focus) { scroll-padding-top: 0; }
     font-size: .875rem;
     font-weight: 700;
   }
+}
+
+/* At large text sizes the preference can change without a viewport resize.
+   Reserve room for search and keep the wordmark available to assistive technology. */
+.top-in { container-type: inline-size; }
+@container (max-width: 16em) {
+  .brand-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .menu-button { flex: 0 0 44px; }
+  .search-icon { display: none; }
+  .search-field { padding-inline: .35rem; }
+}
+@container (min-width: 24em) and (max-width: 46em) {
+  .top-nav { gap: .55rem; }
+  .brand-sub { display: none; }
 }

@@ -12,7 +12,8 @@ Each kind of source has its own place:
 | `spec/tutorial-outline.spec`, `spec/tutorial-outline/` | which pages exist, in which order and part, and which file holds each | entaxis |
 | `spec/markdown.spec` | the markdown reader and the code highlighter | entaxis |
 | `spec/design.spec`, `spec/design.css`, `spec/media.css` | the colour tokens and the contrast rule; the style sheet's rules | entaxis; CSS |
-| `spec/pages.spec` | the page components | entaxis, with JSX |
+| `spec/tutorial/page.spec` | the page layouts, reading order and links | entaxis |
+| `spec/pages.spec`, `spec/tutorial/page-style.spec` | the web elements and the rules that size them | entaxis, with JSX |
 | `spec/tutorial.spec`, `spec/tutorial/` | the stages, the rules and the scenarios that hold them | entaxis |
 | `spec/runner.spec`, `spec/runner.js`, `spec/runner.css` | the scenario runner: its data, page script and style | entaxis; JavaScript; CSS |
 | `spec/nav.js`, `spec/copy.js`, `spec/tutorial/search.spec` | the scripts of the bar on top (search, menu) and of the Copy buttons; the search index | JavaScript; entaxis |
@@ -81,7 +82,14 @@ The layout is a function of `tutorial-charts`: one varying field puts the states
 
 ## Pages from components
 
-The pages are JSX components of the package `tutorial-pages`, drawn by the language's renderer, which escapes every value it writes. Markdown is read into blocks and runs, never into HTML text, so a page holds only the markup its components write. A chapter's card on the start page:
+The production builds a tree for each page. Start with a chapter. Its row holds the chapter list, the article with the previous and next links, and the headings of this page.
+
+```spec excerpt=tutorial#reading-view
+```
+
+The row names the layout `reading` in `tutorial_layouts()`. At a width of 1280 the side columns take 264 and 216 units. The middle column gets the remaining space after the gaps. At 375 only the middle column remains. The chapter list moves into the menu and the article offers its own list of headings.
+
+Run `task pages` to see the trees in `build/pages.json`. The web renderer walks the same trees to write the site. Its JSX components escape the text of each heading and link. The start page repeats one card for every chapter.
 
 ```spec excerpt=tutorial-pages#card
 ```

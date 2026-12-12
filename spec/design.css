@@ -3,8 +3,6 @@
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-mono: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
   --radius: 14px;
-  --side: 16.5rem;
-  --toc: 13.5rem;
   --measure: 44rem;
   --grid: color-mix(in srgb, var(--ink) 7%, transparent);
   color-scheme: light dark;
@@ -91,14 +89,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .top-nav a:hover { color: var(--ink); }
 .top-nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 
-.shell {
-  display: grid;
-  grid-template-columns: var(--side) minmax(0, 1fr) var(--toc);
-  gap: 3.25rem;
-  max-width: 86rem;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
+/* Track sizes, maximum widths and breakpoints come from tutorial_layouts(). */
 .side, .toc {
   position: sticky;
   top: 3.9rem;
@@ -350,13 +341,7 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
 }
 .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.pager {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  max-width: var(--measure);
-  margin-top: 4rem;
-}
+.pager { margin-top: 4rem; }
 .pager a {
   display: flex;
   flex-direction: column;
@@ -370,16 +355,13 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
   transition: border-color .2s, transform .2s;
 }
 .pager a:hover { border-color: var(--accent); transform: translateY(-1px); }
-.pager-next { grid-column: 2; text-align: right; }
+.pager-next { text-align: end; }
 .pager-dir { color: var(--muted); font-size: .875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .pager-title { font: 600 1.1rem/1.3 var(--font-display); }
 
-.home { max-width: 78rem; margin: 0 auto; padding: 0 2rem 5rem; }
+.home { padding-bottom: 5rem; }
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 3.75rem;
   align-items: center;
   padding: 5.5rem 0 4.75rem;
 }
@@ -438,9 +420,6 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
 }
 .part-cards { margin: 2.4rem 0 0; }
 .cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -503,8 +482,6 @@ td code, th code { white-space: nowrap; overflow-wrap: normal; }
 
 /* UXF-012: one next step on the start page, and the first chapter card in the first screen */
 .hero {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);
-  gap: 3rem;
   padding: 2.25rem 0 1.75rem;
 }
 .hero h1 { margin: 0 0 1rem; font-size: clamp(2.4rem, 4.2vw, 3.3rem); line-height: 1.06; }

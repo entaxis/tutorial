@@ -39,6 +39,11 @@ markdown documents. content + structure must be seperated".
   or more, a size under `1em` only inside `max()` with a floor of `.875rem`. A code span is a chip
   (`Chip` in `pages.spec`, `code_words`): one word `<code class="chip">`, several
   `<code class="chip-words">` with a span per word, so it breaks at its spaces only.
+- `spec/tutorial/page.spec` defines both page trees and the responsive frames. Keep structural
+  layout, reading order and links there. `spec/entaxis-ui/page.spec` checks the projected nodes.
+  `task pages` exports the edition consumed by `Doc` to `build/pages.json`. The web adapters
+  are `DrawNode` in `spec/pages.spec` and `page_styles` in `spec/tutorial/page-style.spec`.
+  Preserve source diagnostics and test both sides of any changed breakpoint.
 - `spec/entaxis-ui.spec` holds the self-contained Entaxis UI chapter definition and typed
   projection. Keep it compatible with the pinned tutorial release. `spec/entaxis-ui-web.spec`
   owns the escaped link and card CSS. The tutorial still owns the list, routes and theme.

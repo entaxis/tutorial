@@ -15,11 +15,10 @@ use html, tutorial-markdown, tutorial-design, tutorial-outline, tutorial-runner,
 
 // Which component draws which (`refs` does not follow JSX):
 //
-//   Doc: a whole page
-//     TopBar: Mark, TopLink, Search, MenuIcon, Here, Contents > ContentsPart > ContentsItem
-//     HomeBody: Runs, Code, PartCards > Card > PortableChapter or OriginalCard, Blocks
-//     ChapterBody: Contents > ContentsPart > ContentsItem; PageToc; Blocks; Pager; Toc
-//     Foot
+//   Doc > DrawNode > Children below. Structure lives in tutorial/page.spec.
+//     Card > PortableChapter or OriginalCard
+//     HostLeaf > TopBar, Runs, Code, PageToc or Blocks
+//     TopBar > Mark, TopLink, Search, MenuIcon, Here and the compact menu
 //   Icon: the icon file, mark.svg
 //   Blocks > Block, by the block's kind:
 //     Heading, Para, ListBlock, Quote, Table: Runs > Run > Chip
@@ -107,7 +106,7 @@ struct ChapterCard {
 // excerpt doc
 /// A whole page: its head (title, description, icon, the one style sheet), then the bar, the page's
 /// body and the footer.
-component Doc(page: Page, nav: Nav) {
+component Doc(page: Page, nav: Nav, root: entaxis-ui::PageNode) {
     <doctype/>
     {"\n"}
     <html lang={nav.site.lang}>
@@ -123,15 +122,103 @@ component Doc(page: Page, nav: Nav) {
             <If test={page.runners > 0}><script src="runner/runner.js" defer="true"></script></If>
             <If test={page.codes > 0}><script src="copy.js" defer="true"></script></If>
         </head>
-        <body>
-            <a class="skip" href="#content">{nav.labels.skip}</a>
-            <TopBar page={page} nav={nav}/>
-            <If test={page.kind == "home"}><HomeBody page={page} nav={nav}/><Else><ChapterBody page={page} nav={nav}/></Else></If>
-            <Foot page={page} nav={nav}/>
+        <body data-eui-id={root.id}>
+            <DrawNode n={root} page={page} nav={nav}/>
         </body>
     </html>
 }
 // end doc
+
+/// Choose only known host elements. The projected document owns the order and nesting.
+fn node_tag(n:entaxis-ui::PageNode) -> String {
+    let role=default(n.role,"group");
+    if n.kind=="Text" {
+        default({heading:"h1",subheading:"h2",code:"code",paragraph:"paragraph",label:"span",body:"span"}[role],"span")
+    } else if contains(["Column","Row","Grid"],n.kind) {
+        default({main:"main",group:"div",navigation:"nav",complementary:"aside",header:"header",
+            section:"section",article:"article",footer:"footer",list:"ol",item:"li",paragraph:"p",document:"document"}[role],"div")
+    } else {n.kind}
+}
+
+/// Empty tokens carry no class. Never take element or attribute names from content.
+fn theme_style(n:entaxis-ui::PageNode) -> String? {
+    if default(n.style,"")=="" {null} else {n.style}
+}
+
+/// All element bindings below use the host's escaped JSX positions.
+component Children(n: entaxis-ui::PageNode, page: Page, nav: Nav) {
+    <Each of={default(n.children, [])} as="child"><DrawNode n={child} page={page} nav={nav}/></Each>
+}
+
+/// A role selects the accessible element. Layout names bind the generated rules.
+component DrawNode(n: entaxis-ui::PageNode, page: Page, nav: Nav) {
+    let tag = node_tag(n);
+    let skin = theme_style(n);
+    let binding = default(n.layout, null);
+    let name = default(n.label, null);
+    let bound = if let.binding == null { null } else { n.id };
+    let here = if default(n.current, false) { "page" } else { null };
+    <If test={let.tag == "document"}><Children n={n} page={page} nav={nav}/></If>
+    <If test={let.tag == "Slot"}><HostLeaf n={n} page={page} nav={nav}/></If>
+    <If test={let.tag == "Card"}>
+        <If test={default(nav.original_cards, false)}>
+            <OriginalCard c={original_chapter(nav, n.card)}/>
+            <Else><PortableChapter tree={n.card}/></Else>
+        </If>
+    </If>
+    <If test={let.tag == "Link"}>
+        <a class={let.skin} href={n.href} data-eui-id={let.bound} data-eui-layout={let.binding} aria-current={let.here}><If test={default(n.text, "") != ""}>{n.text}</If><Children n={n} page={page} nav={nav}/></a>
+    </If>
+    <If test={let.tag == "h1"}><h1 data-eui-id={let.bound} data-eui-layout={let.binding}>{n.text}</h1></If>
+    <If test={let.tag == "h2"}><h2 class={let.skin} data-eui-id={let.bound} data-eui-layout={let.binding}>{n.text}</h2></If>
+    <If test={let.tag == "paragraph"}><p class={let.skin} data-eui-id={let.bound} data-eui-layout={let.binding}>{n.text}</p></If>
+    <If test={let.tag == "code"}><code data-eui-id={let.bound} data-eui-layout={let.binding}>{n.text}</code></If>
+    <If test={let.tag == "span"}><span class={let.skin} data-eui-id={let.bound} data-eui-layout={let.binding}>{n.text}</span></If>
+    <If test={let.tag == "main"}>
+        <main id={n.id} class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></main>
+    </If>
+    <If test={let.tag == "div"}>
+        <div class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></div>
+    </If>
+    <If test={let.tag == "aside"}>
+        <aside class={let.skin} aria-label={let.name} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></aside>
+    </If>
+    <If test={let.tag == "section"}>
+        <section id={n.id} class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></section>
+    </If>
+    <If test={let.tag == "article"}>
+        <article class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></article>
+    </If>
+    <If test={let.tag == "header"}>
+        <header class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></header>
+    </If>
+    <If test={let.tag == "footer"}>
+        <footer class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></footer>
+    </If>
+    <If test={let.tag == "ol"}>
+        <ol class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></ol>
+    </If>
+    <If test={let.tag == "li"}>
+        <li class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></li>
+    </If>
+    <If test={let.tag == "nav"}>
+        <nav class={let.skin} aria-label={let.name} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></nav>
+    </If>
+    <If test={let.tag == "p"}>
+        <p class={let.skin} data-eui-id={n.id} data-eui-layout={let.binding}><Children n={n} page={page} nav={nav}/></p>
+    </If>
+}
+
+/// The browser owns search, its menu, disclosure and formatted document content.
+/// Leaves have no authority over the placement or order of their neighbours.
+component HostLeaf(n: entaxis-ui::PageNode, page: Page, nav: Nav) {
+    <If test={n.slot == "toolbar"}><TopBar page={page} nav={nav}/></If>
+    <If test={n.slot == "lead"}><Runs rs={page.lead}/></If>
+    <If test={n.slot == "showcase"}><Code b={page.showcase} labels={nav.labels}/></If>
+    <If test={n.slot == "note"}><Runs rs={page.note}/></If>
+    <If test={n.slot == "outline"}><PageToc page={page} nav={nav} node={n}/></If>
+    <If test={n.slot == "blocks"}><Blocks bs={page.blocks} labels={nav.labels}/></If>
+}
 
 /// The mark as the icon file of the site, on a tile of the brand's ink so it reads on light and dark
 /// tabs alike: the brackets and the dot in the dark scheme's ink and accent.
@@ -219,57 +306,19 @@ component TopLink(p: NavPart, page: Page) {
     <a href={p.href} aria-current={let.here}>{p.title}</a>
 }
 
-/// The start page: the title, its line and the one next step, the first chapter, beside the first
-/// example and its note; then every chapter as a card, part by part; then the rest of the start
-/// text (UXF-012).
-component HomeBody(page: Page, nav: Nav) {
-    <main id="content" class="home">
-        <section class="hero">
-            <div class="hero-text">
-                <h1>{page.title}</h1>
-                <p class="tagline"><Runs rs={page.lead}/></p>
-                <p class="cta"><a class="btn btn-primary" href={nav.first.href}>{nav.labels.start}</a></p>
-            </div>
-            <If test={page.showcase != null}>
-                <div class="hero-code">
-                    <Code b={page.showcase} labels={nav.labels}/>
-                    <If test={len(page.note) > 0}><p class="hero-note"><Runs rs={page.note}/></p></If>
-                </div>
-            </If>
-        </section>
-        <section id="chapters" class="parts">
-            <h2 class="parts-title">{nav.labels.chapters}</h2>
-            <Each of={nav.parts} as="p"><PartCards p={p} original={default(nav.original_cards, false)}/></Each>
-        </section>
-        <section class="home-prose prose"><Blocks bs={page.blocks} labels={nav.labels}/></section>
-    </main>
+/// Look up the input record for the original component.
+fn original_chapter(nav: Nav, card: entaxis-ui::ChapterView) -> ChapterCard {
+    find(flatten(pluck(nav.parts, "chapters")), |c| c.id == card.destination.id)
 }
 
-/// A part as cards of the start page.
-component PartCards(p: NavPart, original: Bool) {
-    <div class="part-cards">
-        <p class="part-title"><span class="part-no">{p.number}</span><span>{p.title}</span></p>
-        <ol class="cards">
-            <Each of={p.chapters} as="c">
-                <If test={original}>
-                    <OriginalCard c={c}/>
-                    <Else><Card c={c}/></Else>
-                </If>
-            </Each>
-        </ol>
-    </div>
-}
-
-/// The original list item remains selectable when building the site.
+/// The build-time rollback uses the original card inside the same list item.
 component OriginalCard(c: ChapterCard) {
-    <li>
-        <a class="card" href={c.href}>
-            <span class="card-no">{c.number}</span>
-            <span class="card-title">{c.title}</span>
-            <span class="card-lead">{c.lead}</span>
-            <span class="card-meta">{c.minutes}</span>
-        </a>
-    </li>
+    <a class="card" href={c.href}>
+        <span class="card-no">{c.number}</span>
+        <span class="card-title">{c.title}</span>
+        <span class="card-lead">{c.lead}</span>
+        <span class="card-meta">{c.minutes}</span>
+    </a>
 }
 
 // excerpt card
@@ -278,41 +327,14 @@ fn chapter_view(c: ChapterCard) -> entaxis-ui::ChapterView {
     eui_chapter(c.id, c.number, c.title, c.lead, c.minutes, c.href)
 }
 
-/// The tutorial owns the list item. The web renderer in entaxis-ui-web.spec draws
-/// the link with the chapter title as its accessible name.
-component Card(c: ChapterCard) {
-    <li><PortableChapter tree={chapter_view(c)}/></li>
-}
 // end card
-
-/// A chapter: the list of chapters, the text with its head, the pager, the headings to jump to.
-/// Each side column is a landmark named for what it holds (UXF-031); below 76rem, where the
-/// column of headings goes, the headings are in a disclosure under the head (UXF-029).
-component ChapterBody(page: Page, nav: Nav) {
-    <div class="shell">
-        <aside class="side" aria-label={nav.labels.contents}><Contents nav={nav} page={page}/></aside>
-        <main id="content" class="main">
-            <article class="prose">
-                <header class="chapter-head">
-                    <p class="kicker">{page.kicker}</p>
-                    <h1>{page.title}</h1>
-                    <p class="meta"><span>{page.minutes}</span><span>{page.words}</span></p>
-                </header>
-                <PageToc page={page} nav={nav}/>
-                <Blocks bs={page.blocks} labels={nav.labels}/>
-            </article>
-            <Pager page={page} nav={nav}/>
-        </main>
-        <aside class="toc" aria-label={nav.labels.on_this_page}><Toc page={page} nav={nav}/></aside>
-    </div>
-}
 
 /// The headings of a chapter in a disclosure under its head, closed until opened (UXF-029). The
 /// style sheet shows it below 76rem, where the column of headings beside the text goes; a
 /// keyboard opens it, no script needed.
-component PageToc(page: Page, nav: Nav) {
+component PageToc(page: Page, nav: Nav, node: entaxis-ui::PageNode) {
     <If test={len(page.toc) > 0}>
-        <details class="page-toc">
+        <details class="page-toc" data-eui-id={node.id} data-eui-layout={node.layout}>
             <summary>{nav.labels.on_this_page}</summary>
             <nav aria-label={nav.labels.on_this_page}>
                 <ol><Each of={page.toc} as="t"><li class={`toc-l${t.level}`}><a href={`#${t.id}`}>{t.text}</a></li></Each></ol>
@@ -343,38 +365,6 @@ component ContentsItem(c: ChapterCard, current: String, toc: List<TocEntry>) {
     let here = if c.id == current { "page" } else { null };
     let sections = if c.id == current { filter(toc, |t| t.level <= 2) } else { [] };
     <li><a href={c.href} aria-current={let.here}><span class="no">{c.number}</span><span>{c.title}</span></a><If test={len(let.sections) > 0}><ol class="contents-sections"><Each of={let.sections} as="t"><li><a href={`#${t.id}`}>{t.text}</a></li></Each></ol></If></li>
-}
-
-/// The chapters before and after this one.
-component Pager(page: Page, nav: Nav) {
-    <nav class="pager" aria-label={nav.labels.pager}>
-        <If test={page.prev != null}>
-            <a class="pager-prev" href={page.prev.href}><span class="pager-dir">{nav.labels.previous}</span><span class="pager-title">{page.prev.title}</span></a>
-        </If>
-        <If test={page.next != null}>
-            <a class="pager-next" href={page.next.href}><span class="pager-dir">{nav.labels.next}</span><span class="pager-title">{page.next.title}</span></a>
-        </If>
-    </nav>
-}
-
-/// The headings of a chapter, to jump to.
-component Toc(page: Page, nav: Nav) {
-    <If test={len(page.toc) > 0}>
-        <nav aria-label={nav.labels.on_this_page}>
-            <p class="toc-title">{nav.labels.on_this_page}</p>
-            <ol><Each of={page.toc} as="t"><li class={`toc-l${t.level}`}><a href={`#${t.id}`}>{t.text}</a></li></Each></ol>
-        </nav>
-    </If>
-}
-
-/// The footer: where the page was written and what produced it.
-component Foot(page: Page, nav: Nav) {
-    <footer class="foot">
-        <div class="foot-in">
-            <p><span>{nav.labels.written_in}</span><code>{page.source}</code><span>sha256</span><code>{page.digest}</code></p>
-            <p><span>{nav.labels.produced_by}</span><code>{nav.site.producer}</code><a href={nav.making.href}>{nav.making.title}</a></p>
-        </div>
-    </footer>
 }
 
 /// Blocks one after another.

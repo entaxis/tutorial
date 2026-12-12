@@ -22,16 +22,24 @@ fn card_route_problems(pages: List<tutorial-pages::Page>,
 /// the rules of each kind of block, the icon, the script of the bar on top with the search index it
 /// reads, the runner's files when a page holds a runner, and the script of the Copy buttons when a
 /// page holds a code block.
-fn site_files(pages: List<tutorial-pages::Page>, nav: tutorial-pages::Nav,
-    theme: tutorial-design::Theme, runtime: tutorial-runner::Runtime) -> Map<String> {
+fn site_files(edition: ReaderEdition, nav: tutorial-pages::Nav, theme: tutorial-design::Theme,
+    runtime: tutorial-runner::Runtime) -> Map<String> {
+    let pages = pluck(edition.pages, "page");
     from_entries(
-        entries(from_entries(map(pages, |p| {key: p.path, value: Doc(p, nav)})))
+        entries(
+            from_entries(
+                map(
+                    edition.pages,
+                    |view| {key: view.page.path, value: Doc(view.page, nav, view.root)},
+                ),
+            ),
+        )
             + [
                 {
                     key: "style.css",
                     value: style_sheet(
                         theme,
-                        [runner_css(), charts_css(), releases_css()]
+                        [runner_css(), charts_css(), releases_css(), page_styles(edition.layouts)]
                             + (if default(nav.original_cards, false) {
                                 []
                             } else {
