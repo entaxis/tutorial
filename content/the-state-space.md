@@ -48,7 +48,15 @@ It answers in JSON, one record per property. Part of the second:
 "actions": 4,
 ```
 
-`actions` counts the operations the search took, and `truncated` says whether a bound cut it short. The third record reads `"verdict": "violated"`, as its `expect` asks, with the five steps as its `counterexample`. The command exits 1 only when a verdict is not the expected one.
+`actions` counts the operations the search took. In this `check-model` result, `truncated` says whether a bound cut the search short. The third record reads `"verdict": "violated"`, as its `expect` asks, with the five steps as its `counterexample`. The command exits 1 only when a verdict is not the expected one.
+
+For a depth-limited search, inspect the graph as well as the summary.
+
+```sh
+entaxis-systems explore library/Branch --depth 2 --graph branch.json
+```
+
+The summary reports `holds` and `truncated: false` for six states. In `branch.json`, `graphs[0].bounds.by` is `"depth"` and `depth_reached` is 1. The search discovered states at depth 2 but left them unexpanded. The verdict covers only the requested depth.
 
 `check-model` also decides LTL formulas, which speak of each path on its own (`G F p`: `p` holds again and again along it), and a property can declare weak or strong fairness for operations, `fairness: {weak: ["return-north"]}`. Weak fairness leaves out the paths that skip such an operation for ever while it stays possible. `entaxis-systems test` runs every declared property with the scenarios, so these three are checked on every test run.
 

@@ -18,21 +18,26 @@ The library is placed in a browser page by a system that extends it:
 ```spec excerpt=library#placement
 ```
 
-A placement says where each part of a composition runs; it changes where the parts run, not what they do. This one puts the shelf and the desk into one unit, a place where parts run together. A unit runs on a host, a system of `synthesis` that says what the unit may do: `synthesis/BrowserPage` is a browser page. The unit's kind is `browser`; a unit can also be a `process` or a `deployment`. Its `view` names the controls a reader gets, each a button with the operation it calls and its input, and the parts the page shows. `synthesize` turns it into the request the page sends the interpreter:
+A placement says where each part of a composition runs. This one puts the shelf and desk together in a browser unit. The host, `synthesis/BrowserPage`, says what the unit may do. Its `view` names the parts to show and the operation and input for each button.
+
+## Run a page locally
+
+From the root of the tutorial checkout with the release installed as described in its README, run both commands. Open the address that the second command prints.
 
 ```sh
-entaxis-systems synthesize library/LibraryInBrowser --target browser --out unit
+entaxis-systems synthesize library/LibraryInBrowser --target browser --verify --page --out unit
+entaxis-systems serve-page unit
 ```
 
-That writes `unit/unit.json`: the 35 declarations of 6 packages the library reaches, cut from the checked world, the view, and the expected results with the commit of the build that computed them.
+`--verify` compares the results from the full world and the smaller world sent to the browser. The `--page` flag writes `index.html` and `entaxis_systems.wasm` alongside `unit.json`. Without it the directory contains only the unit description and a fresh directory has no page to serve.
 
 ## The interpreter as WebAssembly
 
-The module is the interpreter of release 0.7.0, built from the same commit as its binaries as WebAssembly: `lib/entaxis_systems.wasm` of the release archive, 12,140,386 bytes, and it imports nothing. This site carries that file, as base64 text in a script; the archive's `release.json` names its commit and its SHA-256. `entaxis-systems synthesize --target browser --page` writes it beside a page of your own, and `entaxis-systems serve-page` serves the two. The page calls four of its exports, `alloc`, `call`, `free` and `memory`; a request goes in as JSON and the answer comes back as JSON:
+Release 0.7.0 ships the interpreter as `lib/entaxis_systems.wasm`, built from the same Core commit as the command line. The archive's `release.json` records the commit, byte count and SHA-256. This site embeds the module as base64 text in a script. It uses four exports, `alloc`, `call`, `free` and `memory`, to send requests and read replies as JSON.
 
 | Request | Answer |
 |---|---|
-| `load` | keeps the unit's world: 6 packages, 35 declarations |
+| `load` | keeps the unit's world in memory |
 | `placed` | one scenario's row of the report the command line wrote |
 | `steps` | every command of a scenario, its answer, and the state of each part after it |
 | `session` | your steps from the start, each with its answer and the state |
