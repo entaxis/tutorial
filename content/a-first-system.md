@@ -1,10 +1,10 @@
 # A first system
 
-This chapter writes one system, a shelf in a library, and tests it.
+Build a library shelf with three copies of a book. Lend all three and check that the shelf refuses a fourth loan.
 
 ## A package and its world
 
-A package is one `.spec` file. Make a directory with two files in it:
+Create a directory called `library` with two files. Run the commands in this chapter from that directory.
 
 ```text
 library/
@@ -12,44 +12,49 @@ library/
   library.spec
 ```
 
-The world file names what every command loads: your file, and the two layers of the release your package builds on. `<release>` is the directory you unpacked it into, as an absolute path or one relative to the world file:
+Copy the following into `entaxis.world.yaml`. Replace both occurrences of `<release>` with the path to the unpacked release directory. You can use an absolute path or one relative to the world file.
 
 ```yaml
 format: entaxis:systems-world/1
 roots: [library.spec, <release>/systems/specs/pillars, <release>/systems/specs/std]
 ```
 
-The package file opens with its name, the packages it uses, and its domain:
+For `library.spec`, copy the next three code blocks into the same file, in order. The first names the package, its dependencies and its domain.
 
 ```spec excerpt=library#package
 ```
 
-`use` makes the declarations of other packages readable here: `economics`, a pillar (a base package for one science), and `synthesis`, the package of the standard library that places systems, which [Run it in your browser](run-it-in-your-browser.html) needs. `::` reads a name of another package. A package of your own needs neither: with no `use` line and `domain lending;`, it loads on its own.
+The `use` line makes two packages available. The shelf uses the `exchange` domain from `economics`. A later chapter uses `synthesis` to [run the library in a browser](run-it-in-your-browser.html). The `::` in `economics::exchange` reads a name from another package.
 
-A domain is an area of knowledge, and it only sorts systems. `domain lending within economics::exchange` puts the area `lending` under the area `exchange` of `economics`, which the pillar sums up as "parties trading goods, services and money": a loan is such a trade. `#[domain(lending)]` on a system places it there, and `check` refuses a system without a domain. Every problem `check` prints carries a code, this one ES101. It also wants a `///` line, the summary, above the package, each domain and each system: without one it prints ES101 too. Every command below runs in this directory and finds the world file by itself.
+The domain groups systems by subject. The `///` lines describe the package and its domain. Keep them when you copy the code. A missing summary or a system without a domain gives the diagnostic ES101.
 
 ## The shelf
 
-A shelf owns some copies of one title and lends them out. `copies` is a param: it is fixed for one shelf, and `#[source(tuned)]` says where the number comes from: someone chose it, it was not measured or taken from a document ([Functions and unknowns](functions-and-unknowns.html) shows the other sources). `on_loan` is state: it changes. The invariant says what must hold in every state. It does not stop an operation, and `check` does not evaluate it. `test` fails any run that reaches a state where it does not hold, and the model checker of a later chapter searches for such a state. A measure is what the shelf reports: it is sampled during a run, and `#[aggregate(last)]` reports the last sample (`max`, `min` and `mean` report the largest, the smallest and the average). `port loans: offers lending` says the shelf offers the contract `lending` to whoever joins it. A contract lists the operations a system offers and what it promises about its state. `lending` is declared in the same file; the next chapter shows it and the joining. A shelf of your own can leave the port line out until then.
+Append this contract to `library.spec`. It names the two operations a shelf must offer and promises that the shelf will never lend more copies than it owns.
 
-```spec excerpt=library#shelf-head
+```spec excerpt=library#lending
 ```
+
+Append the complete `Shelf` system below the contract. The line `port loans: offers lending;` connects the shelf to the promise you just declared.
+
+```spec excerpt=library#shelf
+```
+
+The parameter `copies` stays fixed for a shelf. Its source, `tuned`, means someone chose the number. The state field `on_loan` changes with each loan or return. The invariant requires it to stay between zero and the number of copies.
+
+The measure `available` reports how many copies remain. `#[aggregate(last)]` selects the last sample of a run. Other choices include `max`, `min` and `mean`.
 
 ## Operations and refusals
 
-An operation changes the state. Each `require` states a condition; when it is false the operation is refused, and `else none-left` gives the refusal its name. A caller, a scenario or another system sees that name, not only that something failed. `update` lists the new values of the state fields the operation changes; a field it does not list keeps its value. The operations, and the scenarios after them, go inside the braces of `system Shelf`, below the port. These operations take no input; one that does declares it, `operation check-out(card: String)`, and a step passes it by name, `step check-out(card: "c-1")`.
+The `lend` operation first checks `state.on_loan < params.copies`. If that condition holds, `update` adds one to `on_loan`. Otherwise the operation refuses the loan with the reason `none-left` and leaves the state unchanged.
 
-```spec excerpt=library#shelf-ops
-```
+The `give-back` operation does the reverse. It refuses with `none-out` if there is nothing to return.
 
 ## Scenarios are the tests
 
-A scenario is a list of steps and the results they must give. `step lend() * 3` lends three times. `refused(none-left)` expects a refusal for that reason, so the scenario fails when the shelf refuses for any other one. After every step the invariants are checked, and `expect` checks the state and the measures at the end.
+In `lend-them-all`, `step lend() * 3` lends all three copies. The next step expects `refused(none-left)`. A different refusal fails the test. The final `expect` checks both the state and the measure.
 
-```spec excerpt=library#shelf-scenarios
-```
-
-The file holds two more scenarios, written the same way. `a-copy-comes-back` lends twice, gives one back and expects `state.on_loan == 1`. `nothing-to-give-back` expects `give-back()` refused `none-out` and `state.on_loan == 0`.
+The second scenario returns one of two borrowed copies. The third tries to return a copy to a full shelf. The test runner checks the invariant and the contract after every step.
 
 ## Run it
 
@@ -59,7 +64,7 @@ entaxis-systems test --system library/Shelf
 entaxis-systems simulate library/Shelf lend-them-all
 ```
 
-`library/Shelf` names the system `Shelf` of the package `library`, not a path. `check` loads the world, your package and the part of the standard library it uses, and prints every problem with its code and place. `test` runs the scenarios:
+`library/Shelf` selects the system `Shelf` in the package `library`. The first command checks the declarations. Look for `0 problem(s)` in the summary. The second runs the scenarios. These are the result lines from `test`.
 
 ```text
 ok   library/Shelf / lend-them-all
@@ -68,7 +73,7 @@ ok   library/Shelf / nothing-to-give-back
 3 scenario(s), 0 failed
 ```
 
-`simulate` prints one run as JSON: the params, the state at the end, the measures, and every step with what it gave. The fourth `lend` of `lend-them-all` reads, shortened:
+The last command prints the run as JSON. Look at the fourth step in `steps`. These fields show which check refused the loan.
 
 ```text
 {

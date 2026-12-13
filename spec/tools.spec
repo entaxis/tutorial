@@ -1051,7 +1051,7 @@ system ShelfSession {
 system ShelfDeploy {
     params {
         /// The image's tag.
-        image: String = "entaxis-tutorial/shelf:0.6.3";
+        image: String = "entaxis-tutorial/shelf:0.7.0";
         /// The directory the image is built from.
         context: String = "build/shelf-image";
         /// The record to write.
@@ -1204,7 +1204,7 @@ system ShelfDeploy {
             parts.session.since == "1796659871.046";
             parts.session.written;
             parts.session.record
-                == "library sha256:ab\n$ docker run entaxis-tutorial/shelf:0.6.3\n$ curl -s -X \
+                == "library sha256:ab\n$ docker run entaxis-tutorial/shelf:0.7.0\n$ curl -s -X \
                     POST $URL/loans\nnull (201)\n$ curl -s -X GET $URL/shelf\n{\"on_loan\":1} \
                     (200)\nserving\nserve: 1 command(s) replayed\n";
         }
@@ -1400,7 +1400,7 @@ system LibrarySession {
 system LibraryDeploy {
     params {
         /// The image's tag.
-        image: String = "entaxis-tutorial/library:0.6.3";
+        image: String = "entaxis-tutorial/library:0.7.0";
         /// The directory the image is built from.
         context: String = "build/library-image";
         /// The record to write.

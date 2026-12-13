@@ -28,7 +28,7 @@ That writes `unit/unit.json`: the 35 declarations of 6 packages the library reac
 
 ## The interpreter as WebAssembly
 
-The module is the interpreter of release 0.6.3, built from the same commit as its binaries as WebAssembly: `lib/entaxis_systems.wasm` of the release archive, 12,139,929 bytes, and it imports nothing. This site carries that file, as base64 text in a script; the archive's `release.json` names its commit and its SHA-256. `entaxis-systems synthesize --target browser --page` writes it beside a page of your own, and `entaxis-systems serve-page` serves the two. The page calls four of its exports, `alloc`, `call`, `free` and `memory`; a request goes in as JSON and the answer comes back as JSON:
+The module is the interpreter of release 0.7.0, built from the same commit as its binaries as WebAssembly: `lib/entaxis_systems.wasm` of the release archive, 12,140,386 bytes, and it imports nothing. This site carries that file, as base64 text in a script; the archive's `release.json` names its commit and its SHA-256. `entaxis-systems synthesize --target browser --page` writes it beside a page of your own, and `entaxis-systems serve-page` serves the two. The page calls four of its exports, `alloc`, `call`, `free` and `memory`; a request goes in as JSON and the answer comes back as JSON:
 
 | Request | Answer |
 |---|---|

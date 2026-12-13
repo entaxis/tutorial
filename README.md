@@ -11,7 +11,7 @@ added, changed and removed and the semantic difference of every package of the t
 
 Read it at https://entaxis.github.io/tutorial/. The workflow `.github/workflows/site.yml` checks
 and builds the site on every push and pull request, and publishes it from `main`. To build it
-yourself, unpack release 0.6.3 beside this checkout, as `../entaxis/dist/entaxis-0.6.3-x86_64-unknown-linux-gnu/` (the paths the Taskfile and
+yourself, unpack release 0.7.0 beside this checkout, as `../entaxis/dist/entaxis-0.7.0-x86_64-unknown-linux-gnu/` (the paths the Taskfile and
 `entaxis.world.yaml` name), and run `task check` and `task build`.
 
 How good the tutorial is for a newcomer is measured, not guessed: `task walkthrough` has a model
@@ -60,5 +60,5 @@ A new rule:
    it, and add its case to the scenario `a-broken-rule-is-refused` in `spec/tutorial.spec`.
 4. `task fmt`, `task walk-script`, `task build`, then `task check`.
 
-It needs the entaxis release 0.6.3 unpacked at `../entaxis/dist/` (or `ENTAXIS=<path>`) and
+It needs the entaxis release 0.7.0 unpacked at `../entaxis/dist/` (or `ENTAXIS=<path>`) and
 `task`.

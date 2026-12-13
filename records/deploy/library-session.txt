@@ -9,7 +9,7 @@ Checked out: 2 · Left on the shelf: 1 (200)
 $ curl -s -H "Accept: text/html" -d card=c-3 $FRONT/check-out
 Checked out: 3 · Left on the shelf: 0 (200)
 $ curl -s -H "Accept: text/html" -d card=c-4 $FRONT/check-out
-{"reason":"none-left"} (409)
+Checked out: 3 · Left on the shelf: 0 (409)
 $ curl -s -d card=c-4 $FRONT/check-out
 {"reason":"none-left"} (409)
 $ curl -s $BACK/shelf

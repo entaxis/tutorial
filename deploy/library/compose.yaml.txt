@@ -1,11 +1,11 @@
 services:
   back:
-    image: entaxis-tutorial/library:0.6.3
+    image: entaxis-tutorial/library:0.7.0
     command: [--closure, library, serve, --system, library/ShelfService, --host, 0.0.0.0, --port, "8080", --allow-host, back, --store, dir:/data]
     ports: ["${BACK_PORT:-8081}:8080"]
     volumes: [back-data:/data]
   front:
-    image: entaxis-tutorial/library:0.6.3
+    image: entaxis-tutorial/library:0.7.0
     command: [--closure, library-web, serve, --system, library-web/LibraryFront, --host, 0.0.0.0, --port, "8080", --allow-host, 127.0.0.1, --page, page, --store, dir:/data]
     ports: ["${FRONT_PORT:-8080}:8080"]
     volumes: [front-data:/data]

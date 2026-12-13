@@ -4,7 +4,7 @@ You write entaxis in a terminal and in an editor, and agents will use it too. Th
 
 ## The command line
 
-A release holds two programs. `entaxis-systems` checks, tests, formats, explores, model-checks and compares a world: 67 commands in 0.6.3. `entaxis-realize` writes what systems render and serves them: 13 commands, among them `simulate`, `serve` and `client`. [What you can do with it](what-you-can-do.html) maps the commands by task.
+A release holds two programs. `entaxis-systems` checks, tests, formats, explores, model-checks and compares a world: 67 commands in 0.7.0. `entaxis-realize` writes what systems render and serves them: 13 commands, among them `simulate`, `serve` and `client`. [What you can do with it](what-you-can-do.html) maps the commands by task.
 
 - **A world.** Each command loads the files the `-w` paths name, as in `entaxis-systems -w library.spec -w <release>/systems/specs/pillars -w <release>/systems/specs/std check`. Without `-w` it looks upward for `entaxis.world.yaml` and loads its `roots` ([A first system](a-first-system.html) shows one).
 - **Run records.** Every run writes its record under `.entaxis-run/`, or under the directory `ENTAXIS_RUN_HOME` names. They are for reading runs back (`metrics`, `metrics diff`); keep the directory out of version control.
@@ -38,7 +38,7 @@ completion          after params.copie: copies
 A folder with an `entaxis.world.yaml` is checked over the roots it names, like `entaxis-systems check` there. Any other folder is checked against the whole catalog the server was built with: the packages that come with a build of the language. `ENTAXIS_LSP_CATALOG` names another catalog.
 
 > [!NOTE]
-> Use `entaxis-dev-tools 0.4.3` with entaxis 0.6.3. The other chapters use the commands in entaxis 0.6.3.
+> Use `entaxis-dev-tools 0.4.3` with entaxis 0.6.3. Keep this pair in a separate directory for the editor. The other chapters use entaxis 0.7.0.
 
 ## Install the tools
 

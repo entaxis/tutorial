@@ -1,6 +1,6 @@
 # A page, and the library in two containers
 
-A placement says where the parts of a system run. This chapter gives the library a page in the browser, then splits it in two: a front end that serves the page and runs the desk, and a back end that runs the shelf, each in its own container, talking over HTTP. In release 0.6.3 these are two pieces of work. The placement is what the checks and searches read; the two containers are wired by hand, from the same packages.
+A placement says where the parts of a system run. This chapter gives the library a page in the browser, then splits it in two: a front end that serves the page and runs the desk, and a back end that runs the shelf, each in its own container, talking over HTTP. In release 0.7.0 these are two pieces of work. The placement is what the checks and searches read; the two containers are wired by hand, from the same packages.
 
 ## Placements
 
@@ -19,7 +19,7 @@ The library of the earlier chapters cannot be placed like this as it is, and the
 `explore` and `check-model` search those faults too, at each crossing. Give them the desk's operations and a card, with the `explore` block of [Contracts, ports and parts](contracts-and-parts.html). On `LibraryTwoProcesses`, `check-model` then finds a path of one step: a check-out whose `lent` is held on its way to the back. The desk has counted the book and the shelf has not, so the invariant that they agree breaks. The same search on `LibraryApart`, the library without its placement, answers `holds`: the faults come from the binding. The package `library-search` keeps that search as `TwoProcessesSearched`, with a property that expects the break. `entaxis-systems check-model library-search/TwoProcessesSearched` prints it: `"verdict": "violated"`, and a counterexample of one step whose `fault` is `delay` at `desk.lent`.
 
 > [!NOTE]
-> In release 0.6.3 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `check`, `synthesize`, `service` and the searches read: `check` refuses the carry across units, the searches take its faults. The containers do not use it.
+> In release 0.7.0 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `check`, `synthesize`, `service` and the searches read: `check` refuses the carry across units, the searches take its faults. The containers do not use it.
 
 ## A page
 
@@ -43,7 +43,7 @@ The desk binds its operations to form posts, and the library gets a query that d
 entaxis-realize <world> serve --system library-web/LibraryWeb --page page --port 8080
 ```
 
-Open `http://localhost:8080`. Each button posts its form, and the answer is the page again with the new counts. A refused check-out answers status 409 with its reason as JSON, such as `{"reason":"no-card"}` for a check-out without a card; in release 0.6.3 a browser gets that line too, not the page.
+Open `http://localhost:8080`. Each button posts its form. Try checking out a book without a card. The browser receives the page again with HTTP status 409 and the counts unchanged. A JSON client receives the same status with `{"reason":"no-card"}`. Add the card and try again to see the counts change.
 
 ## Front end and back end
 

@@ -1,7 +1,7 @@
 version: "3"
 
 vars:
-  ENTAXIS_VERSION: '{{.ENTAXIS_VERSION | default "0.6.3"}}'
+  ENTAXIS_VERSION: '{{.ENTAXIS_VERSION | default "0.7.0"}}'
   ENTAXIS: '{{.ENTAXIS | default (printf "../entaxis/dist/entaxis-%s-x86_64-unknown-linux-gnu" .ENTAXIS_VERSION)}}'
   ES: '{{.ENTAXIS}}/bin/entaxis-systems'
   ER: '{{.ENTAXIS}}/bin/entaxis-realize'
@@ -184,6 +184,6 @@ tasks:
       - task: build
 
   fmt:
-    desc: Rewrite the code packages in their canonical form. pages.spec and spec/examples/library-web.spec are left as written (the printer of 0.3.0 turned a JSX component into a yaml! block; that of 0.6.3 keeps it but moves their excerpt marks); the CSS and the JavaScript are files of their own.
+    desc: Rewrite the code packages in their canonical form. pages.spec and spec/examples/library-web.spec are left as written (the printer of 0.3.0 turned a JSX component into a yaml! block; that of 0.7.0 keeps it but moves their excerpt marks); the CSS and the JavaScript are files of their own.
     cmds:
       - '{{.ES}} fmt {{.CANONICAL}}'
