@@ -6,7 +6,7 @@ part tutorial;
 /// reads, the runner's files when a page holds a runner, and the script of the Copy buttons when a
 /// page holds a code block.
 fn site_files(pages: List<tutorial-pages::Page>, nav: tutorial-pages::Nav,
-    theme: tutorial-design::Theme, runtime: tutorial-runner::Runtime) -> Map<String> {
+    theme: tutorial-design::Theme, runtime: tutorial-runner::Runtime) -> Map<String, String> {
     from_entries(
         entries(from_entries(map(pages, |p| {key: p.path, value: Doc(p, nav)})))
             + [

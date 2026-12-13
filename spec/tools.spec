@@ -21,15 +21,13 @@ struct SpecFile {
 }
 
 /// A package file read: its side, path and place in the tree, the package it declares (empty for a
-/// part), the package it adds a part to (empty for a root file), and its text on the side before
-/// (empty on the release's side, which the world loads by name).
+/// part) and the package it adds a part to (empty for a root file).
 struct IndexEntry {
     side: String,
     file: String,
     path: String,
     package: String,
     part: String,
-    text: String,
 }
 
 /// A page of one side of a release record: its side, its file under `content/`, where it lies in
@@ -50,12 +48,6 @@ struct PackagePair {
     a: String,
     b: String,
     stub: Bool,
-}
-
-/// A file written before the differences run (rr_joins): its path and its text.
-struct JoinedFile {
-    path: String,
-    content: String,
 }
 
 /// The tree a side of a release record is read from: `b` the release, `a` the release before it.
@@ -98,30 +90,6 @@ examples rr_part {
     case("/// A.\npackage a;\n") => "";
 }
 
-/// A part's declarations: its text without its first line, which names the package.
-fn rr_part_body(text: String) -> String {
-    let ls = split(text, "\n");
-    join_with(slice(ls, 1, len(ls)), "\n")
-}
-
-examples rr_part_body {
-    case("part t;\n\nfn f() -> Int {\n    1\n}\n") => "\nfn f() -> Int {\n    1\n}\n";
-}
-
-/// A package as one file: its root file's text, then each part's declarations (rr_part_body), so
-/// one file holds what the package's files hold.
-fn rr_joined(root: String, parts: List<String>) -> String {
-    root + join_with(map(parts, |p| "\n" + rr_part_body(p)), "")
-}
-
-examples rr_joined {
-    case(
-        "package t;\n",
-        ["part t;\n\nfn f() -> Int {\n    1\n}\n"],
-    ) => "package t;\n\n\nfn f() -> Int {\n    1\n}\n";
-    case("package t;\n", []) => "package t;\n";
-}
-
 /// The root file of a package on one side, null when that side has none.
 fn rr_root(index: List<IndexEntry>, side: String, name: String) -> IndexEntry? {
     find(index, |e| e.side == side && e.package == name)
@@ -129,7 +97,7 @@ fn rr_root(index: List<IndexEntry>, side: String, name: String) -> IndexEntry? {
 
 /// The pairs a record compares, one per package name in order: the file of its root (the release's,
 /// else the one before), the release's side as the package of the world by its name, the side
-/// before as its root file (its parts joined to it, rr_joins), and a stub of the name in `none`
+/// before as its root file (the parts beside it are read with it), and a stub of the name in `none`
 /// where a side has none.
 fn rr_pairs(index: List<IndexEntry>, none: String) -> List<PackagePair> {
     map(
@@ -161,27 +129,6 @@ examples rr_pairs {
              {name: "x", file: "spec/x.spec", a: "w/a/spec/x.spec", b: "x", stub: false},
              {name: "y", file: "spec/y.spec", a: "w/none/y.spec", b: "y", stub: true},
          ];
-}
-
-/// The files written before the differences run: the root file of each package of the release
-/// before that has parts, as the whole package (rr_joined), in its place.
-fn rr_joins(index: List<IndexEntry>) -> List<JoinedFile> {
-    map(
-        filter(
-            index,
-            |e| e.side == "a" && e.package != "" && any(
-                index,
-                |p| p.side == "a" && p.part == e.package,
-            ),
-        ),
-        |e| {
-            path: e.path,
-            content: rr_joined(
-                e.text,
-                pluck(filter(index, |p| p.side == "a" && p.part == e.package), "text"),
-            ),
-        },
-    )
 }
 
 /// The title of a page: its first line, a level-one heading, without its mark; empty when it has
@@ -217,7 +164,8 @@ fn rr_page_status(a: PageFile?, b: PageFile?) -> String {
 }
 
 /// Every page of either side by file name, with its title and what became of it.
-fn rr_pages(pages: List<PageFile>, titles: Map<String>) -> List<tutorial-releases::PageRecord> {
+fn rr_pages(pages: List<PageFile>,
+    titles: Map<String, String>) -> List<tutorial-releases::PageRecord> {
     map(
         sorted(set(pluck(pages, "file"))),
         |f| {
@@ -247,20 +195,49 @@ examples rr_pages {
          ];
 }
 
-/// The world the differences run in: the roots the release's world file names, in its tree (a root
-/// outside the repository, `../`, is the same for every revision), then the pillars and std of the
-/// language release `dist`.
-fn rr_world(roots: List<String>, tree: String, dist: String) -> List<String> {
-    map(roots, |r| if startswith(r, "../") || startswith(r, "/") { r } else { rr_in(tree, r) })
+/// The world the differences run in: the roots the release's world file names inside the
+/// repository, in its tree; the same roots in the tree `before` (empty: none), so that what a
+/// package of the release before reads lies under a root, but with `spec` given by its file
+/// `design.css`, which stands for the directory without loading its packages a second time; then
+/// the catalog of the language release `dist`, the one the tutorial is built on now, for every
+/// revision: the files of its `domains` zone that `domains` names (separated by spaces), its
+/// pillars and its std. A root of the release's world file outside the repository (`../`, `/`)
+/// names the catalog of the language release that revision was built on, which the language of
+/// `dist` may no longer read: it is left out.
+fn rr_world(roots: List<String>, tree: String, before: String, dist: String,
+    domains: String) -> List<String> {
+    let inside = filter(roots, |r| !startswith(r, "../") && !startswith(r, "/"));
+    map(inside, |r| rr_in(tree, r))
+        + (if before == "" {
+            []
+        } else {
+            map(
+                inside,
+                |r| if r == "spec" { before + "/spec/design.css" } else { before + "/" + r },
+            )
+        })
+        + map(filter(split(domains, " "), |f| f != ""), |f| dist + "/systems/specs/domains/" + f)
         + [dist + "/systems/specs/pillars", dist + "/systems/specs/std"]
 }
 
 examples rr_world {
     case(
-        ["spec", "../d/x.spec"],
+        ["spec", "content", "../old/systems/specs/domains/x.spec"],
         "w/b",
+        "w/a",
         "../d",
-    ) => ["w/b/spec", "../d/x.spec", "../d/systems/specs/pillars", "../d/systems/specs/std"];
+        "x.spec a/y.spec",
+    ) => [
+             "w/b/spec",
+             "w/b/content",
+             "w/a/spec/design.css",
+             "w/a/content",
+             "../d/systems/specs/domains/x.spec",
+             "../d/systems/specs/domains/a/y.spec",
+             "../d/systems/specs/pillars",
+             "../d/systems/specs/std",
+         ];
+    case(["spec"], "", "", "d", "") => ["spec", "d/systems/specs/pillars", "d/systems/specs/std"];
 }
 
 /// A difference as the record keeps it: each operand of the work directory named after its side,
@@ -408,10 +385,16 @@ examples ss_answer {
     case("", 0) => " (000)";
 }
 
-/// The two lines a page of the desk shows, and its status.
+/// The two lines a page of the desk shows, and its status; an answer that is no page of the desk
+/// (neither line in it) as it came.
 fn ls_page(content: String, status: Int) -> String {
-    default(regex_find(content, "Checked out: [0-9]*"), [""])[0] + " · "
-        + ss_answer(default(regex_find(content, "Left on the shelf: [0-9]*"), [""])[0], status)
+    let out = regex_find(content, "Checked out: [0-9]*");
+    let left = regex_find(content, "Left on the shelf: [0-9]*");
+    if out == null && left == null {
+        ss_answer(content, status)
+    } else {
+        default(out, [""])[0] + " · " + ss_answer(default(left, [""])[0], status)
+    }
 }
 
 examples ls_page {
@@ -419,6 +402,7 @@ examples ls_page {
         "<p>Checked out: 2</p><p>Left on the shelf: 1</p>",
         200,
     ) => "Checked out: 2 · Left on the shelf: 1 (200)";
+    case("{\"reason\":\"none-left\"}", 409) => "{\"reason\":\"none-left\"} (409)";
 }
 
 /// A failed exchange as a line of the failures.
@@ -435,11 +419,9 @@ system Graphs {
     params {
         /// The directory of the records.
         out: String = "records/graphs";
-        /// The directory of the release's binaries.
-        bin: String = "";
     }
 
-    part cli: entaxis-cli::EntaxisSystems { bin: params.bin };
+    part cli: entaxis-cli::EntaxisSystems;
 
     part shelf: tutorial-charts::GraphRecord {
         from: params.out + "/shelf.raw.json",
@@ -522,9 +504,9 @@ system Graphs {
 
 /// The files of a release record of the tutorial: the world file of the release, the package files
 /// of `spec/` and the pages of `content/` of the release and of the one before, the package each
-/// file declares or adds a part to, the pairs to compare, the joined packages and the stubs a pair
-/// needs, and the record. A side is read from a tree a revision was written into, the release's
-/// from the working tree when it is being made.
+/// file declares or adds a part to, the pairs to compare and the stubs a pair needs, and the
+/// record. A side is read from a tree a revision was written into, the release's from the working
+/// tree when it is being made.
 #[domain(tutorial-upkeep)]
 system ReleaseFiles {
     effects fs, clock;
@@ -557,10 +539,8 @@ system ReleaseFiles {
         /// The pages whose title is read.
         reads: List<PageFile> = [];
         read: Int = 0;
-        titles: Map<String> = {};
+        titles: Map<String, String> = {};
         pairs: List<PackagePair> = [];
-        joins: List<JoinedFile> = [];
-        joined: Int = 0;
         stubs: List<String> = [];
         stubbed: Int = 0;
         /// When the record of the working tree is made, in seconds since 1970.
@@ -590,7 +570,7 @@ system ReleaseFiles {
     }
 
     /// The package files of `spec/` of one side, all levels down.
-    operation list(side: String) answers { entries: Map<String>, found: Bool }
+    operation list(side: String) answers { entries: Map<String, String>, found: Bool }
         via boundary::fs_list {
             path: rr_in(rr_dir(side, params.tree, params.before), "spec"),
             recursive: true,
@@ -609,7 +589,7 @@ system ReleaseFiles {
     }
 
     /// The pages of `content/` of one side, each with the digest of its text.
-    operation list-pages(side: String) answers { entries: Map<String>, found: Bool }
+    operation list-pages(side: String) answers { entries: Map<String, String>, found: Bool }
         via boundary::fs_list {
             path: rr_in(rr_dir(side, params.tree, params.before), "content"),
             recursive: false,
@@ -646,17 +626,15 @@ system ReleaseFiles {
                     path: state.files[state.at].path,
                     package: rr_package(text),
                     part: rr_part(text),
-                    text: if state.files[state.at].side == "a" { text } else { "" },
                 },
             ],
         }
     }
 
-    /// Pair the files by package; name the packages to join and to stub, and the pages to read.
+    /// Pair the files by package; name the packages to stub, and the pages to read.
     operation plan() {
         let pairs = rr_pairs(state.index, params.work + "/none");
         update {
-            joins: rr_joins(state.index),
             pairs: pairs,
             reads: rr_reads(state.pages),
             stubs: pluck(filter(pairs, |p| p.stub), "name"),
@@ -677,25 +655,6 @@ system ReleaseFiles {
                 state.reads[state.read].file,
                 rr_title(default(answer.content, "")),
             ),
-        }
-    }
-
-    /// Write the next package of the release before as one file, in place of its root file.
-    operation join() answers { ok: Bool }
-        via boundary::fs_write {
-            path: state.joins[state.joined].path,
-            content: state.joins[state.joined].content,
-        }
-    {
-        require state.joined < len(state.joins) else all-written;
-        update {
-            failures: state.failures
-                + (if default(answer.ok, true) {
-                    []
-                } else {
-                    ["cannot write " + state.joins[state.joined].path]
-                }),
-            joined: state.joined + 1,
         }
     }
 
@@ -782,9 +741,12 @@ system ReleaseRecord {
         rev: String = "";
         /// The repository of the tutorial.
         repo: String = ".";
-        /// The entaxis release the tutorial is built on: its binaries run every command, its
-        /// pillars and std join the world.
+        /// The entaxis release the tutorial is built on: its pillars, std and `domains` files join
+        /// the world of every revision (its binaries, first on the search path, run every command).
         dist: String = "";
+        /// The files of the release's `domains` zone the world needs, separated by spaces (the
+        /// Taskfile's DOMAIN_FILES).
+        domains: String = "";
         /// The directory of the records.
         out: String = "records/releases";
         /// The directory of the trees, the stubs and the runs of the differences.
@@ -802,7 +764,7 @@ system ReleaseRecord {
         work: params.work,
     };
 
-    part cli: entaxis-cli::EntaxisSystems { bin: params.dist + "/bin" };
+    part cli: entaxis-cli::EntaxisSystems;
 
     /// The record of the release `version`.
     scenario record {
@@ -824,11 +786,16 @@ system ReleaseRecord {
         step files.read-head() until parts.files.at >= len(parts.files.files);
         step files.plan();
         step files.read-page() until parts.files.read >= len(parts.files.reads);
-        step files.join() until parts.files.joined >= len(parts.files.joins);
         step files.stub() until parts.files.stubbed >= len(parts.files.stubs);
         step cli.diff-all(
             pairs: parts.files.pairs,
-            world: rr_world(parts.files.roots, parts.files.params.tree, params.dist),
+            world: rr_world(
+                parts.files.roots,
+                parts.files.params.tree,
+                parts.files.params.before,
+                params.dist,
+                params.domains,
+            ),
             home: params.work + "/run",
             at_once: params.at_once,
         ) when len(parts.files.pairs) > 0;
@@ -848,8 +815,8 @@ system ReleaseRecord {
     }
 
     /// A release made from the working tree against the tag before it, replayed from recorded
-    /// answers: a package kept (its part joined to its root file before), one removed and one
-    /// added, each against a stub; a page changed, one removed and one added.
+    /// answers: a package kept (with a part on the side before), one removed and one added, each
+    /// against a stub; a page changed, one removed and one added.
     scenario a-release-is-recorded {
         given { params: {version: "v0.2.0", prev: "v0.1.0", dist: "d"} }
         step cli.archive(
@@ -900,7 +867,6 @@ system ReleaseRecord {
         step files.read-page(content: "# Old\n", found: true);
         step files.read-page(content: "# Start\n\nText.\n", found: true);
         step files.read-page(content: "# New\n", found: true);
-        step files.join(ok: true);
         step files.stub(ok: true);
         step files.stub(ok: true);
         step cli.diff-all(
@@ -925,7 +891,13 @@ system ReleaseRecord {
                 },
             ],
             pairs: parts.files.pairs,
-            world: rr_world(parts.files.roots, parts.files.params.tree, params.dist),
+            world: rr_world(
+                parts.files.roots,
+                parts.files.params.tree,
+                parts.files.params.before,
+                params.dist,
+                params.domains,
+            ),
             home: params.work + "/run",
             at_once: params.at_once,
         );
@@ -943,11 +915,10 @@ system ReleaseRecord {
         step files.write(ok: true);
         expect {
             pluck(parts.files.pairs, "b") == ["build/release-record/none/gone.spec", "new", "t"];
-            parts.files.joins == [
-                {
-                    path: "build/release-record/a/spec/t.spec",
-                    content: "/// T.\npackage t;\n\n\nfn f() -> Int {\n    1\n}\n",
-                },
+            pluck(parts.files.pairs, "a") == [
+                "build/release-record/a/spec/gone.spec",
+                "build/release-record/none/new.spec",
+                "build/release-record/a/spec/t.spec",
             ];
             parts.files.stubs == ["gone", "new"];
             parts.files.written == "records/releases/v0.2.0.json";
@@ -990,7 +961,7 @@ system ShelfSession {
     }
 
     /// The first line: the digest of the package the image holds.
-    operation digest() answers { entries: Map<String>, found: Bool }
+    operation digest() answers { entries: Map<String, String>, found: Bool }
         via boundary::fs_list {
             path: "spec/examples",
             recursive: false,
@@ -1080,7 +1051,7 @@ system ShelfSession {
 system ShelfDeploy {
     params {
         /// The image's tag.
-        image: String = "entaxis-tutorial/shelf:0.3.0";
+        image: String = "entaxis-tutorial/shelf:0.6.3";
         /// The directory the image is built from.
         context: String = "build/shelf-image";
         /// The record to write.
@@ -1233,7 +1204,7 @@ system ShelfDeploy {
             parts.session.since == "1796659871.046";
             parts.session.written;
             parts.session.record
-                == "library sha256:ab\n$ docker run entaxis-tutorial/shelf:0.3.0\n$ curl -s -X \
+                == "library sha256:ab\n$ docker run entaxis-tutorial/shelf:0.6.3\n$ curl -s -X \
                     POST $URL/loans\nnull (201)\n$ curl -s -X GET $URL/shelf\n{\"on_loan\":1} \
                     (200)\nserving\nserve: 1 command(s) replayed\n";
         }
@@ -1294,7 +1265,7 @@ system LibrarySession {
     }
 
     /// The first line: the digests of the two packages the image holds.
-    operation digest() answers { entries: Map<String>, found: Bool }
+    operation digest() answers { entries: Map<String, String>, found: Bool }
         via boundary::fs_list {
             path: "spec/examples",
             recursive: false,
@@ -1429,7 +1400,7 @@ system LibrarySession {
 system LibraryDeploy {
     params {
         /// The image's tag.
-        image: String = "entaxis-tutorial/library:0.3.0";
+        image: String = "entaxis-tutorial/library:0.6.3";
         /// The directory the image is built from.
         context: String = "build/library-image";
         /// The record to write.

@@ -18,7 +18,7 @@ use tutorial-markdown;
 struct Runtime {
     commit: String,
     module: String,
-    units: Map<Unit>,
+    units: Map<String, Unit>,
 }
 
 /// A browser unit as `synthesize --target browser` wrote it (format § 13.7, Browser view): the
@@ -63,7 +63,7 @@ struct UnitControl {
     do: String,
     name: String?,
     summary: String?,
-    input: Map<Any>?,
+    input: Map<String, Any>?,
 }
 
 /// The steps a unit holds before a reader acts.
@@ -76,8 +76,8 @@ struct UnitHeld {
 /// type its system declares.
 #[open(true)]
 struct UnitStep {
-    parts: Map<Map<Any>>,
-    measures: Map<Any>,
+    parts: Map<String, Map<String, Any>>,
+    measures: Map<String, Any>,
 }
 
 /// The words of a runner (tutorial_labels, its `runner`).
@@ -230,7 +230,7 @@ fn runner_block(b: tutorial-markdown::Block, runtime: Runtime,
 // end runner-block
 /// The files a runner loads: its script, the browser units, and the interpreter as base64 text,
 /// each a script that sets one value; a page from the file system can load a script, not fetch.
-fn runner_files(runtime: Runtime) -> Map<String> {
+fn runner_files(runtime: Runtime) -> Map<String, String> {
     {
         "runner/runner.js": runner_js(),
         "runner/units.js": "self.ENTAXIS_UNITS = " + to_json(runtime.units) + ";\n",

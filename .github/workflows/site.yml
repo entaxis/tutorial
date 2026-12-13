@@ -9,8 +9,9 @@ on:
 permissions: {}
 
 env:
-  ENTAXIS_TAG: v0.3.0+core.f02aa549.systems.6928f15d
-  ENTAXIS_ARCHIVE: entaxis-0.3.0-x86_64-unknown-linux-gnu.tar.gz
+  ENTAXIS_VERSION: 0.6.3
+  ENTAXIS_TAG: v0.6.3+zigcore.159d0599.zigrealize.f1e2964d.systems.45b29609
+  ENTAXIS_SHA256: 93b3afc379e80e4ae686022601b76b9eb71e9bf71b6feaacdcb36c6307e05dd1
   TASK_TAG: v3.55.0
 
 concurrency:
@@ -34,9 +35,10 @@ jobs:
           set -eu
           mkdir -p entaxis/dist
           cd entaxis/dist
-          gh release download "$ENTAXIS_TAG" --repo entaxis/entaxis --pattern "$ENTAXIS_ARCHIVE" --pattern "$ENTAXIS_ARCHIVE.sha256"
-          sha256sum -c "$ENTAXIS_ARCHIVE.sha256"
-          tar -xzf "$ENTAXIS_ARCHIVE"
+          archive="entaxis-$ENTAXIS_VERSION-x86_64-unknown-linux-gnu.tar.gz"
+          gh release download "$ENTAXIS_TAG" --repo entaxis/entaxis --pattern "$archive"
+          echo "$ENTAXIS_SHA256  $archive" | sha256sum -c -
+          tar -xzf "$archive"
       - name: fetch task
         env:
           GH_TOKEN: ${{ github.token }}
@@ -92,9 +94,10 @@ jobs:
           set -eu
           mkdir -p entaxis/dist
           cd entaxis/dist
-          gh release download "$ENTAXIS_TAG" --repo entaxis/entaxis --pattern "$ENTAXIS_ARCHIVE" --pattern "$ENTAXIS_ARCHIVE.sha256"
-          sha256sum -c "$ENTAXIS_ARCHIVE.sha256"
-          tar -xzf "$ENTAXIS_ARCHIVE"
+          archive="entaxis-$ENTAXIS_VERSION-x86_64-unknown-linux-gnu.tar.gz"
+          gh release download "$ENTAXIS_TAG" --repo entaxis/entaxis --pattern "$archive"
+          echo "$ENTAXIS_SHA256  $archive" | sha256sum -c -
+          tar -xzf "$archive"
       - name: fetch task
         env:
           GH_TOKEN: ${{ github.token }}

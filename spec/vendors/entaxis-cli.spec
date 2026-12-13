@@ -1,8 +1,8 @@
 /// The entaxis command line, `entaxis-systems`, as an installed program: the state graph the model
 /// checker writes, the semantic difference of two packages as JSON, the build a binary is, and the
 /// files and the time of a commit, read by the binary's own git code. Which release runs is the
-/// directory of its binaries (`bin`), the only directory on the search path of each command it
-/// starts.
+/// first `entaxis-systems` on the search path the run started with: the language refuses a command
+/// whose environment sets `PATH`, so the caller puts the release's `bin/` first.
 package entaxis-cli;
 use computer-science, boundary;
 
@@ -25,16 +25,6 @@ fn ec_world(paths: List<String>) -> List<String> {
 examples ec_world {
     case([]) => [];
     case(["a", "b"]) => ["-w", "a", "-w", "b"];
-}
-
-/// The environment a command adds: the release's binaries as the only search path, when named.
-fn ec_env(bin: String) -> Map<String> {
-    if bin == "" { {} } else { {PATH: bin} }
-}
-
-examples ec_env {
-    case("") => {};
-    case("dist/bin") => {PATH: "dist/bin"};
 }
 
 /// The model checker writing the state graph of a system into a file.
@@ -123,11 +113,6 @@ examples ec_failure {
 system EntaxisSystems {
     effects exec;
 
-    params {
-        /// The directory of the release's binaries; empty: the search path the run started with.
-        bin: String = "";
-    }
-
     state {
         runs: Int = 0;
         /// The line `--version` printed: version, commit, kernel.
@@ -148,7 +133,7 @@ system EntaxisSystems {
         via boundary::exec {
             argv: ["entaxis-systems", "--version"],
             stdin: "",
-            env: ec_env(params.bin),
+            env: {},
         }
     {
         update {
@@ -168,7 +153,7 @@ system EntaxisSystems {
         via boundary::exec {
             argv: ec_check_model(world, system, graph),
             stdin: "",
-            env: ec_env(params.bin),
+            env: {},
         }
     {
         let exit = default(answer.exit, 0);
@@ -192,7 +177,7 @@ system EntaxisSystems {
         via boundary::exec_all {
             argvs: map(pairs, |p| ec_diff(world, home, p.a, p.b)),
             stdin: "",
-            env: ec_env(params.bin),
+            env: {},
             at_once: at_once,
         }
     {
@@ -219,7 +204,7 @@ system EntaxisSystems {
         via boundary::exec {
             argv: ec_commit_time(repo, commit),
             stdin: "",
-            env: ec_env(params.bin),
+            env: {},
         }
     {
         let at = if default(answer.exit, 1) == 0 {
@@ -239,7 +224,7 @@ system EntaxisSystems {
         via boundary::exec {
             argv: ec_archive(repo, rev, out),
             stdin: "",
-            env: ec_env(params.bin),
+            env: {},
         }
     {
         let exit = default(answer.exit, 0);

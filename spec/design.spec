@@ -31,12 +31,12 @@ struct Finding {
 /// The colour tokens of both schemes, each scheme's tokens by name, each colour its red, green and
 /// blue, 0 to 255.
 struct Theme {
-    light: Map<List<Int>>,
-    dark: Map<List<Int>>,
+    light: Map<String, List<Int>>,
+    dark: Map<String, List<Int>>,
 }
 
 /// The colours of the brand (brand): ink and teal, and their forms in dark mode.
-fn brand() -> Map<List<Int>> {
+fn brand() -> Map<String, List<Int>> {
     {
         ink: [11, 31, 42],
         teal: [15, 157, 134],
@@ -46,7 +46,7 @@ fn brand() -> Map<List<Int>> {
 }
 
 /// The colours of code, the same in both schemes: a code block stands on a dark ground in each.
-fn code_colours() -> Map<List<Int>> {
+fn code_colours() -> Map<String, List<Int>> {
     {
         code_ink: [226, 232, 238],
         code_muted: [140, 162, 180],
@@ -61,7 +61,7 @@ fn code_colours() -> Map<List<Int>> {
 
 /// The tokens of the light scheme: the brand's ink and teal on a warm white, the rest tuned around
 /// them and held to contrast by the production (contrast_findings).
-fn light_tokens() -> Map<List<Int>> {
+fn light_tokens() -> Map<String, List<Int>> {
     let b = brand();
     let c = code_colours();
     let white = [255, 255, 255];
@@ -103,7 +103,7 @@ fn light_tokens() -> Map<List<Int>> {
 }
 
 /// The tokens of the dark scheme: the brand's dark-mode ink and teal on a near-black ground.
-fn dark_tokens() -> Map<List<Int>> {
+fn dark_tokens() -> Map<String, List<Int>> {
     let b = brand();
     let c = code_colours();
     let ground = [6, 17, 24];
@@ -236,7 +236,7 @@ fn mark_pairs() -> List<List<String>> {
 
 /// The pairs of one scheme's tokens below the least contrast `least`, each a finding of the rule
 /// low-contrast; a token a pair names that the scheme lacks is a finding too.
-fn pair_findings(tokens: Map<List<Int>>, scheme: String, pairs: List<List<String>>,
+fn pair_findings(tokens: Map<String, List<Int>>, scheme: String, pairs: List<List<String>>,
     least: Number) -> List<Finding> {
     map(
         filter(
@@ -292,7 +292,7 @@ examples css_hex {
 }
 
 /// The tokens of one scheme as custom properties of the root, `_` in a name written `-`.
-fn custom_properties(tokens: Map<List<Int>>) -> String {
+fn custom_properties(tokens: Map<String, List<Int>>) -> String {
     css_rule(":root", map(keys(tokens), |k| ["--" + replace(k, "_", "-"), css_rgb(tokens[k])]))
 }
 

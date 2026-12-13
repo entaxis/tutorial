@@ -1,4 +1,4 @@
-library sha256:ae39a92296453d554890ff7977d190b0392a5e21217a797f5a29235107edaf06 library-web sha256:29a637892ef3e2dcb5e2095679055a6719a6116c85bfc116dd3b8f44b8016406
+library sha256:88439fcf9fe10c2ba7702a4136396cfb2517f386441169202de88dd2cd8c42ce library-web sha256:29a637892ef3e2dcb5e2095679055a6719a6116c85bfc116dd3b8f44b8016406
 $ docker compose up -d
 $ curl -s -H "Accept: text/html" $FRONT/
 Checked out: 0 · Left on the shelf: 3 (200)
@@ -9,7 +9,7 @@ Checked out: 2 · Left on the shelf: 1 (200)
 $ curl -s -H "Accept: text/html" -d card=c-3 $FRONT/check-out
 Checked out: 3 · Left on the shelf: 0 (200)
 $ curl -s -H "Accept: text/html" -d card=c-4 $FRONT/check-out
-Checked out: 3 · Left on the shelf: 0 (409)
+{"reason":"none-left"} (409)
 $ curl -s -d card=c-4 $FRONT/check-out
 {"reason":"none-left"} (409)
 $ curl -s $BACK/shelf

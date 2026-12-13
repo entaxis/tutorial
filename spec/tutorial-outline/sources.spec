@@ -1,7 +1,7 @@
 part tutorial-outline;
 
 /// The packages a text may cut its examples from, each with its own text as the world loaded it.
-fn tutorial_specs() -> Map<String> {
+fn tutorial_specs() -> Map<String, String> {
     from_entries(
         map(
             [
@@ -31,17 +31,17 @@ fn package_text(p: String) -> String {
 
 /// The state graphs the pages draw, by name: what `check-model --graph` wrote for a system of the
 /// library, one graph for each set of params its properties ask for (`task graphs`).
-fn tutorial_graphs() -> Map<tutorial-charts::GraphDoc> {
+fn tutorial_graphs() -> Map<String, tutorial-charts::GraphDoc> {
     {shelf: shelf_graph(), branch: branch_graph()}
 }
 
-/// The interpreter of the language built as WebAssembly for the browser, as base64 text: core at
-/// the commit of release 0.3.0, built by its recipe `task wasm` (`cargo build --profile browser
-/// --lib --target wasm32-unknown-unknown`, then `wasm-opt -O3`), home paths remapped. Pinned by its
-/// digest; `task module` writes it again. With it the browser units the runner runs (`task unit`).
+/// The interpreter of the language built as WebAssembly for the browser, as base64 text: the module
+/// the entaxis release ships beside its binaries (`lib/entaxis_systems.wasm`), of the commit of
+/// core its `release.json` names (`task module` copies both; `task check` holds them to the
+/// release). With it the browser units the runner runs (`task unit`).
 fn tutorial_runtime() -> tutorial-runner::Runtime {
     {
-        commit: "f02aa549db809671950878e455ccab2b8e1bf60a",
+        commit: entaxis_release().core,
         module: entaxis_systems_wasm(),
         units: {"library/LibraryInBrowser": library_in_browser_unit()},
     }
@@ -50,7 +50,7 @@ fn tutorial_runtime() -> tutorial-runner::Runtime {
 /// Files of the repository a page shows as they are, by path: the Dockerfiles of the shelf's image
 /// and the library's, the compose file of the library's two containers, and the sessions `task
 /// session` and `task library-session` recorded with them.
-fn tutorial_texts() -> Map<String> {
+fn tutorial_texts() -> Map<String, String> {
     {
         "deploy/shelf/Dockerfile.txt": shelf_dockerfile(),
         "records/deploy/shelf-session.txt": shelf_session(),
@@ -87,11 +87,16 @@ data-input library_in_browser_unit {
     file: "../runtime/library-in-browser.unit.json";
 }
 
-/// The interpreter as WebAssembly, as base64 text (tutorial_runtime). The module itself has the
-/// SHA-256 4bbde59cc8e63b9a2c535b940867ced279140081cff077602be33a5f187706d5 (6,679,380 bytes).
+/// The interpreter as WebAssembly, as base64 text (tutorial_runtime): the release's module, whose
+/// SHA-256 and size `release.json` names under `module`.
 data-input entaxis_systems_wasm {
     file: "../runtime/entaxis_systems.wasm.b64.txt";
-    digest: "5a02f6b27195f7eaad5dcbbb2f43dc949146b02b4b362700f5f28a3de7c32426";
+}
+
+/// The `release.json` of the entaxis release the tutorial is built on (`task module`): its version,
+/// its tag, the commits of core, realize and the catalog, and its interpreter module.
+data-input entaxis_release {
+    file: "../runtime/entaxis-release.json";
 }
 
 /// The Dockerfile of the shelf's image (`task image`).

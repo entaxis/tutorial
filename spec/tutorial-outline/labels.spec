@@ -38,7 +38,7 @@ struct CopyLabels {
     button: String,
     done: String,
     failed: String,
-    what: Map<String>,
+    what: Map<String, String>,
 }
 
 /// The words of the search's answers (nav.js): the field's hint, none found, one or many, the first

@@ -39,7 +39,7 @@ struct Block {
     id: String?,
     runs: List<Run>?,
     lang: String?,
-    attrs: Map<String>?,
+    attrs: Map<String, String>?,
     ordered: Bool?,
     items: List<List<Run>>?,
     tone: String?,

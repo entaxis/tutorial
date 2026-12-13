@@ -71,7 +71,7 @@ examples region {
 // excerpt excerpt
 /// The text an excerpt names, `<package>#<region>` or `<package>`, cut from the package's own files
 /// as the world loaded them. Null when the package or the region is not there.
-fn excerpt(ref: String, specs: Map<String>) -> String? {
+fn excerpt(ref: String, specs: Map<String, String>) -> String? {
     let src = default(specs[split(ref, "#")[0]], null);
     if src == null {
         null

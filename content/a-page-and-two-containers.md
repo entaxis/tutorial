@@ -1,6 +1,6 @@
 # A page, and the library in two containers
 
-A placement says where the parts of a system run. This chapter gives the library a page in the browser, then splits it in two: a front end that serves the page and runs the desk, and a back end that runs the shelf, each in its own container, talking over HTTP. In release 0.3.0 these are two pieces of work. The placement is what the checks and searches read; the two containers are wired by hand, from the same packages.
+A placement says where the parts of a system run. This chapter gives the library a page in the browser, then splits it in two: a front end that serves the page and runs the desk, and a back end that runs the shelf, each in its own container, talking over HTTP. In release 0.6.3 these are two pieces of work. The placement is what the checks and searches read; the two containers are wired by hand, from the same packages.
 
 ## Placements
 
@@ -19,7 +19,7 @@ The library of the earlier chapters cannot be placed like this as it is, and the
 `explore` and `check-model` search those faults too, at each crossing. Give them the desk's operations and a card, with the `explore` block of [Contracts, ports and parts](contracts-and-parts.html). On `LibraryTwoProcesses`, `check-model` then finds a path of one step: a check-out whose `lent` is held on its way to the back. The desk has counted the book and the shelf has not, so the invariant that they agree breaks. The same search on `LibraryApart`, the library without its placement, answers `holds`: the faults come from the binding. The package `library-search` keeps that search as `TwoProcessesSearched`, with a property that expects the break. `entaxis-systems check-model library-search/TwoProcessesSearched` prints it: `"verdict": "violated"`, and a counterexample of one step whose `fault` is `delay` at `desk.lent`.
 
 > [!NOTE]
-> In release 0.3.0 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `check`, `synthesize`, `service` and the searches read: `check` refuses the carry across units, the searches take its faults. The containers do not use it.
+> In release 0.6.3 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `check`, `synthesize`, `service` and the searches read: `check` refuses the carry across units, the searches take its faults. The containers do not use it.
 
 ## A page
 
@@ -43,7 +43,7 @@ The desk binds its operations to form posts, and the library gets a query that d
 entaxis-realize <world> serve --system library-web/LibraryWeb --page page --port 8080
 ```
 
-Open `http://localhost:8080`. Each button posts its form, and the answer is the page again with the new counts. A refused check-out shows the page unchanged, with status 409.
+Open `http://localhost:8080`. Each button posts its form, and the answer is the page again with the new counts. A refused check-out answers status 409 with its reason as JSON, such as `{"reason":"no-card"}` for a check-out without a card; in release 0.6.3 a browser gets that line too, not the page.
 
 ## Front end and back end
 
@@ -66,19 +66,19 @@ Both containers run one image: the release's `entaxis-realize`, the packages `li
 ```dockerfile file=deploy/library/Dockerfile.txt
 ```
 
-The compose file starts the back with the shelf service and the front with the page. The front reaches the back by its service name, `http://back:8080`, the default of `ShelfOverHttp`'s `url`. Each container keeps its commands in its own volume:
+The compose file starts the back with the shelf service and the front with the page. The front reaches the back by its service name, `http://back:8080`, the default of `ShelfOverHttp`'s `url`. A server answers a request that changes state only for its own addresses or a host `--allow-host` names, so the back admits `back`, the name the front calls it by, and the front `127.0.0.1`, where the published port is reached. Each container keeps its commands in its own volume:
 
 ```yaml file=deploy/library/compose.yaml.txt
 ```
 
 ## A session with both
 
-`task library-session` starts both containers, uses the page the way a browser does, restarts them, stops the back for one check-out, and removes them. For each page answer it shows the two lines the page draws. `$FRONT` and `$BACK` are the two published ports.
+`task library-session` starts both containers, uses the page the way a browser does, restarts them, stops the back for one check-out, and removes them. For each page answer it shows the two lines the page draws, and an answer that is no page as it came. `$FRONT` and `$BACK` are the two published ports.
 
 ```text file=records/deploy/library-session.txt
 ```
 
-- The fourth check-out is refused at the front because the back refused it: 409, with the page unchanged for a browser and `{"reason":"none-left"}` for a client that asks for JSON.
+- The fourth check-out is refused at the front because the back refused it: 409 and `{"reason":"none-left"}`, for a browser as for a client that asks for JSON.
 - The back holds the truth: its own answer, 2 copies on loan after the check-in, matches the page.
 - After `docker compose restart` both replay their commands from their volumes, and the counts are the same.
 - With the back stopped, a check-out is refused `unreachable` and nothing is counted. Once the back is up again, the same check-out goes through.

@@ -42,12 +42,12 @@ struct Book {
     parts: List<BookPart>,
     files: List<String>,
     theme: tutorial-design::Theme,
-    specs: Map<String>,
+    specs: Map<String, String>,
     runtime: tutorial-runner::Runtime,
-    graphs: Map<tutorial-charts::GraphDoc>,
+    graphs: Map<String, tutorial-charts::GraphDoc>,
     releases: List<tutorial-releases::ReleaseRecord>,
     release_files: List<String>?,
-    texts: Map<String>,
+    texts: Map<String, String>,
 }
 
 /// What the site is called, the chapter that explains how it is made, and the words its pages put

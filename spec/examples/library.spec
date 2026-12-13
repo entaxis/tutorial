@@ -82,7 +82,7 @@ system Shelf {
         expect {
             state.on_loan == 3;
             measures.available == 0;
-        // end shelf-scenarios
+            // end shelf-scenarios
         }
     }
 
@@ -207,7 +207,7 @@ system Branch {
         step lend-north() refused(keep-one);
         expect {
             state.north == 2 && state.south == 2;
-        // end branch-scenarios
+            // end branch-scenarios
         }
     }
 

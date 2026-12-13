@@ -25,7 +25,7 @@ struct GraphDoc {
 /// and a field's are of the type the system declares, so any.
 #[open(true)]
 struct Graph {
-    params: Map<Any>,
+    params: Map<String, Any>,
     states: GraphStates,
     fields: List<GraphField>,
     edges: List<Int>,
@@ -289,7 +289,7 @@ fn counterexample(g: Graph) -> GraphVerdict? {
 
 /// The graph a graph block names: of the record `name=<record>`, the graph built with the params
 /// the block's other attributes give (none: the graph of no params). Null when there is none.
-fn graph_named(attrs: Map<String>, graphs: Map<GraphDoc>) -> Graph? {
+fn graph_named(attrs: Map<String, String>, graphs: Map<String, GraphDoc>) -> Graph? {
     let doc = default(graphs[default(attrs.name, "")], null);
     let want = filter(entries(attrs), |e| e.key != "name");
     if doc == null {
@@ -306,7 +306,7 @@ fn graph_named(attrs: Map<String>, graphs: Map<GraphDoc>) -> Graph? {
 }
 
 /// The words of a graph block's info string after `graph`, as written: `branch keep=0`.
-fn graph_words(attrs: Map<String>) -> String {
+fn graph_words(attrs: Map<String, String>) -> String {
     join_with(
         map(entries(attrs), |e| if e.key == "name" { e.value } else { e.key + "=" + e.value }),
         " ",
@@ -317,7 +317,7 @@ fn graph_words(attrs: Map<String>) -> String {
 /// A graph block (a code block of the language `graph` naming `name=<record>` and the params) as
 /// the drawing of that state graph (a Drawing), named after the record and the params
 /// (`branch-keep-0`); a block naming no graph stays the code block it is.
-fn graph_block(b: tutorial-markdown::Block, graphs: Map<GraphDoc>,
+fn graph_block(b: tutorial-markdown::Block, graphs: Map<String, GraphDoc>,
     labels: GraphLabels) -> tutorial-markdown::Drawn {
     let g = graph_named(b.attrs, graphs);
     if g == null {

@@ -188,7 +188,7 @@ fn ev_reading() -> List<String> {
 
 /// The readers a walkthrough can be read by, by name: what each brings, what they do not know, and
 /// what they want from the tutorial.
-fn ev_readers() -> Map<Persona> {
+fn ev_readers() -> Map<String, Persona> {
     {
         "app-developer": {
             knows: [
@@ -246,7 +246,7 @@ fn ev_readers() -> Map<Persona> {
 // excerpt flows
 /// The flows a walkthrough can follow, by name: the pages read, in order, by their files. An empty
 /// flow is every page in the order of the book.
-fn ev_flows() -> Map<List<String>> {
+fn ev_flows() -> Map<String, List<String>> {
     {
         book: [],
         "build-first": [
@@ -571,7 +571,8 @@ examples ev_block_text {
 /// The pages in reading order, each as the reader gets it: the start page, then every chapter with
 /// its part, read and composed as the production reads and composes them.
 fn ev_pages(book: tutorial-outline::Book) -> List<ScriptPage> {
-    let read = [parse_page(book.home, book)] + map(book_chapters(book), |c| parse_page(c, book));
+    let read = [parse_page(home_chapter(book), book)]
+        + map(book_chapters(book), |c| parse_page(c, book));
     map(
         range(len(read)),
         |i| {

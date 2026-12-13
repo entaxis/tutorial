@@ -7,18 +7,18 @@ struct BookOver {
     parts: List<tutorial-outline::BookPart>?,
     files: List<String>?,
     theme: tutorial-design::Theme?,
-    specs: Map<String>?,
+    specs: Map<String, String>?,
     runtime: tutorial-runner::Runtime?,
-    graphs: Map<tutorial-charts::GraphDoc>?,
+    graphs: Map<String, tutorial-charts::GraphDoc>?,
     releases: List<tutorial-releases::ReleaseRecord>?,
     release_files: List<String>?,
-    texts: Map<String>?,
+    texts: Map<String, String>?,
 }
 
 /// A small book for the scenarios: a start page and two chapters in one part, the good texts with
 /// those of `texts` laid over them, then the fields of `over` laid over the book. It reads no
 /// package text (`specs` is empty), so `mutants` runs the scenarios that use it.
-fn small_book(texts: Map<String>, over: BookOver) -> tutorial-outline::Book {
+fn small_book(texts: Map<String, String>, over: BookOver) -> tutorial-outline::Book {
     let t = merge(
         {
             "index.md": "# Home\n\nThe line under the title.\n",
@@ -51,7 +51,7 @@ fn small_book(texts: Map<String>, over: BookOver) -> tutorial-outline::Book {
 
 /// The texts a small book breaks a rule with, laid over its good texts, by the rule's name; none
 /// for a rule a book breaks by another field.
-fn breaking_texts(rule: String) -> Map<String> {
+fn breaking_texts(rule: String) -> Map<String, String> {
     default(
         {
             "missing-source": {"a.md": ""},

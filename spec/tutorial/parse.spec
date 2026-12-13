@@ -107,10 +107,10 @@ fn parse_findings(file: String, read: tutorial-markdown::Markdown, titled: Bool,
 }
 
 // excerpt parse
-/// A page's text read, the start page's or a Chapter's: its title (the first block, a level-one
-/// heading), its lead (the first paragraph after it), its blocks with every excerpt cut in, the
-/// headings to jump to, its words, the digest of its file, and what breaks a rule.
-fn parse_page(c: tutorial-outline::Source, book: tutorial-outline::Book) -> ReadPage {
+/// A page's text read, the start page's (home_chapter) or a Chapter's: its title (the first block,
+/// a level-one heading), its lead (the first paragraph after it), its blocks with every excerpt cut
+/// in, the headings to jump to, its words, the digest of its file, and what breaks a rule.
+fn parse_page(c: Chapter, book: tutorial-outline::Book) -> ReadPage {
     let r = read_markdown(default(c.text, ""));
     let titled = len(r.blocks) > 0 && r.blocks[0].kind == "heading" && r.blocks[0].level == 1;
     let body = map(
@@ -119,9 +119,9 @@ fn parse_page(c: tutorial-outline::Source, book: tutorial-outline::Book) -> Read
     );
     {
         file: c.file,
-        id: default(c.id, "index"),
-        part: default(c.part, -1),
-        number: default(c.number, 0),
+        id: c.id,
+        part: c.part,
+        number: c.number,
         title: if titled { r.blocks[0].text } else { c.file },
         lead: default(find(body, |b| b.kind == "para"), {runs: []}).runs,
         blocks: body,

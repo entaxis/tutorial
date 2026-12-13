@@ -38,7 +38,7 @@ A package uses only its own layer or a lower one. The kernel is a package of the
 
 `entaxis-systems check` reads the whole world without running it. Every name must resolve, and every link must join ports whose contracts fit. Every declaration must hold the kernel's rules: a system needs a domain, the area of work it is filed under, for one. It reports every problem it finds, and a world with a problem runs nothing. Running a system is `test`; searching its states is `explore` and `check-model`.
 
-Release 0.3.0 ships 638 package files beside its binaries: 24 pillars, 64 packages of the standard library, 325 domains, 113 vendors, 111 examples, and one package of the project's logo and colours. A package of your own names the few it uses.
+Release 0.6.3 ships 671 packages beside its binaries: 24 pillars, 70 packages of the standard library and one driver for it, 341 domains, 122 vendors, 112 examples, and one package of the project's logo and colours. A package of your own names the few it uses.
 
 ## The loop
 

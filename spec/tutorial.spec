@@ -63,9 +63,9 @@ system Production {
         chapters: List<ReadPage> = [];
         nav: tutorial-pages::Nav? = null;
         pages: List<tutorial-pages::Page> = [];
-        drafts: Map<String> = {};
+        drafts: Map<String, String> = {};
         findings: List<tutorial-design::Finding> = [];
-        files: Map<String> = {};
+        files: Map<String, String> = {};
     }
 
     invariant len(keys(state.files)) == 0 || state.stage == "published";
@@ -99,7 +99,7 @@ system Production {
 
     /// Read every text into blocks.
     operation parse() {
-        let home = parse_page(state.book.home, state.book);
+        let home = parse_page(home_chapter(state.book), state.book);
         let chapters = map(book_chapters(state.book), |c| parse_page(c, state.book));
         require state.stage == "gathered" else out-of-order;
         update {

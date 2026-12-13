@@ -57,7 +57,7 @@ ok   library/Library / a-returned-copy-goes-out-again
 
 ## Searching a composition
 
-`explore` and `check-model` search by taking a system's own operations, and the library has none: its operations are its parts'. So `check-model library/Library` reaches the start state alone and answers `holds` with `"actions": 0` in its answer: it searched nothing. An `explore` block lists the operations of the parts to take, and the inputs to take them with:
+`explore` and `check-model` search by taking a system's own operations, and the library has none: its operations are its parts'. So `check-model library/Library` takes no command from the start and reaches the start state alone. It answers `"verdict": "unknown"` with `"vacuous": true` and `"actions": 0`, and exits 3: a search that took nothing has checked nothing, and its note says that a part's commands are explored only when `explore.actions` names them. An `explore` block lists the operations of the parts to take, and the inputs to take them with:
 
 ```spec excerpt=library-search#searched
 ```

@@ -116,7 +116,7 @@ system Findings {
     }
 
     /// The record files of the directory: its `.md` files, by name.
-    operation list() answers { entries: Map<String>, found: Bool }
+    operation list() answers { entries: Map<String, String>, found: Bool }
         via boundary::fs_list {
             path: params.dir,
             recursive: false,

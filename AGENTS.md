@@ -86,11 +86,13 @@ markdown documents. content + structure must be seperated".
   two-process library: a delayed `lent` crossing breaks the invariant, property expects `violated`
   at length 1). Its digest is in no session record: a change needs no `task session`.
 - `runtime/`: the browser unit of `library/LibraryInBrowser` (`task unit`, held fresh by `task
-  check`) and the interpreter as WebAssembly as base64 text (`task module`; its digest is pinned
-  in `spec/tutorial-outline/sources.spec`). The module is built from core `f02aa549` (release 0.3.0) in the managed
-  worktree `tutorial-wasm-030`, by core's own `task wasm` recipe; unit and module must be of one
-  commit (rule `runner-version`). `--as tree` cannot write bytes (an `{octets}` value comes out as
-  YAML), so the module ships as text inside a script.
+  check`), the interpreter as WebAssembly as base64 text and the release's `release.json` as
+  `entaxis-release.json` (`task module`, both held to the release by `task check`). The module is
+  the release archive's `lib/entaxis_systems.wasm`, the interpreter of the binaries' commit of
+  core, which `release.json` names (`core`, and `module` with its sha256 and size);
+  `tutorial_runtime().commit` reads it there. Unit and module must be of one commit (rule
+  `runner-version`). `--as tree` cannot write bytes (an `{octets}` value comes out as YAML), so
+  the module ships as text inside a script.
 - `records/graphs/`: `check-model --graph` of `library/Shelf` and `library/Branch` (`task graphs`:
   `tutorial-tools/Graphs`, scenario `write`, `-p out=<dir>`: the model checker through
   `entaxis-cli`, then one `tutorial-charts/GraphRecord` (`spec/charts.spec`, `fn graph_record`) per
@@ -112,11 +114,16 @@ markdown documents. content + structure must be seperated".
   paired by package name: `package`, `file` of its root, `diff` as `diff --json` printed it).
   Revisions are read by the CLI's own git (`entaxis-cli` `archive` = `repo archive` into
   `build/release-record/a` and `b`, `commit-time` = `repo log`), no git program. The world of the
-  differences is the release's: the roots of its `entaxis.world.yaml` in its tree (a `../` root
-  as it is) plus `pillars` and `std` of `ENTAXIS`. The release's side of a pair is the package by
-  name (parts loaded); the side before is its root file in the tree with its parts joined to it
-  (`rr_joined`: `diff <file>` and `diff <pkg>@<rev>` read the root file alone, without parts), a
-  side without the package a stub `package <p>;`; operands named `a/` and `none/` (`rr_operands`).
+  differences (`rr_world`): the roots of the release's `entaxis.world.yaml` inside the repository,
+  in its tree; the same roots in the tree before, `spec` given by its file `design.css` (a root
+  that is a file stands for its directory: what a package before reads lies under a root, and
+  its packages are not loaded twice); then `ENTAXIS`'s `pillars`, `std` and the `DOMAIN_FILES`
+  (`-p domains`) for every revision. A `../` root of a revision names the catalog of the release
+  it was built on (0.3.0's no longer loads: `yaml!` blocks, `web-formats` moved to `std`), so it
+  is left out. The release's side of a pair is the package by name (parts loaded); the side
+  before is its root file in the tree, whose parts beside it `diff <file>` reads with it (0.3.0
+  read the root file alone, so the tool joined the parts into it up to then), a side without the
+  package a stub `package <p>;`; operands named `a/` and `none/` (`rr_operands`).
   All differences in one `exec_all` (`JOBS` at once, default 1). A record needs an entry in
   `tutorial_releases` and a `data-input` (`spec/tutorial-outline/sources.spec`); a ```` ```releases
   ```` block lists them. Rules: `release-order` (each release follows the one listed before it and
@@ -132,8 +139,8 @@ markdown documents. content + structure must be seperated".
 - `build/` (run home, `site.next`, `site.prev`): ignored.
 - `deploy/shelf/Dockerfile.txt`: the image of `library/ShelfService` (`.txt`: a data-input reads a
   file with no known extension as YAML). Base `distroless/cc-debian12:nonroot` by digest: the
-  release binaries need glibc 2.34 or later, libm and libgcc_s, so no `FROM scratch`. `task image`
-  copies the build context into `build/shelf-image/` and builds `entaxis-tutorial/shelf:0.3.0`
+  0.3.0 binaries needed glibc 2.34 or later, libm and libgcc_s (0.6.3's are static). `task image`
+  copies the build context into `build/shelf-image/` and builds `entaxis-tutorial/shelf:<version>`
   (`tutorial-tools/ShelfDeploy`, scenario `image`); `task session` (scenario `session`) runs it on
   a free loopback port, waits for the log line `command(s) replayed` (a followed `docker logs`,
   no polling), records `records/deploy/shelf-session.txt` (first line `library sha256:<digest of
@@ -142,24 +149,28 @@ markdown documents. content + structure must be seperated".
   `tutorial_texts` without that first line (rule `unknown-file`). Run the session with `task
   session LABEL=claude.pid=$CLAUDE_PID` (the machine's hook asks for the label; the spec holds
   none).
-- `spec/examples/library-web.spec` (`library-web`, world layer, not in `fmt`: the printer turns its
-  JSX into `yaml!` and `-> html` into `-> Any`): the page (`DeskPage`, `DeskWeb`, `LibraryWeb`,
-  served by `entaxis-realize serve --page page`), the front of two containers (`ShelfOverHttp`
+- `spec/examples/library-web.spec` (`library-web`, world layer, not in `fmt`: the 0.3.0 printer
+  turned its JSX into `yaml!` and `-> html` into `-> Any`, the 0.6.3 one moves its excerpt
+  marks): the page (`DeskPage`, `DeskWeb`, `LibraryWeb`, served by `entaxis-realize serve
+  --page page`), the front of two containers (`ShelfOverHttp`
   calling the back over `boundary-http::http`, `LibraryFront` with `#[host]` scenarios), and the
-  two-unit placement (`LibraryApart`, `LibraryTwoProcesses`). It needs 19 files of the release's
-  `domains` (the `uses` closure of `boundary-http`): listed in `entaxis.world.yaml` and as
-  `DOMAIN_FILES` in the Taskfile (`DOMAINS`, the `-w` flags, made from it). `deploy/library/`
+  two-unit placement (`LibraryApart`, `LibraryTwoProcesses`). It needs 18 files of the release's
+  `domains` (the `uses` closure of `boundary-http`; `web-formats` is in `std` since the move from
+  0.3.0): listed in `entaxis.world.yaml` and as `DOMAIN_FILES` in the Taskfile (`DOMAINS`, the
+  `-w` flags, made from it). `deploy/library/`
   (Dockerfile, `compose.yaml.txt`): `task library-image`, `task library-session`
   (`tutorial-tools/LibraryDeploy`; records `records/deploy/library-session.txt`, first line naming
   the digests of `library` and `library-web`; both ports on free loopback ports, `FRONT_PORT` and
   `BACK_PORT` set to `127.0.0.1:`); run it with `LABEL=claude.pid=$CLAUDE_PID`: `docker::Docker`
   writes `build/library-session/labels.json`, a compose override that labels both services.
-- `entaxis.world.yaml`: roots `spec`, `content`, `runtime`, `records`, `deploy` and the 19 domain
-  files; run home `build/run`; `realizations` (the reading script, its report, `site/`), which
+- `entaxis.world.yaml`: roots `spec`, `content`, `runtime`, `records`, `deploy` and the 18 domain
+  files of the release (their paths name its version); run home `build/run`; `realizations` (the
+  reading script, its report, `site/`), which
   `task check` holds with one `entaxis-realize ... batch --check` (`entaxis-realize` reads them
   from the manifest but ignores its roots, so it keeps `WORLD`). Without `-w`, `entaxis-systems`
-  takes `pillars` and `std` from the release's library: 63 packages, which `check`, `test` and the
-  graphs use. `pillars` and `std` are not roots: as roots, `test` runs every package of the
+  takes `pillars` and `std` from the release's library: 67 packages in all (0.6.3), which
+  `check`, `test` and the graphs use. `pillars` and `std` are not roots: as roots, `test` runs
+  every package of the
   release's `std` (122 packages, 2467 scenarios) and `formats/fmt_rel` example 3 fails there
   (0.3.0). `synthesize` keeps `WORLD`: from the library it names a file `computer-science.spec`
   where the unit has `pillars/computer-science.spec`.
@@ -172,8 +183,9 @@ markdown documents. content + structure must be seperated".
   `a-session-is-replayed`, ...).
 - `spec/vendors/entaxis-cli.spec` (`entaxis-cli`): `entaxis-systems` as an installed program
   (`version`, `check-model`, `diff-all` over `exec_all`, `commit-time` by `repo log`, `archive` by
-  `repo archive`); `bin`, the
-  release's binary directory, is the only search path of each command. `spec/vendors/docker.spec`
+  `repo archive`); the first `entaxis-systems` on the search path runs: an `env` that sets `PATH`
+  is refused `not-env` since 0.6.3, so the Taskfile puts the release's `bin/` first (`ON_PATH`).
+  `spec/vendors/docker.spec`
   (`docker`): `build`, `run`, `port`, `restart`, `logs`, `remove`, `remove-volume`, `follow` (a
   `spawn` of `docker logs --follow --since` that returns at a line), `unfollow`, `compose`,
   `compose-port`, `compose-follow`, `label-services`; `label` is the label every container gets.
@@ -293,8 +305,11 @@ New rule, so `task check` passes:
 
 ## Commands
 
-- Language: release 0.3.0 at `../entaxis/dist/entaxis-0.3.0-x86_64-unknown-linux-gnu`
-  (`ENTAXIS` in the Taskfile). Its standard library is found next to `bin/`.
+- Language: release 0.6.3 at `../entaxis/dist/entaxis-0.6.3-x86_64-unknown-linux-gnu`
+  (`ENTAXIS_VERSION`, from which `ENTAXIS` is made, in the Taskfile). Its standard library is
+  found next to `bin/`, its interpreter module in `lib/`.
+- `task move`: after moving to another entaxis release (below), the module, the unit, the
+  graphs, every release record from its tag, the reading script, its report and the site again.
 - `slot --here task check`: `check`, `test`, `fmt --check` of the code packages (`CANONICAL`), the
   unit and the graphs written again and compared, and the realizations of `entaxis.world.yaml`
   (script, report, `site/`) held to a fresh realization (`batch --check`, ES520/ES521).
@@ -305,23 +320,49 @@ New rule, so `task check` passes:
 - `task session`, `task library-session` (each builds its image first), `task image-check`,
   `task library-image-check`: with `LABEL=claude.pid=$CLAUDE_PID` on this machine.
 - `task unit`: the browser unit again, after a change to `spec/examples/library.spec`.
-- `slot --here task module`: the interpreter module again (core `task wasm` recipe; its build output
-  in the worktree was 220 MB on 2026-12-07, `worktree discard-cache tutorial-wasm-030` frees it),
-  then pin the printed digest of the `.b64.txt` in `spec/tutorial-outline/sources.spec`.
+- `task module`: the release's interpreter module (`lib/entaxis_systems.wasm`) as base64 text and
+  its `release.json`, into `runtime/`. Nothing is built: the tutorial no longer compiles the
+  module from core's source (it did up to release 0.3.0).
 - `slot --here task build`: realizes `tutorial/Production` scenario `publish` into
   `build/site.next`, then swaps it in as `site/`.
 - `task fmt`: canonical form of the files of `CANONICAL` (Taskfile): every `.spec` file but
-  `pages.spec` and `examples/library-web.spec`, since the 0.3.0 printer turns a JSX component into
-  a `yaml!` block. A new `.spec` file goes into `CANONICAL` unless it holds a component.
+  `pages.spec` and `examples/library-web.spec`: the 0.3.0 printer turned a JSX component into
+  a `yaml!` block, and the 0.6.3 one keeps it but moves their excerpt marks. A new `.spec` file
+  goes into `CANONICAL` unless it holds a component.
 - Screenshots for a visual check: the headless shell under `~/.cache/ms-playwright/`,
   `--window-size=1440,1000 --screenshot=<png> file://<abs>/site/<page>.html`; dark scheme with
   `--blink-settings=preferredColorScheme=0`.
 
-## Language facts met here (0.3.0)
+## Each entaxis release moves the tutorial
 
-- `fmt` prints every query's result type as `Any`: `query shelf() -> ShelfStock`, `->
-  library::ShelfStock` and `-> Int` all came out `-> Any`, though `check` takes the type. A query
-  in a `CANONICAL` file keeps `-> Any`.
+The owner's decision D7 A (2026-12-12): the tutorial follows every release of entaxis. The release
+run of `entaxis/entaxis` (its `AGENTS.md`, § A release) ends with the step "tutorial moved to the
+release, `task check` green", made on a branch of this repository once the release is published:
+
+1. The release: `ENTAXIS_VERSION`, `ENTAXIS_TAG` and `ENTAXIS_SHA256` in
+   `.github/workflows/site.yml` (the tag and the sha256 of the published Linux archive),
+   `ENTAXIS_VERSION` in `Taskfile.yml`, the version in the 18 domain roots of
+   `entaxis.world.yaml`; the archive unpacked as
+   `../entaxis/dist/entaxis-<version>-x86_64-unknown-linux-gnu/`.
+2. `task move`, then `task session` and `task library-session` (Docker, with `LABEL`): the
+   sessions record the new binaries' answers and the packages' digests.
+3. Every fact of `content/` and `README.md` that names a release (`git grep -n` the old version):
+   the version, the counts and the quoted output, each from a run of the new release; the
+   developer tools' version from the release published with it.
+4. `task check` green on that tree, and `site/` the one `task build` writes.
+
+## Language facts met here (0.3.0; those marked 0.6.3 seen at the move to it)
+
+- 0.6.3: an undeclared field read on a closed record is ES307 at check time, even where a
+  `default(...)` would cover it (`parse_page` takes a `Chapter`; `home_chapter` gives the start
+  page one). `fmt` writes `Map<V>` as `Map<String, V>` (ES310).
+- `fmt` of 0.3.0 printed every query's result type as `Any` (`-> ShelfStock`, `-> Int` came out
+  `-> Any`); 0.6.3 keeps the type, and `check` warns that `Any` is to be refused (ES311).
+  `library/ShelfService.shelf` still answers `-> Any`.
+- 0.6.3: `serve` answers a request that changes state only for its own addresses at the port it
+  bound, or a host `--allow-host` names (403 `foreign-host` otherwise): the images take
+  `--allow-host 127.0.0.1`, the compose back `--allow-host back`. A refused form post answers
+  its `{"reason": ...}` to a browser too (0.3.0 drew the page unchanged).
 - `spec_source(p)` reads a file only when the scenario's own expressions call it (directly or
   through declared functions); inside an operation it fails. So the book carries the texts.
 - A package over several files: the root file `<p>.spec` beside a directory `<p>/` of parts, each
@@ -384,7 +425,8 @@ New rule, so `task check` passes:
   an `http::Response`, and `Any` in its place is ES408): the tools step a request `when` the
   service has an address.
 - `exec` starts only a program whose `argv[0]` is a name in `confine.programs` (a path is refused
-  `not-declared`); a `PATH` in the call's `env` picks the binary (a relative directory works).
+  `not-declared`); a `PATH` in the call's `env` picked the binary in 0.3.0; 0.6.3 refuses it
+  (`not-env`), the program is found on the search path the run inherited.
   `confine { homes: [{env: "X"}] }` adds the directory an environment variable names as a root.
 - `spawn` with `ready` returns at the first line of output that holds it (no polling); `kill`
   ends it. A `when` reading an unknown value skips the step.
@@ -396,7 +438,7 @@ New rule, so `task check` passes:
 ## Content
 
 - Name Lean: the owner asked for the comparison. Naming Lean, Docker, Helix, VS Code and Claude is fine (the owner, 2026-12-07), an exception to the org rule of no product names in what Entaxis publishes. Facts about entaxis come from the release, its
-  notes (`../entaxis/notes/0.3.0.md`) and runs of the release binary; quoted output is copied
+  notes (`../entaxis/notes/<version>.md`) and runs of the release binary; quoted output is copied
   from a run. Entaxis has no proof method; say "checks", never "proves".
 - No personal names, no links to other hosts, no request to another host.
 

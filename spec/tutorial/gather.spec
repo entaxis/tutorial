@@ -30,6 +30,11 @@ fn book_chapters(book: tutorial-outline::Book) -> List<Chapter> {
     )
 }
 
+/// The start page of a book read as a chapter: the page `index`, in no part (-1), number 0.
+fn home_chapter(book: tutorial-outline::Book) -> Chapter {
+    merge(book.home, {part: -1, id: "index", number: 0})
+}
+
 // excerpt gather
 /// What gathering a book finds: a file the outline names that is missing or empty, a markdown file
 /// no page reads, two pages of one name, a browser unit of another build than the interpreter, a
@@ -108,7 +113,8 @@ examples provenance {
 // excerpt record
 /// What the recorded texts break: a session recorded with a package text other than the one the
 /// world holds now. Its answers might no longer be the package's.
-fn record_findings(texts: Map<String>, specs: Map<String>) -> List<tutorial-design::Finding> {
+fn record_findings(texts: Map<String, String>,
+    specs: Map<String, String>) -> List<tutorial-design::Finding> {
     flatten(
         map(
             entries(texts),

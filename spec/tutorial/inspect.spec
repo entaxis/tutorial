@@ -34,7 +34,7 @@ fn leaves_site(l: String) -> Bool {
 
 /// Whether a link of page `p` reaches a file of the drafts and, with a fragment, an element of that
 /// id there. A link that leaves the site is not followed (rule external-link).
-fn link_reaches(l: String, p: String, drafts: Map<String>) -> Bool {
+fn link_reaches(l: String, p: String, drafts: Map<String, String>) -> Bool {
     let file = if startswith(l, "#") { p } else { split(l, "#")[0] };
     let frag = if contains(l, "#") { slice(l, index_of(l, "#") + 1, len(l)) } else { "" };
     leaves_site(l)
@@ -42,13 +42,13 @@ fn link_reaches(l: String, p: String, drafts: Map<String>) -> Bool {
 }
 
 /// Whether a script element is a file of the drafts: it names a `src` the drafts hold.
-fn script_is_site_file(attrs: String, drafts: Map<String>) -> Bool {
+fn script_is_site_file(attrs: String, drafts: Map<String, String>) -> Bool {
     regex_captures(attrs, ".*src=\"([^\"]*)\".*") != null
         && has(drafts, regex_captures(attrs, ".*src=\"([^\"]*)\".*")[1])
 }
 
 /// What the links of a drawn page break: a link that reaches nothing, a link to another host.
-fn link_findings(p: String, drafts: Map<String>) -> List<tutorial-design::Finding> {
+fn link_findings(p: String, drafts: Map<String, String>) -> List<tutorial-design::Finding> {
     map(
         filter(
             map(regex_find_all(drafts[p], "href=\"([^\"]*)\""), |m| m[1]),
@@ -68,7 +68,7 @@ fn link_findings(p: String, drafts: Map<String>) -> List<tutorial-design::Findin
 /// What a drawn page breaks: what its links break, a load from another host, script text (a script
 /// element not closed right after its tag) or a script that is no file of the site, a count of
 /// titles other than one.
-fn page_findings(p: String, drafts: Map<String>) -> List<tutorial-design::Finding> {
+fn page_findings(p: String, drafts: Map<String, String>) -> List<tutorial-design::Finding> {
     let html = drafts[p];
     let titles = len(regex_find_all(html, "<h1[ >]"));
     link_findings(p, drafts) + map(
@@ -168,8 +168,8 @@ examples table_label_findings {
 /// What inspecting the drafts finds: what each page breaks, a style sheet that loads from another
 /// host, every pair of the theme below its least contrast: `text` for text, `mark` for any other
 /// mark, and every font size of the style sheet that can set text under `size` CSS pixels.
-fn inspect_findings(drafts: Map<String>, theme: tutorial-design::Theme, text: Number, mark: Number,
-    size: Number) -> List<tutorial-design::Finding> {
+fn inspect_findings(drafts: Map<String, String>, theme: tutorial-design::Theme, text: Number,
+    mark: Number, size: Number) -> List<tutorial-design::Finding> {
     flatten(map(filter(keys(drafts), |p| endswith(p, ".html")), |p| page_findings(p, drafts)))
         + flatten(
             map(filter(keys(drafts), |p| endswith(p, ".html")), |p| bar_findings(p, drafts[p])),
@@ -888,7 +888,7 @@ fn home_findings(p: String, html: String, css: String) -> List<tutorial-design::
 /// the chapter named in the bar on top (rule current-chapter, UXF-030), a name for every side
 /// landmark (rule named-aside, UXF-031), and the declarations of the style sheet that show the
 /// first two on a narrow screen.
-fn nav_findings(drafts: Map<String>) -> List<tutorial-design::Finding> {
+fn nav_findings(drafts: Map<String, String>) -> List<tutorial-design::Finding> {
     flatten(
         map(filter(keys(drafts), |p| endswith(p, ".html")), |p| page_nav_findings(p, drafts[p])),
     )
