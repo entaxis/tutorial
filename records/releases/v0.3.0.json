@@ -2,7 +2,7 @@
 "version": "v0.3.0",
 "previous": "v0.2.0",
 "date": "2026-12-07",
-"tool": "entaxis-systems 0.7.0 (commit 0b0651e7d39b86a558978e2fc8b474d75eaf82ee clean, zigrealize afc57a4cfed2072d0571e9babf1fecc1456b9315 clean, kernel sha256:4a95198a5d52b9654a0fe0fb435469d4291ecd6ace74207ce136000fe47f9bce)",
+"tool": "entaxis-systems 0.7.1 (commit fe169cab49c23e10abe0b14eb0c61a0ea025c49d clean, zigrealize bd3c368abadd3419a982304ef7d607758e430c51 clean, kernel sha256:c5eb41be55e9657cfd5c82914c64c89ec20ab91cb92727c795817a59aa0fbf8a)",
 "pages": [
 {"file": "a-first-system.md", "title": "A first system", "status": "changed"},
 {"file": "a-page-and-two-containers.md", "title": "A page, and the library in two containers", "status": "changed"},

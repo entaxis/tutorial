@@ -33,7 +33,7 @@ entaxis-systems serve-page unit
 
 ## The interpreter as WebAssembly
 
-Release 0.7.0 ships the interpreter as `lib/entaxis_systems.wasm`, built from the same Core commit as the command line. The archive's `release.json` records the commit, byte count and SHA-256. This site embeds the module as base64 text in a script. It uses four exports, `alloc`, `call`, `free` and `memory`, to send requests and read replies as JSON.
+Release 0.7.1 ships the interpreter as `lib/entaxis_systems.wasm`, built from the same Core commit as the command line. The archive's `release.json` records the commit, byte count and SHA-256. This site embeds the module as base64 text in a script. It uses four exports, `alloc`, `call`, `free` and `memory`, to send requests and read replies as JSON.
 
 | Request | Answer |
 |---|---|

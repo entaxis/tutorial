@@ -4,7 +4,7 @@ You write entaxis in a terminal and in an editor, and agents will use it too. Th
 
 ## The command line
 
-A release holds two programs. `entaxis-systems` checks, tests, formats, explores, model-checks and compares a world: 67 commands in 0.7.0. `entaxis-realize` writes what systems render and serves them: 13 commands, among them `simulate`, `serve` and `client`. [What you can do with it](what-you-can-do.html) maps the commands by task.
+A release holds two programs. `entaxis-systems` checks, tests, formats, explores, model-checks and compares a world: 67 commands in 0.7.1. `entaxis-realize` writes what systems render and serves them: 13 commands, among them `simulate`, `serve` and `client`. [What you can do with it](what-you-can-do.html) maps the commands by task.
 
 - **A world.** Each command loads the files the `-w` paths name, as in `entaxis-systems -w library.spec -w <release>/systems/specs/pillars -w <release>/systems/specs/std check`. Without `-w` it looks upward for `entaxis.world.yaml` and loads its `roots` ([A first system](a-first-system.html) shows one).
 - **Run records.** Every run writes its record under `.entaxis-run/`, or under the directory `ENTAXIS_RUN_HOME` names. They are for reading runs back (`metrics`, `metrics diff`); keep the directory out of version control.
@@ -38,17 +38,17 @@ completion          after params.copie: copies
 A folder with an `entaxis.world.yaml` is checked over the roots it names, like `entaxis-systems check` there. Any other folder is checked against the whole catalog the server was built with: the packages that come with a build of the language. `ENTAXIS_LSP_CATALOG` names another catalog.
 
 > [!NOTE]
-> Use `entaxis-dev-tools 0.4.3` with entaxis 0.6.3. Keep this pair in a separate directory for the editor. The other chapters use entaxis 0.7.0.
+> Use `entaxis-dev-tools 0.5.0` with entaxis 0.7.1. The tools use the same runtime as the examples in this tutorial.
 
 ## Install the tools
 
-The [release list](index.html#before-you-start) has separate entries for entaxis 0.6.3 and entaxis-dev-tools 0.4.3. Download both archives and their SHA-256 files. Check each download, then unpack the tools inside the entaxis directory, beside `bin/` and `systems/`. For Linux on x86-64, run these commands.
+The [release list](index.html#before-you-start) has separate entries for entaxis 0.7.1 and entaxis-dev-tools 0.5.0. Download both archives and their SHA-256 files. Check each download, then unpack the tools inside the entaxis directory, beside `bin/` and `systems/`. For Linux on x86-64, run these commands.
 
 ```sh
-sha256sum -c entaxis-0.6.3-x86_64-unknown-linux-gnu.tar.gz.sha256
-sha256sum -c entaxis-dev-tools-0.4.3.tar.gz.sha256
-tar xzf entaxis-0.6.3-x86_64-unknown-linux-gnu.tar.gz
-tar xzf entaxis-dev-tools-0.4.3.tar.gz -C entaxis-0.6.3-x86_64-unknown-linux-gnu
+sha256sum -c entaxis-0.7.1-x86_64-unknown-linux-gnu.tar.gz.sha256
+sha256sum -c entaxis-dev-tools-0.5.0.tar.gz.sha256
+tar xzf entaxis-0.7.1-x86_64-unknown-linux-gnu.tar.gz
+tar xzf entaxis-dev-tools-0.5.0.tar.gz -C entaxis-0.7.1-x86_64-unknown-linux-gnu
 ```
 
 `entaxis-dev-tools/` then holds three launchers: `lsp/bin/entaxis-lsp`, the language server; `lsp/bin/entaxis-dap`, a debugger of scenarios over the Debug Adapter Protocol; and `mcp/bin/entaxis-dev-mcp`, the MCP server. Each first checks that the release around it is the one it was built for: beside another release it stops with exit code 1 and names the release it runs on and where to unpack it. An editor shows that message.
@@ -57,7 +57,7 @@ On macOS use `shasum -a 256 -c` and the archive for `aarch64-apple-darwin` on Ap
 
 ## Editors
 
-- **VS Code.** The extension `entaxis-vscode` starts the server for `.spec` files. Install it with `code --install-extension entaxis-dev-tools/vscode/entaxis-vscode-0.4.3.vsix`, then set `entaxis.server.command` in the user settings to the absolute path of `lsp/bin/entaxis-lsp`. It brings a grammar generated from the language's own, so `.spec` code is coloured in hovers, in diff views and in Markdown code fences marked `spec` too. A dashed name is one word, `///` comments continue on Enter, and a status bar item restarts the server or shows its log. Copy Reference copies `pkg/Name`, and in the terminal a `pkg/Name` or an ES code is a link: Ctrl+click opens the declaration, or the code's entry in the format document. A setting that starts a program can only be set by the user, and nothing runs in Restricted Mode.
+- **VS Code.** The extension `entaxis-vscode` starts the server for `.spec` files. Install it with `code --install-extension entaxis-dev-tools/vscode/entaxis-vscode-0.5.0.vsix`, then set `entaxis.server.command` in the user settings to the absolute path of `lsp/bin/entaxis-lsp`. It brings a grammar generated from the language's own, so `.spec` code is coloured in hovers, in diff views and in Markdown code fences marked `spec` too. A dashed name is one word, `///` comments continue on Enter, and a status bar item restarts the server or shows its log. Copy Reference copies `pkg/Name`, and in the terminal a `pkg/Name` or an ES code is a link: Ctrl+click opens the declaration, or the code's entry in the format document. A setting that starts a program can only be set by the user, and nothing runs in Restricted Mode.
 - **Helix.** `editors/helix/` holds a tree-sitter grammar for `.spec` files (the parser format Helix highlights with), generated from the language's own grammar, with its highlight queries and a `languages.toml`. Copy that file to `~/.config/helix/languages.toml`, replace each `@root@` with the absolute path of `entaxis-dev-tools/`, link the queries and run `hx --grammar build`, which needs a C compiler. Helix then highlights `.spec` files, highlights the YAML, JSON, Markdown, CSS and JavaScript inside raw blocks, shows the server's problems, and runs the debugger with `:debug-start scenario <file> <scenario>`.
 - **Other editors.** Any editor that starts a language server on standard input and output can start `lsp/bin/entaxis-lsp`. A configuration for Neovim is planned, generated like the other two.
 
@@ -88,7 +88,7 @@ grammar = "entaxis"
 - **synthesise**: derive the scenarios a system obliges, run mutants, suggest expectations and accept them.
 - **refactor** and **edit**: rename, code actions, formatting, and reading and changing a file by its outline, then check and test.
 
-An edit is shown first and written only when the agent applies it, and only inside the workspace. The protocol itself is in the catalog too: release 0.6.3 has the package `mcp` (`domains/mcp.spec`), whose system `McpSession` agrees on one protocol version and calls a tool only with the arguments its input schema requires.
+An edit is shown first and written only when the agent applies it, and only inside the workspace. The protocol itself is in the catalog too: release 0.7.1 has the package `mcp` (`domains/mcp.spec`), whose system `McpSession` agrees on one protocol version and calls a tool only with the arguments its input schema requires.
 
 For Claude Code, the plugin `entaxis` bundles the language server, the MCP server and the knowledge to use them. `claude --plugin-dir entaxis-dev-tools/plugin` loads it for one session. Its skills cover the language, verifying, navigating and setting up. Its commands `/entaxis:check`, `/entaxis:test`, `/entaxis:review` and `/entaxis:new-package` run the tools, and its agents write and review packages. One agent works with the MCP tools, the language server and reading alone, without a shell or a file editor.
 

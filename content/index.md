@@ -26,6 +26,6 @@ The same text does three jobs:
 
 ## Before you start
 
-Download entaxis 0.7.0 from `https://github.com/entaxis/entaxis/releases`. Choose Linux or macOS and the archive for your processor, x86_64 or ARM64. Each archive has a SHA-256 file beside it. Check the download and unpack it. These pages use `entaxis-systems` and `entaxis-realize` from its `bin/` directory. The release includes the standard library and a catalog of packages.
+Download entaxis 0.7.1 from `https://github.com/entaxis/entaxis/releases`. Choose Linux or macOS and the archive for your processor, x86_64 or ARM64. Each archive has a SHA-256 file beside it. Check the download and unpack it. These pages use `entaxis-systems` and `entaxis-realize` from its `bin/` directory. The release includes the standard library and a catalog of packages.
 
 The examples are one package, `library`, and two small ones that use it. [A first system](a-first-system.html) shows its file and the world file beside it; put both in an empty directory and run the commands there. Every example on these pages is cut from those packages, which `entaxis-systems test` checks before a page is written.
