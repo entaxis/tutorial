@@ -270,6 +270,25 @@ const focusWalk = async (page, stops) => {
   return { unseen, browserRing };
 };
 
+// A scrollable canvas passes the page overflow check even if it hides half the graph.
+// Check both clip boundaries. A translated node can also leave the SVG itself.
+const clippedGraphs = () => [...document.querySelectorAll('figure[data-graph]')].flatMap((figure) => {
+  const box = figure.querySelector('.sg-canvas');
+  const svg = box.querySelector('svg');
+  const a = box.getBoundingClientRect();
+  const b = svg.getBoundingClientRect();
+  const marks = [...svg.querySelectorAll('.sg-node, text')];
+  const clipped = marks.some((mark) => {
+    const r = mark.getBoundingClientRect();
+    return !r.width || !r.height || r.left < Math.max(a.left, b.left) - 0.1
+      || r.right > Math.min(a.right, b.right) + 0.1 || r.top < Math.max(a.top, b.top) - 0.1
+      || r.bottom > Math.min(a.bottom, b.bottom) + 0.1
+      || (mark.localName === 'text' && parseFloat(getComputedStyle(mark).fontSize) * mark.getScreenCTM().d < 14);
+  });
+  return !marks.length || clipped || box.scrollWidth > box.clientWidth + 1
+    ? [figure.dataset.graph + ' at ' + innerWidth + 'px'] : [];
+});
+
 const browser = await chromium.launch();
 const results = [];
 for (const vp of viewports) {
@@ -310,6 +329,15 @@ for (const vp of viewports) {
             .map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, target: v.nodes[0] && v.nodes[0].target.join(' ') })));
         }
       }
+      m.graph_failures = await page.evaluate(clippedGraphs);
+      if (phone && await page.locator('figure[data-graph]').count()) {
+        // A 320 px window can reserve up to 16 px for its vertical scrollbar.
+        for (const width of [304, 308, 320, 375]) {
+          await page.setViewportSize({ width, height: vp.height });
+          m.graph_failures.push(...await page.evaluate(clippedGraphs));
+        }
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+      }
       results.push({ page: id, viewport: vp.name, gating: vp.gating, theme, shot, ...m, axe });
     }
     await context.close();
@@ -317,7 +345,7 @@ for (const vp of viewports) {
 }
 await browser.close();
 
-const gateFails = results.filter((r) => r.gating && (r.hscroll || r.past_count > 0 || r.header_visible === false || (r.axe && r.axe.serious_or_critical > 0)));
+const gateFails = results.filter((r) => r.gating && (r.hscroll || r.graph_failures.length || r.past_count > 0 || r.header_visible === false || (r.axe && r.axe.serious_or_critical > 0)));
 const git = (args) => { try { return execSync('git -C ' + JSON.stringify(dirname(site)) + ' ' + args, { encoding: 'utf8' }).trim(); } catch { return null; } };
 const summary = {
   build: {
@@ -393,7 +421,7 @@ const lines = [
   '',
   '## Gate failures (gating viewports)',
   '',
-  ...(gateFails.length ? gateFails.map((r) => `- ${r.page} ${r.viewport} ${r.theme}: hscroll ${r.hscroll}, past ${r.past_count} ${r.past_viewport.join('; ')}, header ${r.header_visible}, axe ${r.axe ? JSON.stringify(r.axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')) : '–'}`) : ['none']),
+  ...(gateFails.length ? gateFails.map((r) => `- ${r.page} ${r.viewport} ${r.theme}: hscroll ${r.hscroll}, past ${r.past_count} ${r.past_viewport.join('; ')}, header ${r.header_visible}, clipped graphs ${r.graph_failures.join(', ') || 'none'}, axe ${r.axe ? JSON.stringify(r.axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')) : '–'}`) : ['none']),
   '',
   '## Every run',
   '',
@@ -453,7 +481,7 @@ writeFileSync(join(round, 'report.md'), lines.join('\n') + '\n');
 console.log(JSON.stringify(summary));
 
 if (baselineArg === '--gates') {
-  for (const r of gateFails) console.error(`gate: ${r.page} ${r.viewport} ${r.theme}: hscroll ${r.hscroll}, past ${r.past_count} ${r.past_viewport.join('; ')}, header ${r.header_visible}, axe ${r.axe ? r.axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id).join(' ') : '–'}`);
+  for (const r of gateFails) console.error(`gate: ${r.page} ${r.viewport} ${r.theme}: hscroll ${r.hscroll}, past ${r.past_count} ${r.past_viewport.join('; ')}, header ${r.header_visible}, clipped graphs ${r.graph_failures.join(', ') || 'none'}, axe ${r.axe ? r.axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id).join(' ') : '–'}`);
   if (gateFails.length) process.exit(1);
 } else if (baselineArg) {
   for (const x of problems) console.error(x);

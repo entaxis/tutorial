@@ -82,3 +82,9 @@
 .sg-v-violated { color: var(--bad-text); }
 .sg-broken { box-shadow: inset 3px 0 0 var(--bad); }
 .sg-steps { flex-basis: 100%; color: var(--muted); font: .875rem var(--font-mono); }
+
+/* Select profiles by the graph's actual available width. Older browsers retain the keyboard scrollport. */
+@supports (d: path("M0 0 L1 1")) and (translate: 1px) {
+  .sg { container: diagram / inline-size; }
+  /* diagram profiles */
+}
