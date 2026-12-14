@@ -969,6 +969,39 @@ li.bad .runner-said { color: var(--warn-text); }
 .sg-broken { box-shadow: inset 3px 0 0 var(--bad); }
 .sg-steps { flex-basis: 100%; color: var(--muted); font: .875rem var(--font-mono); }
 
+/* Select profiles by the graph's actual available width. Older browsers retain the keyboard scrollport. */
+@supports (d: path("M0 0 L1 1")) and (translate: 1px) {
+  .sg { container: diagram / inline-size; }
+  @container diagram (width < 333px) {
+    .sg-canvas { padding-inline: var(--pad-278); }
+    .sg-svg { width: var(--width-278); height: var(--graph-height); }
+    .sg-node, .sg-label, .sg-ticks text { translate: var(--offset-278, 0px); }
+    .sg-edge { d: var(--curve-278); marker-end: var(--head-278); }
+    .sg-edge.sg-on { stroke-width: var(--weight-278); }
+  }
+  @container diagram (width >= 333px) and (width < 348px) {
+    .sg-canvas { padding-inline: var(--pad-333); }
+    .sg-svg { width: var(--width-333); height: var(--graph-height); }
+    .sg-node, .sg-label, .sg-ticks text { translate: var(--offset-333, 0px); }
+    .sg-edge { d: var(--curve-333); marker-end: var(--head-333); }
+    .sg-edge.sg-on { stroke-width: var(--weight-333); }
+  }
+  @container diagram (width >= 348px) and (width < 428px) {
+    .sg-canvas { padding-inline: var(--pad-348); }
+    .sg-svg { width: var(--width-348); height: var(--graph-height); }
+    .sg-node, .sg-label, .sg-ticks text { translate: var(--offset-348, 0px); }
+    .sg-edge { d: var(--curve-348); marker-end: var(--head-348); }
+    .sg-edge.sg-on { stroke-width: var(--weight-348); }
+  }
+  @container diagram (width >= 428px) and (width < 496px) {
+    .sg-canvas { padding-inline: var(--pad-428); }
+    .sg-svg { width: var(--width-428); height: var(--graph-height); }
+    .sg-node, .sg-label, .sg-ticks text { translate: var(--offset-428, 0px); }
+    .sg-edge { d: var(--curve-428); marker-end: var(--head-428); }
+    .sg-edge.sg-on { stroke-width: var(--weight-428); }
+  }
+}
+
 .rel-list { display: grid; gap: 1.4rem; margin: 1.6rem 0; }
 .rel { padding: 1.2rem 1.3rem 1rem; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
 .rel-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }

@@ -106,6 +106,17 @@ struct Grid {
     radius: Int,
 }
 
+/// One measured layout of this chapter's four columns. The figure offers its inner width. The
+/// canvas spends an inset on each side and the rest on margins and three equal column gaps.
+struct GraphProfile {
+    offer: Int,
+    width: Int,
+    inset: Int,
+    left: Int,
+    right: Int,
+    across: Int,
+}
+
 /// A place in a drawing: a cell of its grid, or a point in pixels.
 struct Point {
     x: Number,
@@ -125,7 +136,9 @@ struct Transition {
 struct Plan {
     name: String,
     grid: Grid,
+    profiles: List<GraphProfile>,
     axes: List<GraphField>,
+    cells: List<Point>,
     at: List<Point>,
     path: List<Int>,
     steps: List<String>,
@@ -148,6 +161,7 @@ struct Drawing {
     width: String,
     height: String,
     view: String,
+    style: String,
     broken: Bool,
     walked: Bool,
     nodes: List<DrawnState>,
@@ -166,6 +180,7 @@ struct DrawnState {
     x: String,
     y: String,
     ty: String,
+    style: String,
     label: String,
     cls: String,
 }
@@ -196,6 +211,7 @@ struct Tick {
     x: String,
     y: String,
     text: String,
+    style: String,
 }
 
 /// The verdict of a property under a drawing: its formula, what it gave, a note of what was
@@ -225,6 +241,88 @@ examples px {
 /// across and down, and the radius of a state's circle.
 fn grid() -> Grid {
     {left: 64, top: 56, across: 112, down: 92, radius: 21}
+}
+
+/// Widths inside the figure. The last row is the unmodified drawing and its padding.
+fn graph_profiles() -> List<GraphProfile> {
+    [
+        {offer: 278, width: 270, inset: 4, left: 56, right: 28, across: 62},
+        {offer: 333, width: 324, inset: 4, left: 56, right: 28, across: 80},
+        {offer: 348, width: 336, inset: 4, left: 56, right: 28, across: 84},
+        {offer: 428, width: 420, inset: 4, left: 56, right: 28, across: 112},
+        {offer: 496, width: 464, inset: 16, left: 64, right: 64, across: 112},
+    ]
+}
+
+/// Keep the axis labels and the pulsing failure circle inside the drawing. A horizontal arrow needs
+/// 17 px of shaft in addition to the two radii and the 3 px gap at the arrowhead.
+fn valid_graph_profiles(rows: List<GraphProfile>) -> Bool {
+    let s = grid();
+    len(rows) >= 2 && rows[0].offer == 278
+        && last(rows) == {
+            offer: 496,
+            width: 464,
+            inset: 16,
+            left: s.left,
+            right: s.left,
+            across: s.across,
+        }
+        && all(
+            range(len(rows)),
+            |i| {
+                let p = rows[i];
+                p.width == p.left + p.right + 3 * p.across && p.width + 2 * p.inset <= p.offer
+                    && p.inset >= 4
+                    && p.left >= 56
+                    && p.right >= 28
+                    && p.across - 2 * s.radius - 3 >= 17
+                    && (i == 0 || p.offer > rows[i - 1].offer && p.across >= rows[i - 1].across)
+            },
+        )
+}
+
+examples valid_graph_profiles {
+    case([]) => false;
+    case(
+        [
+            {offer: 278, width: 270, inset: 4, left: 56, right: 28, across: 62},
+            {offer: 496, width: 464, inset: 16, left: 64, right: 64, across: 112},
+        ],
+    ) => true;
+    case(
+        [
+            {offer: 278, width: 270, inset: 5, left: 56, right: 28, across: 62},
+            {offer: 496, width: 464, inset: 16, left: 64, right: 64, across: 112},
+        ],
+    ) => false;
+    case(
+        [
+            {offer: 278, width: 264, inset: 4, left: 56, right: 28, across: 60},
+            {offer: 496, width: 464, inset: 16, left: 64, right: 64, across: 112},
+        ],
+    ) => false;
+}
+
+/// Other grid shapes keep the original drawing and keyboard scrollport at every breakpoint.
+fn column_profiles(columns: Int) -> List<GraphProfile> {
+    let rows = graph_profiles();
+    let s = grid();
+    let variants = slice(rows, 0, len(rows) - 1);
+    if columns == 4 && valid_graph_profiles(rows) {
+        variants
+    } else {
+        map(
+            variants,
+            |p| {
+                offer: p.offer,
+                width: 2 * s.left + (columns - 1) * s.across,
+                inset: 16,
+                left: s.left,
+                right: s.left,
+                across: s.across,
+            },
+        )
+    }
 }
 
 /// The fields of a graph that take more than one value: the axes of its drawing.
@@ -266,10 +364,11 @@ fn arc_path(x1: Number, y1: Number, x2: Number, y2: Number, r: Number) -> String
     let uy = dy / d;
     let nx = 0 - uy;
     let ny = ux;
+    let bend = if short_arc(d, r) { 8 } else { 16 };
     "M" + px(x1 + ux * r + nx * 6) + " " + px(y1 + uy * r + ny * 6) + " Q"
-        + px((x1 + x2) / 2 + nx * 16)
+        + px((x1 + x2) / 2 + nx * bend)
         + " "
-        + px((y1 + y2) / 2 + ny * 16)
+        + px((y1 + y2) / 2 + ny * bend)
         + " "
         + px(x2 - ux * (r + 3) + nx * 6)
         + " "
@@ -279,6 +378,13 @@ fn arc_path(x1: Number, y1: Number, x2: Number, y2: Number, r: Number) -> String
 examples arc_path {
     case(0, 0, 100, 0, 20) => "M20 6 Q50 16 77 6";
     case(100, 0, 0, 0, 20) => "M80 -6 Q50 -16 23 -6";
+    case(56, 56, 118, 56, 21) => "M77 62 Q87 64 94 62";
+    case(118, 56, 56, 56, 21) => "M97 50 Q87 48 80 50";
+}
+
+/// A short arrow uses a shallower arc, a smaller tip and a lighter highlight.
+fn short_arc(distance: Number, radius: Number) -> Bool {
+    distance - 2 * radius - 3 < 27
 }
 
 /// The verdict of a graph that carries a path to a state where its property breaks: a
@@ -354,6 +460,7 @@ fn graph_drawing(name: String, system: String, g: Graph, labels: GraphLabels) ->
         width: d.width,
         height: d.height,
         view: "0 0 " + d.width + " " + d.height,
+        style: canvas_style(d),
         broken: len(d.bad) > 0,
         walked: len(d.path) > 0,
         nodes: map(range(g.states.count), |i| drawn_state(d, i)),
@@ -386,13 +493,16 @@ fn drawing_plan(name: String, g: Graph) -> Plan {
     let s = grid();
     let axes = graph_axes(g);
     let cells = map(range(g.states.count), |i| state_cell(g, axes, i));
+    let columns = max(pluck(cells, "x")) + 1;
     let cex = counterexample(g);
     let path = if cex == null { [] } else { cex.path };
     let moves = filter(transitions(g), |e| e.from != e.to);
     {
         name: name,
         grid: s,
+        profiles: column_profiles(columns),
         axes: axes,
+        cells: cells,
         at: map(cells, |c| {x: s.left + c.x * s.across, y: s.top + c.y * s.down}),
         path: path,
         steps: map(range(max(len(path) - 1, 0)), |k| str(path[k]) + ">" + str(path[k + 1])),
@@ -400,9 +510,34 @@ fn drawing_plan(name: String, g: Graph) -> Plan {
         init: g.states.init,
         moves: moves,
         used: set(map(moves, |e| e.action)),
-        width: px(s.left * 2 + max(map(cells, |c| c.x)) * s.across),
+        width: px(s.left * 2 + (columns - 1) * s.across),
         height: px(s.top + max(map(cells, |c| c.y)) * s.down + 44),
     }
+}
+
+/// Keep the SVG at its original height so changing its viewport cannot shrink the text.
+fn canvas_style(d: Plan) -> String {
+    let sizes = map(
+        d.profiles,
+        |p| {
+            let w = str(p.offer);
+            "--width-" + w + ":" + str(p.width) + "px;--pad-" + w + ":" + str(p.inset) + "px"
+        },
+    );
+    "--graph-height:" + d.height + "px;" + join_with(sizes, ";")
+}
+
+/// Translate the tick, circle and state label by the same amount at each width.
+fn column_style(d: Plan, column: Number) -> String {
+    let original = d.grid.left + column * d.grid.across;
+    let offsets = map(
+        d.profiles,
+        |p| {
+            let dx = p.left + column * p.across - original;
+            "--offset-" + str(p.offer) + ":" + px(dx) + "px"
+        },
+    );
+    join_with(offsets, ";")
 }
 
 /// State `i` of a drawing: its circle, its label (its value of each axis, else its number) and its
@@ -412,6 +547,7 @@ fn drawn_state(d: Plan, i: Int) -> DrawnState {
         x: px(d.at[i].x),
         y: px(d.at[i].y),
         ty: px(d.at[i].y + 5),
+        style: column_style(d, d.cells[i].x),
         label: if len(d.axes) == 0 {
             str(i)
         } else {
@@ -423,20 +559,36 @@ fn drawn_state(d: Plan, i: Int) -> DrawnState {
     }
 }
 
+/// Each profile moves both ends of a transition. A vertical arrow keeps its full length.
+fn arrow_style(d: Plan, e: Transition, p: GraphProfile, tip: String) -> String {
+    let x1 = p.left + d.cells[e.from].x * p.across;
+    let x2 = p.left + d.cells[e.to].x * p.across;
+    let y1 = d.at[e.from].y;
+    let y2 = d.at[e.to].y;
+    let arc = arc_path(x1, y1, x2, y2, d.grid.radius);
+    let short = y1 == y2 && short_arc(abs(x1 - x2), d.grid.radius);
+    let w = str(p.offer);
+    "--curve-" + w + ":path('" + arc + "');--weight-" + w + (if short { ":2.2" } else { ":3" })
+        + ";--head-"
+        + w
+        + ":url("
+        + tip
+        + (if short { "-small)" } else { ")" })
+}
+
 /// A move `e` of a drawing: its arc in the colour of its action, or lit as the `k`th step of the
 /// counterexample.
 fn drawn_move(d: Plan, e: Transition) -> DrawnMove {
     let step = str(e.from) + ">" + str(e.to);
     let tone = str(index_of(d.used, e.action));
+    let on = contains(d.steps, step);
+    let tip = "#sg-" + d.name + "-" + (if on { "on" } else { tone });
+    let timing = if on { "--k:" + str(index_of(d.steps, step)) + ";" } else { "" };
     {
         d: arc_path(d.at[e.from].x, d.at[e.from].y, d.at[e.to].x, d.at[e.to].y, d.grid.radius),
-        cls: "sg-edge sg-a" + tone + (if contains(d.steps, step) { " sg-on" } else { "" }),
-        marker: if contains(d.steps, step) {
-            "url(#sg-" + d.name + "-on)"
-        } else {
-            "url(#sg-" + d.name + "-" + tone + ")"
-        },
-        style: if contains(d.steps, step) { "--k: " + str(index_of(d.steps, step)) } else { null },
+        cls: "sg-edge sg-a" + tone + (if on { " sg-on" } else { "" }),
+        marker: "url(" + tip + ")",
+        style: timing + join_with(map(d.profiles, |p| arrow_style(d, e, p, tip)), ";"),
     }
 }
 
@@ -458,7 +610,12 @@ fn axis_ticks(d: Plan) -> List<Tick> {
     } else {
         map(
             range(len(d.axes[0].values)),
-            |v| {x: px(d.grid.left + v * d.grid.across), y: "22", text: str(d.axes[0].values[v])},
+            |v| {
+                x: px(d.grid.left + v * d.grid.across),
+                y: "22",
+                text: str(d.axes[0].values[v]),
+                style: column_style(d, v),
+            },
         )
             + map(
                 range(len(d.axes[1].values)),
@@ -466,6 +623,7 @@ fn axis_ticks(d: Plan) -> List<Tick> {
                     x: "18",
                     y: px(d.grid.top + v * d.grid.down + 5),
                     text: str(d.axes[1].values[v]),
+                    style: "",
                 },
             )
     }
@@ -525,6 +683,31 @@ examples graph_record {
 /// The text of a record, from the text check-model wrote; nothing from nothing.
 fn graph_record_text(raw: String) -> String {
     if trim(raw) == "" { "" } else { to_json(graph_record(parse_document(raw))) + "\n" }
+}
+
+/// Use the largest measured layout that fits. The smallest layout scrolls below its lower bound.
+fn profile_rule(p: GraphProfile, next: GraphProfile, first: Bool) -> String {
+    let w = str(p.offer);
+    let lower = if first { "" } else { "(width >= " + w + "px) and " };
+    join_with(
+        [
+            "  @container diagram " + lower + "(width < " + str(next.offer) + "px) {",
+            "    .sg-canvas { padding-inline: var(--pad-" + w + "); }",
+            "    .sg-svg { width: var(--width-" + w + "); height: var(--graph-height); }",
+            "    .sg-node, .sg-label, .sg-ticks text { translate: var(--offset-" + w + ", 0px); }",
+            "    .sg-edge { d: var(--curve-" + w + "); marker-end: var(--head-" + w + "); }",
+            "    .sg-edge.sg-on { stroke-width: var(--weight-" + w + "); }",
+            "  }",
+        ],
+        "\n",
+    )
+}
+
+/// The original SVG attributes supply the widest profile without a container rule.
+fn charts_css() -> String {
+    let rows = graph_profiles();
+    let rules = map(range(len(rows) - 1), |i| profile_rule(rows[i], rows[i + 1], i == 0));
+    replace(chart_rules(), "  /* diagram profiles */", join_with(rules, "\n"))
 }
 
 /// Writes a state graph record from the file `check-model --graph` wrote, then removes that file.
@@ -594,7 +777,7 @@ system GraphRecord {
     }
 }
 
-/// The rules of the style sheet for a state graph (charts.css).
-data-input charts_css {
+/// The shared rules of the style sheet for a state graph (charts.css).
+data-input chart_rules {
     file: "charts.css";
 }

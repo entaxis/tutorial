@@ -567,24 +567,35 @@ component RunnerValue(f: tutorial-runner::StateValue) {
 /// A state graph drawn: the states as circles at their cells, the moves between them as arcs in the
 /// colour of their action, the steps of a counterexample marked and lit one after another while the
 /// reader plays them; under it the key and the verdict of each property. The canvas takes the
-/// keyboard's focus: on a phone it scrolls, and the labels keep their size. Its data: graph_block
-/// (charts.spec).
+/// keyboard's focus for widths below the compact drawing. A single SVG keeps its text and
+/// node sizes while each column and connecting path changes position. Its data comes from
+/// graph_block (charts.spec).
 component StateGraph(b: tutorial-charts::Drawing) {
     <figure class="sg" data-graph={b.name}>
-        <figcaption class="sg-head">
+        <figcaption class="sg-head" id={`graph-caption-${b.name}`}>
             <span class="sg-title">{b.labels.figure}</span>
             <code>{b.system}</code>
             <If test={b.params != ""}><span class="sg-params">{b.labels.params} <code>{b.params}</code></span></If>
             <span class="sg-counts">{b.counts}</span>
         </figcaption>
-        <div class="sg-canvas" tabindex="0">
-            <svg class="sg-svg" viewBox={b.view} width={b.width} height={b.height} role="img" aria-label={`${b.system}: ${b.counts}`}>
+        <div class="sg-canvas" tabindex="0" role="region" aria-labelledby={`graph-caption-${b.name}`} style={b.style}>
+            <svg class="sg-svg" viewBox={b.view} width={b.width} height={b.height} preserveAspectRatio="xMinYMin slice" role="img" aria-label={`${b.system}: ${b.counts}`}>
                 <defs>
                     <Each of={b.markers} as="m"><marker id={m.id} class={m.cls} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z"/></marker></Each>
+                    <Each of={b.markers} as="m"><marker id={`${m.id}-small`} class={m.cls} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9 z"/></marker></Each>
                 </defs>
-                <g class="sg-ticks"><Each of={b.ticks} as="t"><text x={t.x} y={t.y} text-anchor="middle">{t.text}</text></Each></g>
+                <g class="sg-ticks">
+                    <Each of={b.ticks} as="t">
+                        <text x={t.x} y={t.y} style={t.style} text-anchor="middle">{t.text}</text>
+                    </Each>
+                </g>
                 <g class="sg-edges"><Each of={b.edges} as="e"><path class={e.cls} d={e.d} marker-end={e.marker} style={e.style}/></Each></g>
-                <g class="sg-nodes"><Each of={b.nodes} as="n"><circle class={n.cls} cx={n.x} cy={n.y} r="21"/><text class="sg-label" x={n.x} y={n.ty} text-anchor="middle">{n.label}</text></Each></g>
+                <g class="sg-nodes">
+                    <Each of={b.nodes} as="n">
+                        <circle class={n.cls} cx={n.x} cy={n.y} r="21" style={n.style}/>
+                        <text class="sg-label" x={n.x} y={n.ty} style={n.style} text-anchor="middle">{n.label}</text>
+                    </Each>
+                </g>
             </svg>
         </div>
         <div class="sg-foot">

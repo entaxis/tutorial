@@ -26,6 +26,9 @@ Every page at 1280x800 and 390x844 (gating), 1440x900, 1024x768 and 768x1024, li
 150 runs for 15 pages. Gates on the gating sizes:
 
 - no page a reader can scroll sideways, no layout wider than the window, nothing past its box;
+- every state and label inside both the SVG and its canvas, with text at least 14 px.
+  The phone run also checks the diagrams at 320 and 375 px in each theme. A clipped
+  diagram counts against that run even when the surrounding page fits.
 - the header in view;
 - axe-core: no serious or critical violation (WCAG 2.0, 2.1, 2.2 A and AA).
 
