@@ -1,6 +1,6 @@
 # Run it in your browser
 
-The library of the earlier chapters runs on this page. It is not a recording: the interpreter of the language, compiled to WebAssembly, loads the library's package and runs its scenarios and your steps in this tab.
+Try a fourth loan with only three copies on the shelf. Run the scenarios below, then choose a row to see which step was refused and what happened to the shelf. The Entaxis interpreter runs in this tab through WebAssembly.
 
 ```runner system=library/LibraryInBrowser
 ```

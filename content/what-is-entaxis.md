@@ -1,6 +1,8 @@
 # What entaxis is
 
-Entaxis is a language for describing systems so that the description can be checked, run and realized. You write what a system holds, what it does and what must stay true; the tools check the description, run it, search its states and build programs and files from it.
+Entaxis is a language for describing how a system works. You write what it holds, what it can do and what must stay true. The tools can then run it, explore its states and build a program from it.
+
+You can [try the library in your browser](run-it-in-your-browser.html) or [set up the command line](index.html#before-you-start).
 
 ## Everything is a system
 

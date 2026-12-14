@@ -1,11 +1,19 @@
-# Systems you can check, run and build
+# Build a lending library in Entaxis
 
-Entaxis is a language for describing systems so that the description can be checked, run and built from. This tutorial shows what that means, where it differs from a proof assistant such as Lean, and what you can do with it.
+Your shelf has three copies of a book. What happens on the fourth loan? Write the lending rule, check every reachable state of the shelf and run the library in your browser.
 
 ```spec excerpt=library#lend
 ```
 
-That is one operation of a shelf in a library: `lend` counts one more copy out on loan, and when every copy is out it is refused, and the refusal has a name, `none-left`. `state.on_loan` reads a value that changes, the copies out; `params.copies` reads one fixed for this shelf, the copies it owns.
+`lend` adds one to `state.on_loan`. When that count reaches `params.copies`, the next loan is refused with `none-left`.
+
+## Before you start
+
+You can read the examples and [run the library in your browser](run-it-in-your-browser.html) without installing anything.
+
+To follow along in a terminal, download Entaxis 0.7.1 from `https://github.com/entaxis/entaxis/releases`. Choose Linux or macOS and the archive for your processor, x86_64 or ARM64. Check the download against its SHA-256 file, then unpack it. Add the archive’s `bin/` directory to your path for `entaxis-systems` and `entaxis-realize`.
+
+[A first system](a-first-system.html) shows the two files you need. Put them in an empty directory and run the commands there. The examples on these pages come from the same packages that the tutorial tests.
 
 ## Checked, run and built
 
@@ -23,9 +31,3 @@ The same text does three jobs:
 - What the commands do with a world, the packages loaded together, from `check` to model checking: a search of every state a system can reach.
 - How the library runs in your browser, on the interpreter compiled to WebAssembly.
 - How this site was produced by a system written in entaxis.
-
-## Before you start
-
-Download entaxis 0.7.1 from `https://github.com/entaxis/entaxis/releases`. Choose Linux or macOS and the archive for your processor, x86_64 or ARM64. Each archive has a SHA-256 file beside it. Check the download and unpack it. These pages use `entaxis-systems` and `entaxis-realize` from its `bin/` directory. The release includes the standard library and a catalog of packages.
-
-The examples are one package, `library`, and two small ones that use it. [A first system](a-first-system.html) shows its file and the world file beside it; put both in an empty directory and run the commands there. Every example on these pages is cut from those packages, which `entaxis-systems test` checks before a page is written.

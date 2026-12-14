@@ -11,7 +11,7 @@
 /// shares, fixtures.spec the small books of the scenarios.
 package tutorial;
 use design-science, html, tutorial-markdown, tutorial-design, tutorial-pages, tutorial-outline,
-    tutorial-runner, tutorial-charts, tutorial-releases;
+    tutorial-runner, tutorial-charts, tutorial-releases, entaxis-ui, entaxis-ui-web;
 
 source wcag21 = "Web Content Accessibility Guidelines 2.1, W3C Recommendation 2018-06-05, \
     https://www.w3.org/TR/WCAG21/: success criterion 1.4.3 Contrast (Minimum), level AA, 4.5:1 \
@@ -58,11 +58,13 @@ system Production {
 
     state {
         stage: Stage = "planned";
+        original_cards: Bool = false;
         book: tutorial-outline::Book? = null;
         home: ReadPage? = null;
         chapters: List<ReadPage> = [];
         nav: tutorial-pages::Nav? = null;
         pages: List<tutorial-pages::Page> = [];
+        edition: ReaderEdition? = null;
         drafts: Map<String, String> = {};
         findings: List<tutorial-design::Finding> = [];
         files: Map<String, String> = {};
@@ -127,9 +129,30 @@ system Production {
 
     /// Draw every page and the style sheet, as drafts.
     operation render() {
+        let edition = reader_edition(state.pages, state.nav);
         require state.stage == "composed" else out-of-order;
+        require all(
+                    flatten(pluck(state.nav.parts, "chapters")),
+                    |c| trim(c.title) != "",
+                ) else unnamed-card;
+        require card_route_problems(state.pages, state.nav) == [] else invalid-card-route;
+        require state.original_cards || all(
+                    flatten(pluck(state.nav.parts, "chapters")),
+                    |c| valid_card(c),
+                ) else invalid-card;
+        // The source stages already name duplicate pages and anchors. Their scenarios inspect
+        // drafts to preserve the original diagnostic, and publish refuses the invalid book.
+        require !no_finding(state.findings, "duplicate-page")
+                    || !no_finding(state.findings, "duplicate-anchor")
+                    || supported_edition(edition) else unsupported-page;
         update {
-            drafts: site_files(state.pages, state.nav, state.book.theme, state.book.runtime),
+            drafts: site_files(
+                edition,
+                put(state.nav, "original_cards", state.original_cards),
+                state.book.theme,
+                state.book.runtime,
+            ),
+            edition: if len(state.findings) == 0 { edition } else { null },
             stage: "rendered",
         }
     }
@@ -254,14 +277,29 @@ system Production {
     /// The tutorial itself: its book gathered from content/, no stage with a finding, every page
     /// written.
     scenario publish {
+        // excerpt production-run
         step gather(book: tutorial_book());
         step parse();
         step compose();
         step render();
         step inspect();
         step publish();
+        // end production-run
         expect {
             state.findings == [];
+            state.edition.schema == "entaxis:pages/1";
+            pluck(pluck(state.edition.pages, "page"), "path") == pluck(state.pages, "path");
+            pluck(state.edition.pages[0].root.children[2].children, "id")
+                == ["introduction", "chapters", "closing"];
+            all(
+                slice(state.edition.pages, 1, len(state.edition.pages)),
+                |v| matching_next(v)
+                    && pluck(v.root.children[2].children, "id") == ["rail", "content", "outline"]
+                    && pluck(v.root.children[2].children[1].children, "id")
+                        == ["article", "neighbours"],
+            );
+            contains(state.files["index.html"], "data-eui=\"chapter\"");
+            contains(state.files["style.css"], ".eui-card");
             keys(state.files)
                 == ["index.html"] + map(state.chapters, |c| c.id + ".html")
                     + ["style.css", "mark.svg"]
@@ -272,6 +310,96 @@ system Production {
     }
 
     // end publish
+    /// The original card build keeps its original markup and omits the portable style.
+    scenario original-cards {
+        given { original_cards: true }
+        step gather(book: tutorial_book());
+        step parse();
+        step compose();
+        step render();
+        step inspect();
+        step publish();
+        expect {
+            state.findings == [];
+            contains(
+                state.files["index.html"],
+                "<li data-eui-id=\"item-" + state.nav.parts[0].chapters[0].id
+                    + "\"><a class=\"card\"",
+            );
+            !contains(state.files["index.html"], "data-eui=");
+            !contains(state.files["style.css"], ".eui-card");
+        }
+    }
+
+    /// UI201. A chapter without a usable accessible name cannot be published.
+    #[given_with({nav: fixture_nav("   ")})]
+    scenario unnamed-card {
+        given { stage: "composed" }
+        step render() refused(unnamed-card);
+        expect {
+            state.drafts == {} && state.files == {};
+        }
+    }
+
+    /// C03. No page exists for either card.
+    #[given_with({nav: fixture_nav("A")})]
+    scenario missing-card-route {
+        given { stage: "composed" }
+        step render() refused(invalid-card-route);
+        expect {
+            card_route_problems(state.pages, state.nav)
+                == ["unmapped-chapter", "unmapped-chapter"];
+            state.drafts == {} && state.files == {};
+        }
+    }
+
+    /// A valid but different page is not the destination either.
+    #[given_with({nav: fixture_nav("A"), pages: wrong_card_pages()})]
+    scenario conflicting-card-route {
+        given { stage: "composed" }
+        step render() refused(invalid-card-route);
+        expect {
+            card_route_problems(state.pages, state.nav) == ["chapter-path-mismatch"];
+            state.edition == null && state.drafts == {} && state.files == {};
+        }
+    }
+
+    /// C02. A title remains data both as text and inside the link label.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({book: card_book("\"><img src=x onerror=alert(1)> & 'chapter'")})]
+    scenario hostile-label {
+        expect {
+            contains(state.files["index.html"], "&lt;img src=x onerror=alert(1)&gt;");
+            !contains(state.files["index.html"], "<img src=x");
+        }
+    }
+
+    /// A01. Mixed-direction content retains the native order of its words.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({
+        book: card_book(
+            "فهم مساحة الحالات في Entaxis وكيفية استكشاف كل \
+                انتقال ممكن والتحقق من نتائج العمليات \
+                المختلفة",
+        )
+    })]
+    scenario translated-label {
+        expect {
+            contains(state.files["index.html"], "فهم مساحة الحالات في Entaxis");
+        }
+    }
+
+    /// L05. A title with no word boundaries must still fit at double text scale.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({
+        book: card_book("AnUnbrokenChapterNameWithNoSpacesOrHyphensToAllowAnyOrdinaryLineBreaksAtAll")
+    })]
+    scenario unbroken-label {
+        expect {
+            contains(state.files["index.html"], "AnUnbrokenChapterName");
+        }
+    }
+
     /// The small book breaks no rule and is published.
     #[given_with({book: small_book({}, {})})]
     scenario a-good-book-is-published {
@@ -365,6 +493,7 @@ system Production {
         {rule: "named-aside", found: ["named-aside a.html", "named-aside b.html"]},
     ])]
     scenario a-broken-rule-is-refused {
+        // excerpt rule-test
         step gather(book: breaking_book(default(case.book, case.rule)));
         step parse();
         step compose();
@@ -374,6 +503,7 @@ system Production {
         expect {
             state.files == {};
         }
+        // end rule-test
     }
 
     // end rule-cases
@@ -391,6 +521,18 @@ system Production {
         }
     }
 
+    /// A heading slug may end in the word used for a section link.
+    #[steps_of(a-good-book-is-published)]
+    #[given_with({
+        book: small_book({"b.md": "# B\n\n## Two\n\nOne.\n\n## Two jump\n\nTwo.\n"}, {})
+    })]
+    scenario distinct-heading-links {
+        expect {
+            contains(state.files["b.html"], "href=\"#two\"");
+            contains(state.files["b.html"], "href=\"#two-jump\"");
+        }
+    }
+
     /// A page with a runner of a unit the runtime holds is published with the runner's files, and
     /// only that page loads its script.
     #[steps_of(a-good-book-is-published)]
@@ -402,6 +544,7 @@ system Production {
     })]
     scenario a-runner-is-published {
         expect {
+            contains(state.files["b.html"], "<details><summary class=\"runner-name\">");
             has(state.files, "runner/runner.js") && has(state.files, "runner/units.js")
                 && has(state.files, "runner/module.js");
             contains(state.files["b.html"], "<script src=\"runner/runner.js\"");

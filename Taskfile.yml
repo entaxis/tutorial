@@ -7,12 +7,13 @@ vars:
   ER: '{{.ENTAXIS}}/bin/entaxis-realize'
   DOMAIN_FILES: agentic/agentic.spec boundary-http.spec consensus.spec construction.spec database.spec distributed.spec governance.spec http.spec industry.spec market.spec messaging.spec networks.spec organization.spec patterns.spec software-delivery.spec software-engineering.spec topology.spec traffic.spec
   DOMAINS: '{{range $i, $f := splitList " " .DOMAIN_FILES}}{{if $i}} {{end}}-w {{$.ENTAXIS}}/systems/specs/domains/{{$f}}{{end}}'
-  WORLD: -w spec -w content -w runtime -w records -w deploy -w {{.ENTAXIS}}/systems/specs/pillars -w {{.ENTAXIS}}/systems/specs/std {{.DOMAINS}}
+  BOOK: -w content -w runtime -w records -w deploy -w {{.ENTAXIS}}/systems/specs/pillars -w {{.ENTAXIS}}/systems/specs/std {{.DOMAINS}}
+  WORLD: '-w spec {{.BOOK}}'
   REALIZE: '{{.ER}} {{.WORLD}} simulate --system tutorial/Production --scenario publish --field files --as tree'
   SCRIPT: '{{.ER}} {{.WORLD}} simulate --system tutorial-eval/Script --scenario write --field pages --as json --out records/eval/script.json'
   REPORT: '{{.ER}} {{.WORLD}} simulate --system tutorial-eval/Report --scenario write --field markdown --as text --out records/eval/walkthrough.md'
-  CANONICAL: spec/tutorial-outline.spec spec/tutorial-outline/*.spec spec/markdown.spec spec/design.spec spec/tutorial.spec spec/tutorial/*.spec spec/runner.spec spec/charts.spec spec/releases.spec spec/eval.spec spec/tools.spec spec/vendors/claude-code.spec spec/vendors/entaxis-cli.spec spec/vendors/docker.spec spec/examples/library.spec spec/examples/library-search.spec spec/ux.spec
-  UNIT: '{{.ES}} {{.WORLD}} synthesize library/LibraryInBrowser --target browser'
+  CANONICAL: ux/fit.spec spec/ui/entaxis-ui.spec spec/ui/entaxis-ui/*.spec spec/tutorial-outline.spec spec/tutorial-outline/*.spec spec/markdown.spec spec/design.spec spec/tutorial.spec spec/tutorial/*.spec spec/runner.spec spec/charts.spec spec/releases.spec spec/eval.spec spec/tools.spec spec/vendors/claude-code.spec spec/vendors/entaxis-cli.spec spec/vendors/docker.spec spec/examples/library.spec spec/examples/library-search.spec spec/ux.spec
+  UNIT: '{{.ES}} -w spec/examples/library.spec --closure library synthesize library/LibraryInBrowser --target browser --verify'
   RUN: '{{.ES}} run --run-home build/run --logs build/run/.entaxis-run'
   ON_PATH: 'PATH="$(cd {{.ENTAXIS}}/bin && pwd):$PATH"'
   IMAGE: entaxis-tutorial/shelf:{{.ENTAXIS_VERSION}}
@@ -28,6 +29,46 @@ tasks:
   default:
     cmds:
       - task: build
+
+  pages:
+    desc: Write the checked page projection used by the site and native readers
+    cmds:
+      - mkdir -p build
+      - '{{.ER}} {{.WORLD}} simulate --system tutorial/Production --scenario publish --field edition --as json --out build/pages.json --print stage,findings'
+
+  ui-check:
+    desc: Rebuild with the released Entaxis UI SDK and compare both projections with the standalone book
+    requires:
+      vars: [ENTAXIS_UI]
+    vars:
+      APP:
+        sh: printf ' -w %s' spec/*.spec spec/examples spec/tutorial spec/tutorial-outline spec/vendors
+      FIT: '{{.ES}} -w "{{.ENTAXIS_UI}}/0-spec" -w "{{.ENTAXIS_UI}}/2-headless/entaxis-ui-page-check.spec" -w ux/fit.spec --closure tutorial-fit'
+      SDK_WORLD: '{{.APP}} {{.BOOK}} -w "{{.ENTAXIS_UI}}/0-spec/entaxis-ui.spec" -w "{{.ENTAXIS_UI}}/0-spec/entaxis-ui" -w "{{.ENTAXIS_UI}}/targets/web/entaxis-ui-web.spec"'
+    preconditions:
+      - 'test "$(cat "{{.ENTAXIS_UI}}/VERSION")" = v0.2.0'
+    cmds:
+      - task: pages
+      - '{{.ES}} {{.SDK_WORLD}} check'
+      - '{{.ES}} {{.SDK_WORLD}} test --system tutorial/Production --full'
+      - '{{.ER}} {{.SDK_WORLD}} simulate --system tutorial/Production --scenario publish --field edition --as json --out build/sdk-pages.json'
+      - cmp build/pages.json build/sdk-pages.json
+      - '{{.FIT}} check'
+      - >-
+        {{.FIT}} query 'input | select chapter_fit(it)'
+        --in build/sdk-pages.json --lines > build/fit.json
+      - >-
+        {{.FIT}} query 'input | select it.accepted'
+        --in build/fit.json --lines --exit-status
+      - rm -rf build/sdk-site
+      - '{{.ER}} {{.SDK_WORLD}} simulate --system tutorial/Production --scenario publish --field files --as tree --out build/sdk-site'
+      - diff -qr site build/sdk-site
+
+  card-fixtures:
+    desc: Build the three small books for checking chapter labels
+    cmds:
+      - for: [hostile-label, translated-label, unbroken-label]
+        cmd: '{{.ER}} {{.WORLD}} simulate --system tutorial/Production --scenario {{.ITEM}} --field files --as tree --out build/{{.ITEM}} --print stage,findings'
 
   check:
     desc: The world loads clean, every scenario and example passes (the production of the real book among them), the code packages are canonical, every closed S1 or S2 finding of ux/findings/ names its regression asset (tutorial-ux/Findings), the interpreter module in runtime/ is the release's, the browser unit in runtime/ and the state graphs in records/graphs/ are what synthesize and check-model write now, and the reading script, its report and site/ are what a fresh realization writes (the realizations of entaxis.world.yaml).
@@ -47,6 +88,12 @@ tasks:
       - '{{.ON_PATH}} {{.RUN}} --system tutorial-tools/Graphs --scenario write -p out=build/graphs-check --execute'
       - diff -r records/graphs build/graphs-check
       - '{{.ER}} {{.WORLD}} batch --check'
+
+  original-cards:
+    desc: Build the original chapter links without the portable card styles into build/original
+    cmds:
+      - rm -rf build/original
+      - '{{.ER}} {{.WORLD}} simulate --system tutorial/Production --scenario original-cards --field files --as tree --out build/original --print stage,findings'
 
   build:
     desc: Realize the site into build/site.next with the scenario publish of tutorial/Production, then swap it in as site/.

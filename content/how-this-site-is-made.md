@@ -1,32 +1,25 @@
 # How this tutorial is made
 
-This site is the output of a system written in entaxis. Its text is markdown, its structure an outline, its look a set of tokens and components, and its production a process with stages and rules. No page of it was written as HTML, and no page loads anything from another host. Its three scripts, the bar's (search and menu), the Copy buttons' and the runner's, are files the production writes beside the pages.
+The tutorial builds itself. Edit the chapter you’re reading in `content/how-this-site-is-made.md`. A system called `tutorial/Production` turns that file into the page, its entry in the contents and the text you can search.
 
 ## Content apart from structure
 
-Each kind of source has its own place:
+| To change | Start here |
+|---|---|
+| A chapter’s text | `content/` holds one Markdown file per page. |
+| Chapter order | `spec/tutorial-outline.spec` lists the files in each part. |
+| The page layout | `spec/tutorial/page.spec` defines the reading order, columns and links. |
+| Web components | `spec/pages.spec` renders JSX. The page and chapter types live in `spec/ui/`. |
+| Colours and type | `spec/design.spec` defines the theme and checks contrast. The CSS files beside it style the elements. |
+| Checks before publishing | `spec/tutorial.spec` defines the stages and the reasons a build can fail. |
+| Examples | `spec/examples/` contains the library, its web service and the searches. |
+| The browser exercise | `spec/runner.spec` builds the controls. `runtime/` holds the browser unit and interpreter. |
+| Graphs and releases | `records/` supplies the data for `spec/charts.spec` and `spec/releases.spec`. |
+| Container examples | `deploy/` contains the Dockerfiles and Compose file. |
 
-| Source | What it holds | Written in |
-|---|---|---|
-| `content/` | the text of every page, one file each | markdown |
-| `spec/tutorial-outline.spec`, `spec/tutorial-outline/` | which pages exist, in which order and part, and which file holds each | entaxis |
-| `spec/markdown.spec` | the markdown reader and the code highlighter | entaxis |
-| `spec/design.spec`, `spec/design.css`, `spec/media.css` | the colour tokens and the contrast rule; the style sheet's rules | entaxis; CSS |
-| `spec/pages.spec` | the page components | entaxis, with JSX |
-| `spec/tutorial.spec`, `spec/tutorial/` | the stages, the rules and the scenarios that hold them | entaxis |
-| `spec/runner.spec`, `spec/runner.js`, `spec/runner.css` | the scenario runner: its data, page script and style | entaxis; JavaScript; CSS |
-| `spec/nav.js`, `spec/copy.js`, `spec/tutorial/search.spec` | the scripts of the bar on top (search, menu) and of the Copy buttons; the search index | JavaScript; entaxis |
-| `spec/charts.spec`, `spec/charts.css` | the layout of a state graph and the records the graphs are kept as | entaxis; CSS |
-| `spec/releases.spec`, `spec/releases.css` | the summary of a release of this tutorial | entaxis; CSS |
-| `spec/eval.spec`, `spec/vendors/` | the walkthrough: a model reads the site as a newcomer and says what it learned | entaxis |
-| `runtime/` | the browser unit of the library and the interpreter as WebAssembly | written by `task unit` and `task module` |
-| `records/` | the state graphs of the library, what changed in each release of this tutorial, and the sessions with the containers | written by `task graphs`, `task release`, `task session` and `task library-session` |
-| `deploy/` | the Dockerfiles of the shelf's image and the library's, and the compose file of the library's two containers | Dockerfile, compose |
-| `spec/examples/` | the packages `library`, `library-web` and `library-search`, which every example on these pages is cut from | entaxis, `library-web` with JSX |
+The first heading gives a chapter its title. The first paragraph supplies its summary. The outline groups the chapters into parts. Here is how the first two chapters enter the book.
 
-A markdown file holds prose only: its title is its first heading, its lead its first paragraph. The outline holds no prose: it names files, orders them, and groups them into parts. The two meet in one value, the book:
-
-```spec excerpt=tutorial-outline#book
+```spec excerpt=tutorial-outline#first-part
 ```
 
 Each file is a `data-input` of the package: a declaration that names a file, whose content the package reads as a value when the world loads. The start page's:
@@ -38,23 +31,23 @@ Each file is a `data-input` of the package: a declaration that names a file, who
 
 ## Six stages
 
-The system `tutorial/Production` takes the book through six stages in order: gather, parse, compose, render, inspect, publish. A stage is refused before the one ahead of it has run. Each stage records what breaks a rule as a finding, and `publish` is refused, by the rule's name, while any finding is open.
+Open the `publish` scenario in `spec/tutorial.spec`. It gathers the book, parses the Markdown and composes each page. It then renders drafts, inspects them and publishes the files. Each operation checks that the previous step ran.
 
-```spec excerpt=tutorial#stages
+```spec excerpt=tutorial#production-run
 ```
 
 ## The rules
 
-Every rule the site is held to is a refusal of `publish`, the last operation above. The `///` line over each `require` names the stage that finds a break of it, and what it asks.
+Try changing a link to point to a missing chapter. The inspection records a finding with the file and the broken link. `publish` refuses the book and leaves the previous site intact. The `///` line above each `require` explains which check produced the finding.
 
 The table of rules is read from those refusals, so a rule is written in one place. `decl(name)` reads a declaration of the world as a value, here the production itself:
 
 ```spec excerpt=tutorial#rules
 ```
 
-One scenario holds every rule a book can break. Each case gives the production a small book that breaks one rule (`breaking_book`), expects what `inspect` finds, and expects `publish` refused by the rule's name:
+The `a-broken-rule-is-refused` scenario gives each rule a small book that breaks it. Here are the steps that run for each case. The last check requires the set of output files to be empty.
 
-```spec excerpt=tutorial#rule-cases
+```spec excerpt=tutorial#rule-test
 ```
 
 `#[cases([...])]` runs the scenario once for each case in its list, and `case.rule` and `case.found` read the fields of the case being run.
@@ -81,7 +74,14 @@ The layout is a function of `tutorial-charts`: one varying field puts the states
 
 ## Pages from components
 
-The pages are JSX components of the package `tutorial-pages`, drawn by the language's renderer, which escapes every value it writes. Markdown is read into blocks and runs, never into HTML text, so a page holds only the markup its components write. A chapter's card on the start page:
+The production builds a tree for each page. Start with a chapter. Its row holds the chapter list, the article with the previous and next links, and the headings of this page.
+
+```spec excerpt=tutorial#reading-view
+```
+
+The row names the layout `reading` in `tutorial_layouts()`. At a width of 1280 the side columns take 264 and 216 units. The middle column gets the remaining space after the gaps. At 375 only the middle column remains. The chapter list moves into the menu and the article offers its own list of headings.
+
+The web renderer walks the tree once at build time. Its JSX components escape the text of each heading and link. A native reader can consume the same tree. The start page repeats this projection for every chapter.
 
 ```spec excerpt=tutorial-pages#card
 ```
@@ -93,15 +93,23 @@ The style sheet names tokens, and the tokens are numbers. The rule `low-contrast
 
 ## Build it
 
-```sh
-task check
-task build
-```
-
-`task check` runs `check`, `test` (every scenario, the scenario `publish` over the real book among them) and `fmt --check`, holds `runtime/` and `records/graphs/` to what the commands write now, then holds `site/` to a fresh realization. `task build` writes the site:
+From the tutorial repository, use the Entaxis version and directory layout in its README. Run these checks first.
 
 ```sh
-entaxis-realize -w spec -w content -w runtime -w records -w deploy -w <release>/systems/specs/pillars -w <release>/systems/specs/std simulate --system tutorial/Production --scenario publish --field files --as tree --out site
+entaxis-systems check
+entaxis-systems test --system tutorial/Production
 ```
 
-The scenario `publish` is the production: it gathers the book, runs every stage, and expects no finding. When a rule breaks, `publish` is refused by the rule's name, the scenario fails with every finding (its rule, its file and what was found) in its message, and nothing is written.
+Export the web files into a fresh directory. Open `build/preview/index.html` in a browser. The browser only needs the interpreter when you run an exercise.
+
+```sh
+entaxis-realize simulate --system tutorial/Production \
+  --scenario publish --field files --as tree --out build/preview
+```
+
+To inspect the layout, export `edition` from the same scenario. Look for `layouts` and the tree under `pages[0].root`. Change one of the widths in `tutorial_layouts()`, then build both outputs again.
+
+```sh
+entaxis-realize simulate --system tutorial/Production \
+  --scenario publish --field edition --as json --out build/pages.json
+```

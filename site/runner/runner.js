@@ -117,8 +117,10 @@
       if (!engine) status.textContent = L.loading;
       sec.dataset.busy = 'true';
       const e = await ready();
-      sec.dataset.where = e.where;
-      status.textContent = L.ready + ' · ' + Math.round(e.bytes / 1048576 * 10) / 10 + ' MB · ' + (e.where === 'worker' ? L.in_worker : L.on_page);
+      if (!sec.dataset.where) {
+        sec.dataset.where = e.where;
+        status.textContent = L.ready + ' · ' + Math.round(e.bytes / 1048576 * 10) / 10 + ' MB · ' + (e.where === 'worker' ? L.in_worker : L.on_page);
+      }
       return e;
     };
     const fail = (err) => { status.textContent = L.error + ': ' + (err && err.message || err); sec.dataset.busy = 'false'; };
@@ -149,17 +151,16 @@
     };
 
     // a scenario's steps, one after the other, with the state each left
-    for (const b of sec.querySelectorAll('.runner-name')) {
-      b.onclick = async () => {
-        const row = b.closest('.runner-row');
-        const list = row.querySelector('.runner-steps');
-        if (row.dataset.open === 'true') { row.dataset.open = 'false'; list.textContent = ''; return; }
+    for (const details of sec.querySelectorAll('.runner-row details')) {
+      const row = details.closest('.runner-row');
+      const list = details.querySelector('.runner-steps');
+      details.ontoggle = async () => {
+        if (!details.open || list.childElementCount || list.ariaBusy === 'true') return;
+        list.ariaBusy = 'true';
         try {
           const e = await go();
           const r = await e.ask(system, { op: 'steps', system, scenario: row.dataset.scenario });
           if (r.error) throw new Error(r.error);
-          row.dataset.open = 'true';
-          list.textContent = '';
           let before = r.start || {};
           for (const s of r.steps) {
             const li = document.createElement('li');
@@ -189,6 +190,7 @@
           }
           sec.dataset.busy = 'false';
         } catch (err) { fail(err); }
+        finally { list.ariaBusy = 'false'; }
       };
     }
 

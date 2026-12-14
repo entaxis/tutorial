@@ -343,6 +343,22 @@ fn layout_guards() -> List<LayoutGuard> {
             pattern: "\\.code pre \\{[^}]*background-attachment: local",
         },
         {
+            guard: "code-wrap",
+            keeps: "a long line wraps without changing its source or indentation",
+            pattern: "\\.code pre \\{[^}]*white-space: pre-wrap;[^}]*overflow-wrap: \
+                anywhere;[^}]*text-indent: 1\\.5ch hanging each-line",
+        },
+        {
+            guard: "runner-result",
+            keeps: "the live result has a row below the scenario and its expected answer",
+            pattern: "\\.runner-live \\{[^}]*grid-area: 3 / 1 / auto / -1",
+        },
+        {
+            guard: "brand-fit",
+            keeps: "the search field leaves room for the full home link",
+            pattern: "\\.brand \\{[^}]*flex: none",
+        },
+        {
             guard: "rail-cue",
             keeps: "the chapter list fades where it scrolls on",
             pattern: "\\.side, \\.toc \\{[^}]*mask-image",
@@ -469,6 +485,22 @@ examples layout_findings {
              {
                  rule: "layout",
                  at: "style.css",
+                 what: "code-wrap: a long line wraps without changing its source or indentation",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "runner-result: the live result has a row below the scenario and its \
+                     expected answer",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
+                 what: "brand-fit: the search field leaves room for the full home link",
+             },
+             {
+                 rule: "layout",
+                 at: "style.css",
                  what: "rail-cue: the chapter list fades where it scrolls on",
              },
              {
@@ -584,7 +616,9 @@ examples layout_findings {
              },
          ];
     case(
-        "html { overflow-x: clip; }\n.code pre { background-attachment: local; }\n.side, .toc { \
+        "html { overflow-x: clip; }\n.code pre { white-space: pre-wrap; overflow-wrap: anywhere; \
+            text-indent: 1.5ch hanging each-line; background-attachment: local; }\n.brand { \
+            flex: none; }\n.runner-live { grid-area: 3 / 1 / auto / -1; }\n.side, .toc { \
             mask-image: none; }\n.prose > p, .prose > ul { max-width: 44em; }\ncode.chip, \
             .chip-words > span { display: inline-block; }",
     ) => [
@@ -773,7 +807,7 @@ examples copy_findings {
 /// step and puts every other text after the chapters; a page without the list, a second primary
 /// link or none breaks it too.
 fn action_findings(p: String, html: String) -> List<tutorial-design::Finding> {
-    let start = max(0, index_of(html, "<main id=\"content\" class=\"home\">"));
+    let start = max(0, index_of(html, "<main id=\"content\" class=\"home\""));
     let end = index_of(html, "id=\"chapters\"");
     let head = if end < start { slice(html, start, len(html)) } else { slice(html, start, end) };
     let cards = regex_find_all(html, "<a class=\"card\" href=\"([^\"]*)\"");
@@ -876,7 +910,7 @@ examples summary_findings {
 /// What the start page breaks: rule one-action (action_findings) and rule card-summary
 /// (summary_findings). Any other page breaks neither.
 fn home_findings(p: String, html: String, css: String) -> List<tutorial-design::Finding> {
-    if contains(html, "<main id=\"content\" class=\"home\">") {
+    if contains(html, "<main id=\"content\" class=\"home\"") {
         action_findings(p, html) + summary_findings(p, html, css)
     } else {
         []
@@ -898,7 +932,7 @@ fn nav_findings(drafts: Map<String, String>) -> List<tutorial-design::Finding> {
 /// What the navigation of one drawn page lacks: on a chapter page its sections in a disclosure and
 /// its name in the bar on top; on any page a name for each side landmark.
 fn page_nav_findings(p: String, html: String) -> List<tutorial-design::Finding> {
-    (if contains(html, "<main id=\"content\" class=\"main\">") {
+    (if contains(html, "<main id=\"content\" class=\"main\"") {
         section_findings(p, html) + here_findings(p, html)
     } else {
         []
@@ -975,7 +1009,7 @@ fn listed_findings(p: String, html: String) -> List<tutorial-design::Finding> {
     let ids = map(regex_find_all(html, "<h2 id=\"([^\"]+)\""), |m| m[1]);
     if side == "" {
         []
-    } else if !contains(item, "<ol class=\"contents-sections\">") {
+    } else if !contains(item, "<ol class=\"contents-sections\"") {
         [finding("section-list", p, "the list of chapters lists no section under the chapter")]
     } else {
         map(
@@ -1101,7 +1135,11 @@ examples aside_findings {
 /// sections below 76rem, where the column of its headings goes (rule section-list), and the line
 /// naming it below 64rem, where the list of chapters goes into the menu (rule current-chapter).
 fn narrow_findings(css: String) -> List<tutorial-design::Finding> {
-    (if regex_find(css, "@media \\(max-width: 76rem\\) \\{\\s*\\.page-toc \\{ display: block")
+    (if regex_find(
+        css,
+        "@media \\(max-width: 76rem\\) \\{\\s*(?:\\.page-toc|\\[data-eui-layout=\"compact\"\\]) \
+            \\{ display: block",
+    )
         == null {
         [finding("section-list", "style.css", "no disclosure of the sections below 76rem")]
     } else {
