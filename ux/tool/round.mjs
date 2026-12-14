@@ -331,7 +331,8 @@ for (const vp of viewports) {
       }
       m.graph_failures = await page.evaluate(clippedGraphs);
       if (phone && await page.locator('figure[data-graph]').count()) {
-        for (const width of [320, 375]) {
+        // A 320 px window can reserve up to 16 px for its vertical scrollbar.
+        for (const width of [304, 308, 320, 375]) {
           await page.setViewportSize({ width, height: vp.height });
           m.graph_failures.push(...await page.evaluate(clippedGraphs));
         }

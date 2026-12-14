@@ -703,11 +703,15 @@ fn profile_rule(p: GraphProfile, next: GraphProfile, first: Bool) -> String {
     )
 }
 
-/// The original SVG attributes supply the widest profile without a container rule.
+/// The original SVG attributes supply the widest profile without a container rule. Use up to 8 px
+/// of the page gutter on each side when a scrollbar takes space from the narrowest drawing. The
+/// frame adds two 1 px borders to the canvas.
 fn charts_css() -> String {
     let rows = graph_profiles();
+    let frame = str(first(rows).offer + 2) + "px";
+    let inset = "  .sg { margin-inline: clamp(-8px, (100% - " + frame + ") / 2, 0px); }";
     let rules = map(range(len(rows) - 1), |i| profile_rule(rows[i], rows[i + 1], i == 0));
-    replace(chart_rules(), "  /* diagram profiles */", join_with(rules, "\n"))
+    replace(chart_rules(), "  /* diagram profiles */", join_with([inset] + rules, "\n"))
 }
 
 /// Writes a state graph record from the file `check-model --graph` wrote, then removes that file.

@@ -972,6 +972,7 @@ li.bad .runner-said { color: var(--warn-text); }
 /* Select profiles by the graph's actual available width. Older browsers retain the keyboard scrollport. */
 @supports (d: path("M0 0 L1 1")) and (translate: 1px) {
   .sg { container: diagram / inline-size; }
+  .sg { margin-inline: clamp(-8px, (100% - 280px) / 2, 0px); }
   @container diagram (width < 333px) {
     .sg-canvas { padding-inline: var(--pad-278); }
     .sg-svg { width: var(--width-278); height: var(--graph-height); }
