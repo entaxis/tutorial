@@ -1,0 +1,23 @@
+{
+  "system": "entaxis-ui-fitting/Fit",
+  "objective": "compact",
+  "expression": "measures.rows",
+  "sense": "minimize",
+  "candidates": 42,
+  "feasible": 12,
+  "best": {
+    "variant": "",
+    "params": {
+      "one_until": 736,
+      "two_until": 1088
+    },
+    "value": 10766.0,
+    "feasible": true,
+    "scenario_ok": true,
+    "measures": {
+      "rows": 10766,
+      "min_width": 331,
+      "feasible": 1
+    }
+  }
+}

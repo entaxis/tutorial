@@ -39,7 +39,21 @@ markdown documents. content + structure must be seperated".
   or more, a size under `1em` only inside `max()` with a floor of `.875rem`. A code span is a chip
   (`Chip` in `pages.spec`, `code_words`): one word `<code class="chip">`, several
   `<code class="chip-words">` with a span per word, so it breaks at its spaces only.
-- `spec/pages.spec` (`tutorial-pages`): every JSX component, top-down from `Doc`, with a comment
+- `spec/tutorial/page.spec` defines both page trees and the responsive frames. Keep structural
+  layout, reading order and links there. `spec/ui/entaxis-ui/page.spec` checks the projected nodes.
+  `task pages` exports the edition consumed by `Doc` to `build/pages.json`. The web adapters
+  are `DrawNode` in `spec/pages.spec` and `page_styles` in `spec/tutorial/page-style.spec`.
+  Preserve source diagnostics and test both sides of any changed breakpoint.
+  With the unpacked Entaxis UI v0.2.0 release, run `slot --here task ui-check ENTAXIS_UI=<path>`
+  after `task build`. It loads the application without `spec/ui/` against the release's page
+  and web packages, compares the full edition and every web file, then checks the chapter
+  groups in `ux/fit.spec`. Keep the SDK external. The public build must stand on its own.
+- `spec/ui/entaxis-ui.spec` holds the self-contained Entaxis UI chapter definition and typed
+  projection. Keep it compatible with the pinned tutorial release. `spec/ui/entaxis-ui-web.spec`
+  owns the escaped link and card CSS. The tutorial still owns the list, routes and theme.
+  Validate the card against the composed page table before writing drafts. Check the original
+  links with `task original-cards` and the small label books with `task card-fixtures`.
+- `spec/pages.spec` (`tutorial-pages`): page components, top-down from `Doc`, with a comment
   tree of which component draws which (`refs` does not follow JSX); `Icon` draws `mark.svg` from
   the theme. It declares `pre`, `hr` and `script`, which std `html` lacks.
 - `spec/tutorial.spec` (package `tutorial`): `tutorial/Production`, six stages (`gather`, `parse`,
@@ -168,12 +182,10 @@ markdown documents. content + structure must be seperated".
   reading script, its report, `site/`), which
   `task check` holds with one `entaxis-realize ... batch --check` (`entaxis-realize` reads them
   from the manifest but ignores its roots, so it keeps `WORLD`). Without `-w`, `entaxis-systems`
-  takes `pillars` and `std` from the release's library: 67 packages in all (0.6.3), which
-  `check`, `test` and the graphs use. `pillars` and `std` are not roots: as roots, `test` runs
-  every package of the
-  release's `std` (122 packages, 2467 scenarios) and `formats/fmt_rel` example 3 fails there
-  (0.3.0). `synthesize` keeps `WORLD`: from the library it names a file `computer-science.spec`
-  where the unit has `pillars/computer-science.spec`.
+  takes `pillars` and `std` from the release's library. Keep them out of the default roots
+  so `test` runs the packages used by the tutorial. The browser unit uses
+  `-w spec/examples/library.spec --closure library`. Its `synthesize --verify` result must be
+  identical to the reader's command from the repository root, including the world digest.
 - `spec/tools.spec` (`tutorial-tools`, `layer world;`): the tools that keep `records/` current,
   each a composite of a vendor part and a part of its own, stepped by its scenario (step arguments
   read `params` and `parts.<p>.<field>`): `Graphs`, `ReleaseFiles` + `ReleaseRecord`,
@@ -305,7 +317,7 @@ New rule, so `task check` passes:
 
 ## Commands
 
-- Language: release 0.6.3 at `../entaxis/dist/entaxis-0.6.3-x86_64-unknown-linux-gnu`
+- Language: release 0.7.1 at `../entaxis/dist/entaxis-0.7.1-x86_64-unknown-linux-gnu`
   (`ENTAXIS_VERSION`, from which `ENTAXIS` is made, in the Taskfile). Its standard library is
   found next to `bin/`, its interpreter module in `lib/`.
 - `task move`: after moving to another entaxis release (below), the module, the unit, the
@@ -326,7 +338,7 @@ New rule, so `task check` passes:
 - `slot --here task build`: realizes `tutorial/Production` scenario `publish` into
   `build/site.next`, then swaps it in as `site/`.
 - `task fmt`: canonical form of the files of `CANONICAL` (Taskfile): every `.spec` file but
-  `pages.spec` and `examples/library-web.spec`: the 0.3.0 printer turned a JSX component into
+  `pages.spec`, `entaxis-ui-web.spec` and `examples/library-web.spec`: the 0.3.0 printer turned a JSX component into
   a `yaml!` block, and the 0.6.3 one keeps it but moves their excerpt marks. A new `.spec` file
   goes into `CANONICAL` unless it holds a component.
 - Screenshots for a visual check: the headless shell under `~/.cache/ms-playwright/`,

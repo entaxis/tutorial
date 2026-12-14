@@ -74,6 +74,7 @@ fn tutorial_book() -> Book {
         site: tutorial_site(),
         home: {file: "index.md", text: index_md()},
         parts: [
+            // excerpt first-part
             {
                 title: "Understand",
                 chapters: [
@@ -81,6 +82,7 @@ fn tutorial_book() -> Book {
                     {file: "entaxis-and-lean.md", text: entaxis_and_lean_md()},
                 ],
             },
+            // end first-part
             {
                 title: "Write",
                 chapters: [

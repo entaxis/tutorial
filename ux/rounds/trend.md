@@ -40,3 +40,13 @@ Keys added in R-06:
 | R-06 before | 56 | 93 | 2 | 28 (probe) | 133062 | 16906 | 49 | 10 |
 | R-06 after | 0 | 0 | 0 | 0 | 137563 | 16983 | 49 | 10 |
 | v0.5.0 | 0 | 0 | 0 | 0 | 142170 | 17085 | 49 | 10 |
+
+## Round 7
+
+[Grid search, browser exercise and checks](R-07/triage.md). The reference uses the
+same Core release as the updated reader. Both builds completed 48 of 48 tasks.
+
+| build | code cut at 390 | side cut at 1024 | pages at 390 px | longest page px | actions max | looks max |
+|---|---|---|---|---|---|---|
+| [611b1a2](R-07/before/round.json) | 67 | 13 | 145426 | 17110 | 46 | 10 |
+| [R-07](R-07/after/round.json) | 0 | 0 | 137102 | 14115 | 28 | 6 |
