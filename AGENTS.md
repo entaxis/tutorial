@@ -317,7 +317,7 @@ New rule, so `task check` passes:
 
 ## Commands
 
-- Language: release 0.7.1 at `../entaxis/dist/entaxis-0.7.1-x86_64-unknown-linux-gnu`
+- Language: release 0.7.2 at `../entaxis/dist/entaxis-0.7.2-x86_64-unknown-linux-gnu`
   (`ENTAXIS_VERSION`, from which `ENTAXIS` is made, in the Taskfile). Its standard library is
   found next to `bin/`, its interpreter module in `lib/`.
 - `task move`: after moving to another entaxis release (below), the module, the unit, the
