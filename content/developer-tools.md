@@ -4,7 +4,7 @@ You write entaxis in a terminal and in an editor, and agents will use it too. Th
 
 ## The command line
 
-A release holds two programs. `entaxis-systems` checks, tests, formats, explores, model-checks and compares a world: 67 commands in 0.7.3. `entaxis-realize` writes what systems render and serves them: 13 commands, among them `simulate`, `serve` and `client`. [What you can do with it](what-you-can-do.html) maps the commands by task.
+A release holds two programs. `entaxis-systems` checks, tests, formats, explores, model-checks and compares a world: 67 commands in 0.7.4. `entaxis-realize` writes what systems render and serves them: 13 commands, among them `simulate`, `serve` and `client`. [What you can do with it](what-you-can-do.html) maps the commands by task.
 
 - **A world.** Each command loads the files the `-w` paths name, as in `entaxis-systems -w library.spec -w <release>/systems/specs/pillars -w <release>/systems/specs/std check`. Without `-w` it looks upward for `entaxis.world.yaml` and loads its `roots` ([A first system](a-first-system.html) shows one).
 - **Run records.** Every run writes its record under `.entaxis-run/`, or under the directory `ENTAXIS_RUN_HOME` names. They are for reading runs back (`metrics`, `metrics diff`); keep the directory out of version control.
@@ -38,7 +38,7 @@ completion          after params.copie: copies
 A folder with an `entaxis.world.yaml` is checked over the roots it names, like `entaxis-systems check` there. Any other folder is checked against the whole catalog the server was built with: the packages that come with a build of the language. `ENTAXIS_LSP_CATALOG` names another catalog.
 
 > [!NOTE]
-> Use `entaxis-dev-tools 0.5.0` with Entaxis 0.7.1. Install that pair in a separate directory. The examples in this tutorial use Entaxis 0.7.3.
+> Use `entaxis-dev-tools 0.5.0` with Entaxis 0.7.1. Install that pair in a separate directory. The examples in this tutorial use Entaxis 0.7.4.
 
 ## Install the tools
 
@@ -88,7 +88,7 @@ grammar = "entaxis"
 - **synthesise**: derive the scenarios a system obliges, run mutants, suggest expectations and accept them.
 - **refactor** and **edit**: rename, code actions, formatting, and reading and changing a file by its outline, then check and test.
 
-An edit is shown first and written only when the agent applies it, and only inside the workspace. The protocol itself is in the catalog too: release 0.7.3 has the package `mcp` (`domains/mcp.spec`), whose system `McpSession` agrees on one protocol version and calls a tool only with the arguments its input schema requires.
+An edit is shown first and written only when the agent applies it, and only inside the workspace. The protocol itself is in the catalog too: release 0.7.4 has the package `mcp` (`domains/mcp.spec`), whose system `McpSession` agrees on one protocol version and calls a tool only with the arguments its input schema requires.
 
 For Claude Code, the plugin `entaxis` bundles the language server, the MCP server and the knowledge to use them. `claude --plugin-dir entaxis-dev-tools/plugin` loads it for one session. Its skills cover the language, verifying, navigating and setting up. Its commands `/entaxis:check`, `/entaxis:test`, `/entaxis:review` and `/entaxis:new-package` run the tools, and its agents write and review packages. One agent works with the MCP tools, the language server and reading alone, without a shell or a file editor.
 

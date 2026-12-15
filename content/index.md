@@ -11,9 +11,9 @@ Your shelf has three copies of a book. What happens on the fourth loan? Write th
 
 You can read the examples and [run the library in your browser](run-it-in-your-browser.html) without installing anything.
 
-To follow along in a terminal, download Entaxis 0.7.3 from `https://github.com/entaxis/entaxis/releases`. Choose Linux or macOS and the archive for your processor, x86_64 or ARM64. Check the download against its SHA-256 file, then unpack it. Add the archive’s `bin/` directory to your path for `entaxis-systems` and `entaxis-realize`.
+To follow along in a terminal, download Entaxis 0.7.4 from `https://github.com/entaxis/entaxis/releases`. Choose Linux or macOS and the archive for your processor, x86_64 or ARM64. Check the download against its SHA-256 file, then unpack it. Add the archive’s `bin/` directory to your path for `entaxis-systems` and `entaxis-realize`.
 
-[A first system](a-first-system.html) shows the two files you need. Put them in an empty directory and run the commands there. The examples on these pages come from the same packages that the tutorial tests.
+[A first system](a-first-system.html) shows the two files you need. Put them in an empty directory and run the commands there. The lending library examples come from the same packages that the tutorial tests.
 
 ## Checked, run and built
 

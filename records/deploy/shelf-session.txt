@@ -1,5 +1,5 @@
 library sha256:88439fcf9fe10c2ba7702a4136396cfb2517f386441169202de88dd2cd8c42ce
-$ docker run -d --name shelf -p 8080:8080 -v shelf-data:/data entaxis-tutorial/shelf:0.7.3
+$ docker run -d --name shelf -p 8080:8080 -v shelf-data:/data entaxis-tutorial/shelf:0.7.4
 $ curl -s -X GET $URL/shelf
 {"copies":3,"on_loan":0,"available":3} (200)
 $ curl -s -X POST $URL/loans
