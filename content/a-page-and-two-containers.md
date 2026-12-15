@@ -1,6 +1,6 @@
 # A page, and the library in two containers
 
-A placement says where the parts of a system run. This chapter gives the library a page in the browser, then splits it in two: a front end that serves the page and runs the desk, and a back end that runs the shelf, each in its own container, talking over HTTP. In release 0.7.1 these are two pieces of work. The placement is what the checks and searches read; the two containers are wired by hand, from the same packages.
+A placement says where the parts of a system run. This chapter gives the library a page in the browser, then splits it in two: a front end that serves the page and runs the desk, and a back end that runs the shelf, each in its own container, talking over HTTP. In release 0.7.2 these are two pieces of work. The placement is what the checks and searches read; the two containers are wired by hand, from the same packages.
 
 ## Placements
 
@@ -19,7 +19,7 @@ The library of the earlier chapters cannot be placed like this as it is, and the
 `explore` and `check-model` search those faults too, at each crossing. Give them the desk's operations and a card, with the `explore` block of [Contracts, ports and parts](contracts-and-parts.html). On `LibraryTwoProcesses`, `check-model` then finds a path of one step: a check-out whose `lent` is held on its way to the back. The desk has counted the book and the shelf has not, so the invariant that they agree breaks. The same search on `LibraryApart`, the library without its placement, answers `holds`: the faults come from the binding. The package `library-search` keeps that search as `TwoProcessesSearched`, with a property that expects the break. `entaxis-systems check-model library-search/TwoProcessesSearched` prints it: `"verdict": "violated"`, and a counterexample of one step whose `fault` is `delay` at `desk.lent`.
 
 > [!NOTE]
-> In release 0.7.1 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `check`, `synthesize`, `service` and the searches read: `check` refuses the carry across units, the searches take its faults. The containers do not use it.
+> In release 0.7.2 a service unit answers JSON only, and a browser page whose link crosses to another unit is not built yet. So the page below is served by `entaxis-realize serve --page`, and the two containers run two served systems that call each other over HTTP, started by a compose file written by hand. The placement above is what `check`, `synthesize`, `service` and the searches read: `check` refuses the carry across units, the searches take its faults. The containers do not use it.
 
 ## A page
 
