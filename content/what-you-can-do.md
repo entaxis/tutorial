@@ -42,7 +42,7 @@ library/Shelf
 
 `derive-suite library/Shelf` writes five scenarios over the shelf's 4 states: `lend` accepted, `lend` refused with `none-left`, `give-back` accepted, `give-back` refused with `none-out`, and the invariant witnessed.
 
-Try a scenario from the 0.7.4 catalog. Two browsers send requests over separate WebSocket connections. Can a reply go to the wrong browser? From the unpacked release directory, run the model.
+Try a scenario from the 0.7.5 catalog. Two browsers send requests over separate WebSocket connections. Can a reply go to the wrong browser? From the unpacked release directory, run the model.
 
 ```sh
 bin/entaxis-systems -w systems/specs --closure sip-websocket simulate sip-websocket/SipWebSocketServer two-browsers

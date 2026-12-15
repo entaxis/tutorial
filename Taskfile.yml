@@ -1,7 +1,7 @@
 version: "3"
 
 vars:
-  ENTAXIS_VERSION: '{{.ENTAXIS_VERSION | default "0.7.4"}}'
+  ENTAXIS_VERSION: '{{.ENTAXIS_VERSION | default "0.7.5"}}'
   ENTAXIS: '{{.ENTAXIS | default (printf "../entaxis/dist/entaxis-%s-x86_64-unknown-linux-gnu" .ENTAXIS_VERSION)}}'
   ES: '{{.ENTAXIS}}/bin/entaxis-systems'
   ER: '{{.ENTAXIS}}/bin/entaxis-realize'
