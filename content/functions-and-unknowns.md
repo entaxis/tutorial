@@ -11,6 +11,14 @@ Not every rule is a system. A rule that computes one value from others is a func
 
 Expressions have conditionals, `match` (one branch per form a value can take), strings and patterns, and arithmetic. A lambda is a small function written in place, `|x| x * 2`; `map`, `filter`, `all` and `fold` take one and apply it over a list or a map, so `map([1, 2], |x| x * 2)` gives `[2, 4]`. A function reads nothing but its arguments.
 
+## Check a receipt
+
+Suppose the desk receives one loan receipt as a line of JSON. A successful parse tells you that the line is JSON. It still might describe two loans, leave out the card number or use the wrong type.
+
+Use `let rows = json_lines(text);` to read the lines and check that the list has one entry before taking `rows[0]`. For a record declared as `Receipt` in your own package `loans`, `type_problems(rows[0], "loans/Receipt")` gives an empty list when the value fits. Check the problems before you change the loan count.
+
+For an import that can continue past a bad line, `json_lines(text, {bad_lines: "skip"})` gives you `records` and `skipped`. Keep both. One good record can hide a rejected line if you only count the records.
+
 ## Unknown is not true
 
 A value is known or unknown. Unknown spreads through every operator, except where the other side decides: `||` with a true side and `&&` with a false side. `known` and `default` test for it.

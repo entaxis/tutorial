@@ -11,7 +11,7 @@ The shelf from [A first system](a-first-system.html) can answer HTTP requests. B
 
 - `#[http({...})]` gives the method, the path and a status for each outcome: `ok`, and each refusal by its reason. A reason with no status answers 409.
 - A `query` reads the state and changes nothing. Here it answers `GET /shelf`; `-> Any` says its answer may be any value. A query can name a type there, such as a struct with the three fields; `check` warns that `Any` is to be refused. The example keeps `Any` from release 0.3.0, whose `fmt` printed every query's result type that way.
-- `#[extends(Shelf)]` takes the shelf's params, state and invariant, and its scenarios. `ShelfService` declares `lend` and `give-back` again, with the same guards and updates, to bind them. In release 0.7.2 an operation is bound where it is declared, and a declaration without its body does not load. `test` runs the shelf's three scenarios on the service too, so a redeclared operation that behaves otherwise fails there: `ok library/ShelfService / lend-them-all`. To write each rule once, put the `#[http]` lines on `Shelf` itself and serve it; this chapter keeps the shelf of the earlier chapters free of HTTP.
+- `#[extends(Shelf)]` takes the shelf's params, state and invariant, and its scenarios. `ShelfService` declares `lend` and `give-back` again, with the same guards and updates, to bind them. In release 0.7.3 an operation is bound where it is declared, and a declaration without its body does not load. `test` runs the shelf's three scenarios on the service too, so a redeclared operation that behaves otherwise fails there: `ok library/ShelfService / lend-them-all`. To write each rule once, put the `#[http]` lines on `Shelf` itself and serve it; this chapter keeps the shelf of the earlier chapters free of HTTP.
 
 ## Serve it on your machine
 
@@ -32,7 +32,7 @@ With `--store dir:<directory>` the service writes every command it takes to that
 
 ## Into a container
 
-The binaries of release 0.7.2 are static: they need no C library. The image starts from a small base all the same, `distroless/cc` of Debian 12, which runs as the user 65532 and holds no shell. On top of that the image holds `entaxis-realize`, the package `library`, the release's `pillars` and `std`, and a volume `/data` for the store:
+The binaries of release 0.7.3 are static: they need no C library. The image starts from a small base all the same, `distroless/cc` of Debian 12, which runs as the user 65532 and holds no shell. On top of that the image holds `entaxis-realize`, the package `library`, the release's `pillars` and `std`, and a volume `/data` for the store:
 
 ```dockerfile file=deploy/shelf/Dockerfile.txt
 ```
@@ -45,8 +45,8 @@ The build directory holds the binary, the world and an empty `data/`. With the D
 mkdir -p image/world image/data
 cp <release>/bin/entaxis-realize image/
 cp -r library.spec <release>/systems/specs/pillars <release>/systems/specs/std image/world/
-docker build --tag entaxis-tutorial/shelf:0.7.2 --file Dockerfile image
-docker run -d --name shelf -p 8080:8080 -v shelf-data:/data entaxis-tutorial/shelf:0.7.2
+docker build --tag entaxis-tutorial/shelf:0.7.3 --file Dockerfile image
+docker run -d --name shelf -p 8080:8080 -v shelf-data:/data entaxis-tutorial/shelf:0.7.3
 curl -s -X POST http://localhost:8080/loans
 ```
 

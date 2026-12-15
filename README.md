@@ -10,8 +10,8 @@ changed in each release of this tutorial" lists, for each release (a tag `vX.Y.Z
 added, changed and removed and the semantic difference of every package of the tutorial.
 
 Read it at https://entaxis.github.io/tutorial/. The workflow `.github/workflows/site.yml` checks
-and builds the site on every push and pull request, and publishes it from `main`. To build from source, unpack Entaxis 0.7.2 beside this checkout at
-`../entaxis/dist/entaxis-0.7.2-x86_64-unknown-linux-gnu/`. Put its `bin/` on your path.
+and builds the site on every push and pull request, and publishes it from `main`. To build from source, unpack Entaxis 0.7.3 beside this checkout at
+`../entaxis/dist/entaxis-0.7.3-x86_64-unknown-linux-gnu/`. Put its `bin/` on your path.
 From the repository root, export the site and the portable edition to fresh paths.
 
 ```sh

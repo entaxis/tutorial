@@ -9,9 +9,9 @@ on:
 permissions: {}
 
 env:
-  ENTAXIS_VERSION: 0.7.2
-  ENTAXIS_TAG: v0.7.2+zigcore.87d59f20.zigrealize.188aba3a.systems.5375fcfb
-  ENTAXIS_SHA256: efe0bb9b2fc399f981b44f11a5133f9c504d21185a596b4c5bfc04b50de55473
+  ENTAXIS_VERSION: 0.7.3
+  ENTAXIS_TAG: v0.7.3+zigcore.deb06b0c.zigrealize.31137c16.systems.52ace167
+  ENTAXIS_SHA256: 415402c8af64b255f90133d4f9da12ea89a2ff98bfd09da57d041a28a594e96b
   TASK_TAG: v3.55.0
 
 concurrency:

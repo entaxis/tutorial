@@ -112,6 +112,20 @@ A search fixes every param: the declared values, or those `--set` gives, as in `
 
 By default a search takes the operations the system declares itself. A composition, a system made of parts joined by links, often declares none. `library/Library`, the shelf and the desk joined in [Contracts, ports and parts](contracts-and-parts.html), declares none: its operations are its parts'. So `check-model library/Library` takes no action and reaches one state. It does not answer `holds`: its verdict is `unknown`, with `"vacuous": true` and a note that no command was taken from the start, and it exits 3; `test` prints such a property as `skip`. `explore { actions: [...] }` lists the operations of parts to take, such as `"desk.check-out"`. An operation that takes an input is taken with the values `explore { inputs: {...} }` lists, such as `inputs: {"desk.check-out": {card: ["", "c-1"]}}`. Without a list the search tries few values of its own, or none, and they may miss what the guards accept. `check-model` reads the same block; with both lists the library reaches 4 states over 10 transitions. Read `actions` and `states` in an answer before you trust its `holds`.
 
+## When a step needs an answer
+
+Suppose the desk asks a card reader whether a card is valid. The borrower chooses which card to present. The reader decides whether to accept it. Put the card numbers in `explore.inputs` and the reader's possible replies in `explore.host`.
+
+If the part is called `reader` and its operation `validate` declares a Boolean answer `ok`, add `host: {"reader.validate": [{ok: true}, {ok: false}]};` inside the system's `explore` block. The search tries each reply when it reaches the call. Look for `host` in a counterexample to see which reply it took.
+
+Try a working example from the release. From the directory you unpacked, run
+
+```sh
+bin/entaxis-systems -w systems/specs --closure cloudbase-stores check-model cloudbase-stores/CloudFilesOnS3
+```
+
+Find `file-read-back-over-s3` in the output. The property asks whether a file can be read back after a write. Open `systems/specs/vendors/cloudbase-stores/cloudbase-stores.spec` and find `bucket.get_object` in the first `explore` block. The model supplies the reply, so you can run this check without an account or a network connection.
+
 > [!IMPORTANT]
 > `explore` and `check-model` search within bounds: a depth, a number of states, a size in memory. A verdict of `holds` says that no counterexample exists within them. For a system whose states never end, such as a counter with no limit, it is not a proof for every case. Give such a field a limit in a guard, as the shelf's `copies` limits `on_loan`.
 
