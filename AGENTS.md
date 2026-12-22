@@ -1,8 +1,9 @@
 # entaxis/tutorial
 
 Read the rules of the organization to the end before you work: `docs/rules/agent-rules.md` of the
-private repository `entaxis/org`, checked out beside this one as `../org`. They bind every session and
-every sub-agent here, and a brief to a sub-agent starts with `docs/rules/wave-brief.md` of the same place.
+private repository https://github.com/entaxis/org, whose checkout stands beside this one as `org`. They
+bind every session and every sub-agent here, and a brief to a sub-agent starts with
+`docs/rules/wave-brief.md` of the same place.
 
 A self-contained tutorial site about entaxis (what it is, how it differs from Lean, how its
 systems are tested and model-checked, what it does, what changed in each release of the tutorial),
