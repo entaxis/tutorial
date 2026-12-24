@@ -104,3 +104,10 @@ A new rule:
 3. In `spec/tutorial/fixtures.spec`, give `breaking_texts` or `breaking_fields` a book that breaks
    it, and add its case to the scenario `a-broken-rule-is-refused` in `spec/tutorial.spec`.
 4. `task fmt`, `task walk-script`, `task build`, then `task check`.
+
+## Third-party code
+
+The interpreter in `runtime/entaxis_systems.wasm.b64.txt` and `site/runner/module.js` holds parts of
+other projects, each under its own licence. Among them are mathematical functions translated from the
+GNU C Library (GNU LGPL 2.1 or later). [`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES) names the parts and
+where the source of these functions is, with the licence texts.
