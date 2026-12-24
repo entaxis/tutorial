@@ -76,7 +76,8 @@ maintenance commands use Task. The checks in CI run independently of the optiona
   and extends over the card. The number, introduction and reading time remain separate text.
 - `task card-fixtures` builds small books with markup in the title, a long Arabic label and an
   unbroken word for checking the cards in both color schemes.
-- `task check` checks the world, runs every scenario and holds `site/` to a fresh build.
+- `task check` checks the world, runs every scenario, refuses a tracked Python file and holds
+  `site/` to a fresh build.
 - `task graphs` writes the state graphs into `records/graphs/` again.
 - `task image` builds the container image of the shelf's web service; `task session` runs it and
   records the session the chapter "Deploy the shelf as a web service" shows. `task library-image`

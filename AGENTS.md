@@ -277,6 +277,10 @@ markdown documents. content + structure must be seperated".
   - CI job `ux` (`.github/workflows/site.yml`): builds the site, runs `round.mjs site <dir>
     --gates` and the screen-only user; hard gates only (`gate_fails` 0, every task completed), no
     baseline comparison (the runner's fonts differ); `deploy` does not need it.
+- `spec/files.spec` (`tutorial-files`, in `CANONICAL`): `Files`, a rule book (std `agent-rules`)
+  over the files git tracks, run by `task check` (`rules check --book tutorial-files/Files`, `--on
+  repository` for the names, `--on text` for the first lines). It refuses a Python file. The
+  examples of a rule are its tests; outside a git repository the command fails.
 
 ## Rules the production enforces
 
@@ -328,6 +332,7 @@ New rule, so `task check` passes:
 - `task move`: after moving to another entaxis release (below), the module, the unit, the
   graphs, every release record from its tag, the reading script, its report and the site again.
 - `slot --here task check`: `check`, `test`, `fmt --check` of the code packages (`CANONICAL`), the
+  closed findings (`tutorial-ux/Findings`), the tracked files (`tutorial-files/Files`), the
   unit and the graphs written again and compared, and the realizations of `entaxis.world.yaml`
   (script, report, `site/`) held to a fresh realization (`batch --check`, ES520/ES521).
 - `task graphs`: the state graphs again, after a change to `spec/examples/library.spec`.
