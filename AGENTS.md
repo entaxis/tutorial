@@ -13,11 +13,6 @@ The Entaxis language tutorial and its site, produced and verified in Entaxis on 
 | `content/` | Page Markdown sources |
 | `spec/` | Site production, outline, design, walkthrough and record-writing tools |
 | `records/`, `site/` | Recorded state graphs/measures and generated static site |
-| `docs/` | Documentation and `docs/agent-reference.md` |
-
-## Docs
-
-- `docs/agent-reference.md` — full layout, walkthrough and publishing notes.
 
 ## Commands
 
