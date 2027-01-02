@@ -9,6 +9,10 @@ page. The chapter "The state space" draws the state graphs the model checker wro
 changed in each release of this tutorial" lists, for each release (a tag `vX.Y.Z`), the pages it
 added, changed and removed and the semantic difference of every package of the tutorial.
 
+It covers `entaxis:systems/1` and the two programs of Entaxis 0.7.5, `entaxis-systems` and
+`entaxis-realize`. It does not cover Entaxis 2, whose preview releases bring another program,
+`entaxis`, for `systems 2` specifications.
+
 Read it at https://entaxis.github.io/tutorial/. The workflow `.github/workflows/site.yml` checks
 and builds the site on every push and pull request, and publishes it from `main`. To build from source, unpack Entaxis 0.7.5 beside this checkout at
 `../entaxis/dist/entaxis-0.7.5-x86_64-unknown-linux-gnu/`. Put its `bin/` on your path.
